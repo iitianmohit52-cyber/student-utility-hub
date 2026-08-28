@@ -55,17 +55,23 @@
     --gradient-hero: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.18) 0%, rgba(139, 92, 246, 0.08) 35%, transparent 70%);
     --gradient-radial-subtle: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
     
+    /* Focus Rings & Active States */
+    --focus-ring: 0 0 0 3px var(--accent-glow);
+    --focus-ring-offset: 2px;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
     /* Header & Tool Cards */
-    --header-background: rgba(11, 15, 25, 0.82);
+    --header-background: rgba(11, 15, 25, 0.85);
     --header-border: rgba(255, 255, 255, 0.08);
     --header-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     
-    --tool-card-background: rgba(19, 28, 46, 0.7);
+    --tool-card-background: rgba(19, 28, 46, 0.75);
     --tool-card-border: rgba(255, 255, 255, 0.08);
-    --tool-card-hover-border: rgba(59, 130, 246, 0.5);
-    --tool-card-hover: rgba(26, 37, 60, 0.9);
+    --tool-card-hover-border: rgba(59, 130, 246, 0.45);
+    --tool-card-hover: rgba(26, 37, 60, 0.95);
     
-    --glass-bg: rgba(19, 28, 46, 0.6);
+    --glass-bg: rgba(19, 28, 46, 0.65);
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.45);
     
@@ -168,6 +174,12 @@
     --gradient-hero: radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.12) 0%, rgba(124, 58, 237, 0.04) 35%, transparent 70%);
     --gradient-radial-subtle: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 60%);
     
+    /* Focus Rings & Active States */
+    --focus-ring: 0 0 0 3px var(--accent-glow);
+    --focus-ring-offset: 2px;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-strong: rgba(0, 0, 0, 0.12);
+
     --header-background: rgba(255, 255, 255, 0.88);
     --header-border: rgba(226, 232, 240, 0.9);
     --header-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);

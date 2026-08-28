@@ -1,6 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
+    <!-- Instant Theme Initialization (Eliminates Theme FOUC) -->
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -12,8 +19,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Meta Tags & Core Web Vitals -->
-    <title>Student Utility Hub - 50+ Free Online Tools & Calculators</title>
-    <meta name="description" content="Student Utility Hub offers 75+ free online client-side tools for PDF, images, calculators, and developers. Fast, secure, and processes all files locally.">
+    <title>Student Utility Hub - 77+ Free Online Tools & Calculators</title>
+    <meta name="description" content="Student Utility Hub offers 77+ free online client-side tools for PDF, images, calculators, and developers. Fast, secure, and processes all files locally.">
     <meta name="keywords" content="free online tools, pdf merger, image converter, emi calculator, sip calculator, developer tools, qr code generator, client side tools, student utility hub">
     <meta name="author" content="Student Utility Hub">
     <meta name="robots" content="index, follow">
@@ -26,12 +33,11 @@
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
     <link rel="dns-prefetch" href="https://www.clarity.ms">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Student Utility Hub - 50+ Free Online Utilities">
-    <meta property="og:description" content="Access a suite of 50+ powerful online tools for PDF, images, audio, video, calculations, developer utilities, and text processing. Fast, free, and secure.">
+    <meta property="og:title" content="Student Utility Hub - 77+ Free Online Utilities">
+    <meta property="og:description" content="Access a suite of 77+ powerful online tools for PDF, images, audio, video, calculations, developer utilities, and text processing. Fast, free, and secure.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://studentutilityhub.in/">
     <meta property="og:site_name" content="Student Utility Hub">
@@ -39,7 +45,7 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Student Utility Hub - 50+ Free Online Tools">
+    <meta name="twitter:title" content="Student Utility Hub - 77+ Free Online Tools">
     <meta name="twitter:description" content="Your one-stop hub for versatile online tools: PDF utilities, converters, calculators, generators, developer tools, and more. Fully responsive and client-side.">
     <meta name="twitter:image" content="https://studentutilityhub.in/logo.png">
 
@@ -70,7 +76,7 @@
           "@id": "https://studentutilityhub.in/#website",
           "url": "https://studentutilityhub.in/",
           "name": "Student Utility Hub",
-          "description": "20+ Free, 100% Client-Side Online Tools for Students & Professionals.",
+          "description": "77+ Free, 100% Client-Side Online Tools for Students & Professionals.",
           "potentialAction": {
             "@type": "SearchAction",
             "target": "https://studentutilityhub.in/?s={search_term_string}",
@@ -104,42 +110,85 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="app">
-        <!-- Prerendered for SEO (Bing/Crawlers), hydrated by JS -->
+        <!-- Prerendered Shell matching Design System 3.0 for 0ms Zero-FOUC First Paint -->
         <header class="app-header">
             <div class="header-container">
                 <div class="logo">
-                    <a href="/" style="display:flex; align-items:center; text-decoration:none; gap:0.5rem;">
+                    <a href="/" style="display:flex; align-items:center; text-decoration:none; gap:0.6rem;">
                         <img src="/logo.png" alt="Student Utility Hub Logo" class="brand-logo" width="44" height="44" />
-                        <span class="logo-title">Student Utility Hub<span class="sr-only"> - 75+ Free Online Tools</span></span>
+                        <span class="logo-title">Student Utility Hub<span class="sr-only"> - 77+ Free Online Tools</span></span>
                     </a>
                 </div>
-                
-            <div class="mobile-header-controls">
-                <button type="button" class="mobile-search-icon-btn" id="mobileHeaderSearchBtn" aria-label="Open search modal">🔍</button>
-                <div class="hamburger-menu" id="mobileMenuBtn" role="button" tabindex="0" aria-expanded="false" aria-label="Open navigation menu" aria-controls="navMenu">
-                    <span></span><span></span><span></span>
-                </div>
-            </div>
-
-                <div class="header-actions" id="navMenu" aria-hidden="true">
-                    <nav class="main-nav">
-                        <a href="/" class="nav-link">Home</a>
-                        <a href="/pdf-tools" class="nav-link">PDF Tools</a>
-                        <a href="/image-tools" class="nav-link">Image Tools</a>
-                        <a href="/developer-tools" class="nav-link">Dev Tools</a>
-                        <a href="/calculators" class="nav-link">Calculators</a>
-                        <a href="/blog" class="nav-link">Guides</a>
-                    </nav>
-                    <div class="search-container">
+                <nav class="desktop-main-nav" aria-label="Main Navigation">
+                    <a href="/pdf-tools" class="desktop-nav-link">PDF Tools</a>
+                    <a href="/image-tools" class="desktop-nav-link">Image Tools</a>
+                    <a href="/developer-tools" class="desktop-nav-link">Dev Tools</a>
+                    <a href="/calculators" class="desktop-nav-link">Calculators</a>
+                    <a href="/text-tools" class="desktop-nav-link">Text Tools</a>
+                    <a href="/student-tools" class="desktop-nav-link">Student Tools</a>
+                    <a href="/media-tools" class="desktop-nav-link">Media Tools</a>
+                    <a href="/blog" class="desktop-nav-link">Guides</a>
+                    <a href="/about" class="desktop-nav-link">About</a>
+                </nav>
+                <div class="desktop-header-right">
+                    <div class="search-container desktop-search-only">
                         <span class="search-icon">🔍</span>
-                        <input type="text" id="globalSearch" placeholder="Search (Ctrl + K)" accesskey="k">
-                        <span class="search-shortcut">Ctrl K</span>
+                        <input type="text" id="globalSearch" placeholder="Search tools..." accesskey="k" aria-label="Global tool search">
+                        <span class="search-shortcut"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
                     </div>
-                    <div id="themeToggleContainer"></div>
+                    <div class="desktop-theme-toggle-wrapper">
+                        <button type="button" class="theme-icon-btn" id="desktopThemeBtn" aria-label="Toggle dark/light theme" title="Toggle theme">
+                            <span class="theme-btn-icon" id="desktopThemeIcon">🌙</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="mobile-header-controls">
+                    <button type="button" class="mobile-search-icon-btn" id="mobileHeaderSearchBtn" aria-label="Open search modal">🔍</button>
+                    <div class="hamburger-menu" id="mobileMenuBtn" role="button" tabindex="0" aria-expanded="false" aria-label="Open navigation menu">
+                        <span></span><span></span><span></span>
+                    </div>
                 </div>
             </div>
             <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true"></div>
         </header>
+        <main id="router-view">
+            <section class="hero-section">
+                <div class="hero-ambient-glow" aria-hidden="true">
+                    <div class="ambient-orb ambient-orb-1"></div>
+                    <div class="ambient-orb ambient-orb-2"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge-wrapper">
+                        <span class="hero-badge">
+                            <span class="badge-dot"></span>
+                            77+ Free Client-Side Tools
+                        </span>
+                    </div>
+                    <h1 class="hero-title">
+                        Powerful Online Tools. <span class="gradient-text">Made Simple.</span>
+                    </h1>
+                    <p class="hero-description">
+                        Fast, browser-friendly tools for students, creators, developers and everyday tasks. 
+                        Zero registration, privacy-first processing, and 100% free to use.
+                    </p>
+                    <div class="hero-search-wrapper" role="search" aria-label="Search all tools">
+                        <div class="hero-search-box">
+                            <span class="hero-search-icon" aria-hidden="true">🔍</span>
+                            <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="Search for a tool... e.g. Merge PDF, Image Compressor, GST Calculator" autocomplete="off" spellcheck="false" aria-label="Search all online tools">
+                            <span class="hero-search-shortcut" aria-hidden="true"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
+                        </div>
+                    </div>
+                    <div class="hero-cta-group">
+                        <a href="#popular-tools-section" class="primary-btn hero-cta-btn" style="text-decoration:none;">
+                            <span>⚡ Explore All Tools</span>
+                        </a>
+                        <a href="#categories-nav" class="secondary-btn hero-secondary-btn" style="text-decoration:none;">
+                            <span>📂 Browse Categories</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
     <!-- SEO Content Silo -->
