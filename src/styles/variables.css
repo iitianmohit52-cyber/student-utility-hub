@@ -124,8 +124,8 @@
     --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     
     /* Ad Containers */
-    --ad-placeholder-bg: rgba(19, 28, 46, 0.5);
-    --ad-placeholder-border: rgba(255, 255, 255, 0.08);
+    --ad-placeholder-bg: transparent;
+    --ad-placeholder-border: transparent;
 }
 
 /* ----------------------------------------------------------------------
@@ -205,6 +205,6 @@
     --soft-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     --card-hover-box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15);
     
-    --ad-placeholder-bg: rgba(241, 245, 249, 0.8);
-    --ad-placeholder-border: rgba(226, 232, 240, 1);
+    --ad-placeholder-bg: transparent;
+    --ad-placeholder-border: transparent;
 }

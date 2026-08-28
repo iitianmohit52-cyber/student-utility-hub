@@ -108,23 +108,23 @@ export const generateSEOHTML = (tool) => {
     return `
         <div class="seo-landing-content" style="margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--tool-card-border);">
             
-            <!-- EEAT Verification & Metadata Indicators -->
+            <!-- Editorial & Technical Transparency Indicators -->
             <div class="eeat-badge-panel">
                 <div>
-                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Reviewed By</span>
-                    <strong style="color: var(--text-primary);">SUH Security & Editorial Panel</strong>
+                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Maintained By</span>
+                    <strong style="color: var(--text-primary);">Student Utility Hub Engineering Team</strong>
                 </div>
                 <div>
-                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Verification Status</span>
-                    <strong style="color: var(--success-color);">✓ Verified 100% Client-Side Safe</strong>
+                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Privacy Guarantee</span>
+                    <strong style="color: var(--success-color);">✓ 100% Local Browser Processing</strong>
                 </div>
                 <div>
-                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Last Updated</span>
+                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Last Verified</span>
                     <strong style="color: var(--text-primary);">August 2026</strong>
                 </div>
                 <div>
-                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Version</span>
-                    <strong style="color: var(--text-primary);">1.2.0 (Production)</strong>
+                    <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Standard</span>
+                    <strong style="color: var(--text-primary);">Open Web Client-Side API</strong>
                 </div>
             </div>
 

@@ -55,11 +55,11 @@ export const renderArticlePage = (container, article) => {
                     ${article.title}
                 </h1>
                 
-                <!-- EEAT Indicator -->
+                <!-- Editorial & Trust Indicator -->
                 <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-secondary);">
-                    <span>Reviewed by: <strong style="color:var(--text-primary);">${article.reviewedBy}</strong></span>
+                    <span>Published by: <strong style="color:var(--text-primary);">Student Utility Hub Editorial Team</strong></span>
                     <span>Last Updated: <strong>${article.lastUpdated}</strong></span>
-                    <span>Version: <strong>${article.version}</strong></span>
+                    <span>Standard: <strong>Client-Side Web Guide</strong></span>
                 </div>
             </header>
 

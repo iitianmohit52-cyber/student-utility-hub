@@ -35,6 +35,167 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 
+    <!-- Critical Shell CSS (0ms First Paint Guarantee) -->
+    <style id="critical-shell-css">
+        :root {
+            --max-width: 1440px;
+            --background-color: #0b0f19;
+            --background-subtle: #0f172a;
+            --surface-color: #131c2e;
+            --surface-elevated: #1a253c;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-light: rgba(59, 130, 246, 0.12);
+            --accent-glow: rgba(59, 130, 246, 0.35);
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --success-color: #10b981;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            --header-background: rgba(11, 15, 25, 0.85);
+            --header-border: rgba(255, 255, 255, 0.08);
+            --tool-card-border: rgba(255, 255, 255, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        [data-theme="light"] {
+            --background-color: #f8fafc;
+            --background-subtle: #f1f5f9;
+            --surface-color: #ffffff;
+            --surface-elevated: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --accent-color: #2563eb;
+            --accent-light: rgba(37, 99, 235, 0.08);
+            --accent-glow: rgba(37, 99, 235, 0.22);
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --header-background: rgba(255, 255, 255, 0.88);
+            --header-border: rgba(226, 232, 240, 0.9);
+            --tool-card-border: #e2e8f0;
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+        *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; position: relative; }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        #app, main, .app-header, .app-footer, #seo-content-silo { width: 100%; max-width: 100%; box-sizing: border-box; }
+        main { max-width: var(--max-width, 1440px); margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; width: 100%; }
+        a { color: var(--accent-color); text-decoration: none; }
+        .app-header {
+            background-color: var(--header-background);
+            padding: 0.85rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--header-border);
+        }
+        .header-container {
+            max-width: var(--max-width, 1440px);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .brand-logo { width: 44px; height: 44px; object-fit: contain; border-radius: var(--radius-sm); }
+        .logo-title { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; white-space: nowrap; }
+        .desktop-main-nav { display: flex; align-items: center; gap: 0.4rem; flex: 1; justify-content: center; }
+        .desktop-nav-link {
+            color: var(--text-secondary); font-weight: 500; font-size: 0.9rem;
+            padding: 0.45rem 0.85rem; border-radius: var(--radius-md); white-space: nowrap;
+        }
+        .desktop-nav-link:hover { color: var(--text-primary); background: var(--surface-elevated); }
+        .desktop-header-right { display: flex; align-items: center; gap: 1rem; }
+        .search-container { position: relative; display: flex; align-items: center; }
+        .search-container input {
+            padding: 0.65rem 3.5rem 0.65rem 2.4rem; border-radius: var(--radius-md);
+            border: 1px solid var(--tool-card-border); background-color: var(--surface-color);
+            color: var(--text-primary); outline: none; width: 220px; font-size: 0.9rem; font-family: inherit;
+        }
+        .search-icon { position: absolute; left: 10px; font-size: 0.9rem; pointer-events: none; opacity: 0.6; }
+        .search-shortcut { position: absolute; right: 8px; font-size: 0.72rem; display: inline-flex; gap: 2px; pointer-events: none; }
+        .search-shortcut kbd, .hero-search-shortcut kbd {
+            background: var(--surface-elevated); border: 1px solid var(--tool-card-border);
+            border-radius: 4px; padding: 1px 5px; font-size: 0.7rem; font-family: inherit; font-weight: 600; color: var(--text-muted);
+        }
+        .theme-icon-btn {
+            background: var(--surface-elevated); border: 1px solid var(--tool-card-border);
+            color: var(--text-primary); width: 40px; height: 40px; border-radius: var(--radius-md);
+            cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+        }
+        .mobile-header-controls, .mobile-nav-drawer, .mobile-nav-overlay, .mobile-search-modal { display: none; }
+        @media (max-width: 1080px) { .desktop-main-nav { display: none; } }
+        @media (max-width: 768px) {
+            .desktop-header-right { display: none; }
+            .mobile-header-controls { display: flex; align-items: center; gap: 0.75rem; }
+            .mobile-search-icon-btn {
+                display: flex; align-items: center; justify-content: center;
+                background: var(--surface-elevated); border: 1px solid var(--tool-card-border);
+                color: var(--text-primary); width: 38px; height: 38px; border-radius: var(--radius-md);
+                font-size: 1rem; cursor: pointer;
+            }
+            .hamburger-menu { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px 4px; }
+            .hamburger-menu span { width: 24px; height: 2.5px; background-color: var(--text-primary); border-radius: 3px; }
+        }
+        .hero-section { text-align: center; padding: 4rem 1rem 3rem; position: relative; max-width: 1100px; margin: 0 auto; }
+        .hero-ambient-glow {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 1000px; height: 100%; overflow: hidden; z-index: -1; pointer-events: none;
+        }
+        .ambient-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; }
+        .ambient-orb-1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%); top: -80px; left: 20%; }
+        .ambient-orb-2 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%); top: 10%; right: 15%; }
+        .hero-badge-wrapper { margin-bottom: 1.25rem; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem;
+            background: var(--surface-elevated); border: 1px solid var(--tool-card-border);
+            border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; color: var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .badge-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--success-color); box-shadow: 0 0 8px var(--success-color); display: inline-block; }
+        .hero-title { font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.03em; color: var(--text-primary); }
+        .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .hero-description { font-size: clamp(1.05rem, 2vw, 1.2rem); max-width: 680px; margin: 0 auto 2.25rem; color: var(--text-secondary); line-height: 1.6; }
+        .hero-search-wrapper { position: relative; max-width: 680px; margin: 0 auto 2rem; z-index: 10; }
+        .hero-search-box {
+            position: relative; display: flex; align-items: center; background: var(--surface-color);
+            border: 1px solid var(--tool-card-border); border-radius: 16px; padding: 0.5rem 1rem 0.5rem 1.2rem;
+            box-shadow: var(--shadow-md);
+        }
+        .hero-search-icon { font-size: 1.15rem; opacity: 0.6; margin-right: 0.75rem; pointer-events: none; }
+        .hero-search-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text-primary); font-size: 1.05rem; font-family: inherit; padding: 0.5rem 0; }
+        .hero-search-input::placeholder { color: var(--text-muted); font-size: 0.95rem; }
+        .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+        .primary-btn, .hero-cta-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.85rem 1.8rem; min-height: 48px; font-size: 1rem; font-weight: 600;
+            border-radius: var(--radius-md); background: var(--gradient-primary); color: #ffffff !important;
+            border: none; cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow);
+        }
+        .secondary-btn, .hero-secondary-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.85rem 1.8rem; min-height: 48px; font-size: 1rem; font-weight: 600;
+            border-radius: var(--radius-md); background: var(--surface-color); border: 1px solid var(--tool-card-border);
+            color: var(--text-primary); cursor: pointer;
+        }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+    </style>
+
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Student Utility Hub - 77+ Free Online Utilities">
     <meta property="og:description" content="Access a suite of 77+ powerful online tools for PDF, images, audio, video, calculations, developer utilities, and text processing. Fast, free, and secure.">
@@ -200,8 +361,7 @@
                 <p>In today's hyper-connected digital landscape, having immediate access to reliable utilities is crucial for students, developers, and professionals. <strong>Student Utility Hub</strong> bridges this gap by offering a premium suite of 77+ free online tools engineered for speed, accuracy, and absolute privacy.</p>
             </header>
 
-            <!-- Inline Responsive Ad Container -->
-            <div class="adsense-slot-container inline-ad" style="min-height: 90px; margin: 2rem 0; display: flex; justify-content: center; align-items: center;">
+            <div class="adsense-slot-container inline-ad" style="width:100%;">
                 <ins class="adsbygoogle"
                      style="display:block; width:100%;"
                      data-ad-client="ca-pub-709465335735977"
@@ -267,8 +427,7 @@
                 </div>
             </section>
 
-            <!-- Pre-FAQ Responsive Ad Container -->
-            <div class="adsense-slot-container inline-ad" style="min-height: 90px; margin: 2rem 0; display: flex; justify-content: center; align-items: center;">
+            <div class="adsense-slot-container inline-ad" style="width:100%;">
                 <ins class="adsbygoogle"
                      style="display:block; width:100%;"
                      data-ad-client="ca-pub-709465335735977"

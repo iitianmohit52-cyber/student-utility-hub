@@ -1500,23 +1500,43 @@ button:active,
 }
 
 
-/* Reserved Ad Containers (CLS Protected) */
-.ad-placeholder {
+/* Reserved Ad Containers (CLS Protected & Clean Zero-Visual State When Empty) */
+.ad-placeholder,
+.adsense-slot-container {
     background: transparent;
     border: none;
-    border-radius: 8px;
+    outline: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: none;
+}
+
+.ad-placeholder:empty,
+.adsense-slot-container:empty {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.ad-placeholder:not(:empty),
+.adsense-slot-container:not(:empty),
+.ad-placeholder[data-ad-status="filled"],
+.adsense-slot-container[data-ad-status="filled"],
+.adsbygoogle[data-ad-status="filled"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
     margin: 1.5rem auto;
-    width: 100%;
+    background: transparent;
 }
 
-.top-ad { max-width: 728px; height: 90px; }
-.inline-ad { max-width: 100%; height: 120px; }
-.footer-ad { max-width: 728px; height: 90px; margin-top: 2rem;}
+.top-ad { max-width: 728px; }
+.inline-ad { max-width: 100%; }
+.footer-ad { max-width: 728px; }
 
 /* Modal System (SaaS 2.0 Glassmorphism) */
 .modal {
@@ -1833,7 +1853,7 @@ button:active,
     .search-container input:focus { width: 250px; }
     .hero-content h1, .hero-content h2 { font-size: 3rem; }
     .tool-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-    .top-ad, .footer-ad { max-width: 100%; height: auto; min-height: 90px; }
+    .top-ad, .footer-ad { max-width: 100%; }
 }
 
 @media (max-width: 768px) {

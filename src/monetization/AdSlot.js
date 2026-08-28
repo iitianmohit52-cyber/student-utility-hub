@@ -15,20 +15,15 @@ export const createAdSlot = (placementType = 'topContent', customStyle = {}) => 
     wrapper.setAttribute('data-ad-placement', placementType);
     wrapper.setAttribute('data-ad-slot-id', placement.slotId);
 
-    // Apply strict CLS reserve styling
-    wrapper.style.minHeight = placement.minHeight;
+    // Clean container styling: stays completely collapsed/hidden until populated with an ad
     wrapper.style.width = '100%';
     wrapper.style.maxWidth = placement.maxWidth;
-    wrapper.style.margin = '1.5rem auto';
     wrapper.style.boxSizing = 'border-box';
-    wrapper.style.display = 'flex';
-    wrapper.style.alignItems = 'center';
-    wrapper.style.justifyContent = 'center';
     wrapper.style.position = 'relative';
 
     Object.assign(wrapper.style, customStyle);
 
-    // Reserved CLS container for post-approval ad placement
+    // Empty content by default until ad is served
     wrapper.innerHTML = '';
 
     // Initialize IntersectionObserver visibility tracking
