@@ -27,11 +27,15 @@ export const renderContentHubPage = (container) => {
             </header>
 
             <!-- Article Filter Controls -->
-            <div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-                <button type="button" class="filter-btn active" data-filter="all" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">All Articles</button>
-                <button type="button" class="filter-btn" data-filter="pdf" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">PDF Guides</button>
-                <button type="button" class="filter-btn" data-filter="image" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Image Optimizing</button>
+            <div style="margin-bottom: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+                <button type="button" class="filter-btn active" data-filter="all" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">All Guides (16)</button>
+                <button type="button" class="filter-btn" data-filter="pdf" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">PDF</button>
+                <button type="button" class="filter-btn" data-filter="image" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Image</button>
                 <button type="button" class="filter-btn" data-filter="calculator" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Calculators</button>
+                <button type="button" class="filter-btn" data-filter="developer" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Developer</button>
+                <button type="button" class="filter-btn" data-filter="text" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Text</button>
+                <button type="button" class="filter-btn" data-filter="student" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Student</button>
+                <button type="button" class="filter-btn" data-filter="media" style="padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; cursor: pointer;">Media</button>
             </div>
 
             <!-- Articles Grid -->

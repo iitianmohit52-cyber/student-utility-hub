@@ -52,6 +52,7 @@ export const renderHeader = () => {
                     <a href="/student-tools" class="nav-link drawer-item"><span class="item-icon">🎓</span> Student Tools</a>
                     <a href="/media-tools" class="nav-link drawer-item"><span class="item-icon">🎵</span> Media Tools</a>
                     <a href="/blog" class="nav-link drawer-item"><span class="item-icon">📚</span> Guides & Blog</a>
+                    <a href="/about" class="nav-link drawer-item"><span class="item-icon">ℹ️</span> About Us</a>
                 </nav>
 
                 <!-- iOS-Style Dark Mode Toggle -->
@@ -67,17 +68,17 @@ export const renderHeader = () => {
 
                 <!-- Explore CTA Button -->
                 <div class="drawer-cta-container">
-                    <a href="/" class="drawer-cta-btn" id="exploreToolsBtn">Explore All 75+ Tools</a>
+                    <a href="/" class="drawer-cta-btn" id="exploreToolsBtn">Explore All 77+ Tools</a>
                 </div>
 
                 <!-- Drawer Footer -->
                 <div class="drawer-footer">
                     <div class="drawer-footer-brand">Student Utility Hub</div>
-                    <div class="drawer-footer-tagline">50+ Free Client-Side Online Tools</div>
+                    <div class="drawer-footer-tagline">77+ Free Client-Side Online Tools</div>
                     <div class="drawer-footer-links">
-                        <a href="/privacy-policy" class="nav-link">Privacy</a> • <a href="/terms-of-service" class="nav-link">Terms</a>
+                        <a href="/about" class="nav-link">About</a> • <a href="/privacy-policy" class="nav-link">Privacy</a> • <a href="/terms-of-service" class="nav-link">Terms</a> • <a href="/contact" class="nav-link">Contact</a>
                     </div>
-                    <div class="drawer-footer-version">v1.0.0 • Production Ready</div>
+                    <div class="drawer-footer-version">v1.2.0 • Production Ready</div>
                 </div>
 
                 <!-- Desktop Theme Toggle Wrapper -->

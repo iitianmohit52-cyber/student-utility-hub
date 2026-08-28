@@ -21,6 +21,7 @@ import { renderPrivacyPolicy } from './components/legal/PrivacyPolicy.js';
 import { renderTermsOfService } from './components/legal/TermsOfService.js';
 import { renderDisclaimer } from './components/legal/Disclaimer.js';
 import { renderContact } from './components/legal/Contact.js';
+import { renderAbout } from './components/legal/About.js';
 import { articles } from './tools/articleRegistry.js';
 import { initWebVitals } from './utils/webVitals.js';
 import { getFavorites, getRecentlyUsed, isFavorite, logSearchQuery } from './utils/userStorage.js';
@@ -210,6 +211,8 @@ document.addEventListener('DOMContentLoaded', () => {
             renderDisclaimer(mainContent);
         } else if (path === '/contact') {
             renderContact(mainContent);
+        } else if (path === '/about') {
+            renderAbout(mainContent);
         } else {
             const category = getCategoryByPath(path);
             if (category) {

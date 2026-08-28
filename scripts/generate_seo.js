@@ -155,7 +155,8 @@ const legalUrls = [
     { loc: 'privacy-policy', changefreq: 'monthly', priority: '0.5' },
     { loc: 'terms-of-service', changefreq: 'monthly', priority: '0.5' },
     { loc: 'disclaimer', changefreq: 'monthly', priority: '0.5' },
-    { loc: 'contact', changefreq: 'monthly', priority: '0.8' }
+    { loc: 'contact', changefreq: 'monthly', priority: '0.8' },
+    { loc: 'about', changefreq: 'monthly', priority: '0.8' }
 ];
 writeSitemap('sitemap-legal.xml', legalUrls);
 

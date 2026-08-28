@@ -14,6 +14,7 @@ import { renderPrivacyPolicy } from '../src/components/legal/PrivacyPolicy.js';
 import { renderTermsOfService } from '../src/components/legal/TermsOfService.js';
 import { renderDisclaimer } from '../src/components/legal/Disclaimer.js';
 import { renderContact } from '../src/components/legal/Contact.js';
+import { renderAbout } from '../src/components/legal/About.js';
 import { renderHero } from '../src/components/Hero.js';
 import { renderContentHubPage } from '../src/components/ContentHubPage.js';
 import { renderAdminDashboard } from '../src/components/AdminDashboard.js';
@@ -126,6 +127,9 @@ const resolveRoute = (path) => {
     if (normalized === '/contact') {
         return { type: 'legal', name: 'contact', title: `Contact Us - Student Utility Hub` };
     }
+    if (normalized === '/about') {
+        return { type: 'legal', name: 'about', title: `About Us - Student Utility Hub` };
+    }
     
     const category = getCategoryByPath(normalized);
     if (category) {
@@ -164,6 +168,7 @@ const renderRoute = async (pathSegment, container, resolved) => {
             else if (resolved.name === 'terms-of-service') renderTermsOfService(container);
             else if (resolved.name === 'disclaimer') renderDisclaimer(container);
             else if (resolved.name === 'contact') renderContact(container);
+            else if (resolved.name === 'about') renderAbout(container);
             break;
     }
 };

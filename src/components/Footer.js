@@ -60,6 +60,7 @@ export const renderFooter = () => {
                 <div class="footer-column">
                     <h4>Legal & Trust</h4>
                     <ul>
+                        <li><a href="/about" class="nav-link">About Us</a></li>
                         <li><a href="/privacy-policy" class="nav-link">Privacy Policy</a></li>
                         <li><a href="/terms-of-service" class="nav-link">Terms of Service</a></li>
                         <li><a href="/disclaimer" class="nav-link">Disclaimer</a></li>
