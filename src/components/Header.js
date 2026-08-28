@@ -8,103 +8,170 @@ export const renderHeader = () => {
     header.innerHTML = `
         <div class="header-container">
             <div class="logo">
-                <a href="/" style="display:flex; align-items:center; text-decoration:none; gap:0.5rem;">
-                    <img src="/logo.png" alt="Student Utility Hub Logo" class="brand-logo" />
-                    <span class="logo-title">Student Utility Hub<span class="sr-only"> - 75+ Free Online Tools</span></span>
+                <a href="/" style="display:flex; align-items:center; text-decoration:none; gap:0.6rem;">
+                    <img src="/logo.png" alt="Student Utility Hub Logo" class="brand-logo" width="44" height="44" />
+                    <span class="logo-title">Student Utility Hub<span class="sr-only"> - 77+ Free Online Tools</span></span>
                 </a>
             </div>
+
+            <!-- Desktop Nav Items -->
+            <nav class="desktop-main-nav" aria-label="Main Navigation">
+                <a href="/pdf-tools" class="desktop-nav-link" data-route="/pdf-tools">PDF Tools</a>
+                <a href="/image-tools" class="desktop-nav-link" data-route="/image-tools">Image Tools</a>
+                <a href="/developer-tools" class="desktop-nav-link" data-route="/developer-tools">Dev Tools</a>
+                <a href="/calculators" class="desktop-nav-link" data-route="/calculators">Calculators</a>
+                <a href="/text-tools" class="desktop-nav-link" data-route="/text-tools">Text Tools</a>
+                <a href="/student-tools" class="desktop-nav-link" data-route="/student-tools">Student Tools</a>
+                <a href="/media-tools" class="desktop-nav-link" data-route="/media-tools">Media Tools</a>
+                <a href="/blog" class="desktop-nav-link" data-route="/blog">Guides</a>
+                <a href="/about" class="desktop-nav-link" data-route="/about">About</a>
+            </nav>
             
+            <!-- Desktop Right Actions -->
+            <div class="desktop-header-right">
+                <!-- Desktop Command Palette Search Bar -->
+                <div class="search-container desktop-search-only">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="globalSearch" placeholder="Search tools..." accesskey="k" aria-label="Global tool search">
+                    <span class="search-shortcut"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
+                </div>
+                <!-- Desktop Theme Toggle -->
+                <div class="desktop-theme-toggle-wrapper">
+                    <button type="button" class="theme-icon-btn" id="desktopThemeBtn" aria-label="Toggle dark/light theme" title="Toggle theme">
+                        <span class="theme-btn-icon" id="desktopThemeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
             <div class="mobile-header-controls">
                 <button type="button" class="mobile-search-icon-btn" id="mobileHeaderSearchBtn" aria-label="Open search modal">🔍</button>
-                <div class="hamburger-menu" id="mobileMenuBtn" role="button" tabindex="0" aria-expanded="false" aria-label="Open navigation menu" aria-controls="navMenu">
+                <div class="hamburger-menu" id="mobileMenuBtn" role="button" tabindex="0" aria-expanded="false" aria-label="Open navigation menu" aria-controls="mobileNavDrawer">
                     <span></span><span></span><span></span>
                 </div>
             </div>
-
-            <div class="header-actions" id="navMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation Drawer">
-                <!-- Mobile Drawer Top Header -->
-                <div class="drawer-header">
-                    <span class="drawer-title">Navigation</span>
-                    <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close navigation menu">✕</button>
-                </div>
-
-                <!-- Drawer Search Bar -->
-                <div class="drawer-search-container">
-                    <span class="drawer-search-icon">🔍</span>
-                    <input type="text" id="drawerSearchInput" placeholder="Search 50+ free tools..." aria-label="Search tools in drawer">
-                </div>
-
-                <!-- Desktop / Main Search Bar -->
-                <div class="search-container desktop-search-only">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="globalSearch" placeholder="Search (Ctrl + K)" accesskey="k" aria-label="Global tool search">
-                    <span class="search-shortcut">Ctrl K</span>
-                </div>
-
-                <!-- Drawer Navigation Items -->
-                <nav class="main-nav">
-                    <a href="/" class="nav-link drawer-item"><span class="item-icon">🏠</span> Home</a>
-                    <a href="/pdf-tools" class="nav-link drawer-item"><span class="item-icon">📄</span> PDF Tools</a>
-                    <a href="/image-tools" class="nav-link drawer-item"><span class="item-icon">🖼️</span> Image Tools</a>
-                    <a href="/text-tools" class="nav-link drawer-item"><span class="item-icon">📝</span> Text Tools</a>
-                    <a href="/developer-tools" class="nav-link drawer-item"><span class="item-icon">💻</span> Dev Tools</a>
-                    <a href="/calculators" class="nav-link drawer-item"><span class="item-icon">🧮</span> Calculators</a>
-                    <a href="/student-tools" class="nav-link drawer-item"><span class="item-icon">🎓</span> Student Tools</a>
-                    <a href="/media-tools" class="nav-link drawer-item"><span class="item-icon">🎵</span> Media Tools</a>
-                    <a href="/blog" class="nav-link drawer-item"><span class="item-icon">📚</span> Guides & Blog</a>
-                    <a href="/about" class="nav-link drawer-item"><span class="item-icon">ℹ️</span> About Us</a>
-                </nav>
-
-                <!-- iOS-Style Dark Mode Toggle -->
-                <div class="ios-theme-container">
-                    <span class="ios-theme-label" id="themeLabel">🌙 Dark Mode</span>
-                    <label class="ios-toggle-wrapper" aria-label="Toggle Theme">
-                        <input type="checkbox" id="iosThemeToggle" aria-label="Toggle dark mode">
-                        <span class="ios-toggle-track">
-                            <span class="ios-toggle-knob"></span>
-                        </span>
-                    </label>
-                </div>
-
-                <!-- Explore CTA Button -->
-                <div class="drawer-cta-container">
-                    <a href="/" class="drawer-cta-btn" id="exploreToolsBtn">Explore All 77+ Tools</a>
-                </div>
-
-                <!-- Drawer Footer -->
-                <div class="drawer-footer">
-                    <div class="drawer-footer-brand">Student Utility Hub</div>
-                    <div class="drawer-footer-tagline">77+ Free Client-Side Online Tools</div>
-                    <div class="drawer-footer-links">
-                        <a href="/about" class="nav-link">About</a> • <a href="/privacy-policy" class="nav-link">Privacy</a> • <a href="/terms-of-service" class="nav-link">Terms</a> • <a href="/contact" class="nav-link">Contact</a>
-                    </div>
-                    <div class="drawer-footer-version">v1.2.0 • Production Ready</div>
-                </div>
-
-                <!-- Desktop Theme Toggle Wrapper -->
-                <div id="themeToggleContainer" class="desktop-theme-only"></div>
-            </div>
         </div>
-        
-        <!-- Backdrop Overlays -->
+
+        <!-- Backdrop Overlay -->
         <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true"></div>
 
-        <!-- Global Dedicated Mobile Search Overlay -->
-        <div class="mobile-search-overlay" id="mobileSearchOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search tools">
-            <div class="mobile-search-box-wrapper">
-                <div class="mobile-search-box">
-                    <span class="mobile-search-box-icon">🔍</span>
-                    <input type="text" id="mobileSearchBoxInput" placeholder="Search 50+ free tools..." aria-label="Search tools input">
-                    <button type="button" class="clear-search-btn" id="clearMobileSearchBtn" aria-label="Clear search" style="display:none;">✕</button>
-                    <button type="button" class="close-search-btn" id="closeMobileSearchBtn">Cancel</button>
+        <!-- Mobile Drawer Navigation -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site Navigation">
+            <div class="drawer-header">
+                <div class="drawer-logo">
+                    <img src="/logo.png" alt="Student Utility Hub Logo" class="brand-logo" width="36" height="36" />
+                    <span class="drawer-title">Student Utility Hub</span>
                 </div>
-                <div class="search-suggestions">
-                    <span class="suggestion-label">Popular Searches</span>
+                <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close navigation menu">✕</button>
+            </div>
+
+            <!-- Quick In-Drawer Search Input -->
+            <div class="drawer-search-wrapper">
+                <span class="drawer-search-icon">🔍</span>
+                <input type="text" id="drawerSearchInput" placeholder="Search 77+ free utilities..." aria-label="Search tools in drawer">
+            </div>
+
+            <!-- Main Drawer Navigation Links -->
+            <div class="drawer-scroll-body">
+                <div class="drawer-section-label">TOOL CATEGORIES</div>
+                <nav class="drawer-nav-list" aria-label="Mobile Tool Categories">
+                    <a href="/pdf-tools" class="drawer-nav-item" data-route="/pdf-tools">
+                        <span class="drawer-item-icon">📄</span>
+                        <div class="drawer-item-text">
+                            <strong>PDF Tools</strong>
+                            <span>Merge, split, compress, and sign PDFs</span>
+                        </div>
+                    </a>
+                    <a href="/image-tools" class="drawer-nav-item" data-route="/image-tools">
+                        <span class="drawer-item-icon">🖼️</span>
+                        <div class="drawer-item-text">
+                            <strong>Image Tools</strong>
+                            <span>Compress, convert, resize, and edit photos</span>
+                        </div>
+                    </a>
+                    <a href="/developer-tools" class="drawer-nav-item" data-route="/developer-tools">
+                        <span class="drawer-item-icon">💻</span>
+                        <div class="drawer-item-text">
+                            <strong>Developer Tools</strong>
+                            <span>JSON/SQL formatters, Base64, and JWT</span>
+                        </div>
+                    </a>
+                    <a href="/calculators" class="drawer-nav-item" data-route="/calculators">
+                        <span class="drawer-item-icon">🧮</span>
+                        <div class="drawer-item-text">
+                            <strong>Calculators</strong>
+                            <span>EMI, SIP, GST, BMI, and CGPA</span>
+                        </div>
+                    </a>
+                    <a href="/text-tools" class="drawer-nav-item" data-route="/text-tools">
+                        <span class="drawer-item-icon">📝</span>
+                        <div class="drawer-item-text">
+                            <strong>Text & Content</strong>
+                            <span>Word count, case convert, and diff check</span>
+                        </div>
+                    </a>
+                    <a href="/student-tools" class="drawer-nav-item" data-route="/student-tools">
+                        <span class="drawer-item-icon">🎓</span>
+                        <div class="drawer-item-text">
+                            <strong>Student Utilities</strong>
+                            <span>Pomodoro, GPA converters, and citations</span>
+                        </div>
+                    </a>
+                    <a href="/media-tools" class="drawer-nav-item" data-route="/media-tools">
+                        <span class="drawer-item-icon">🎵</span>
+                        <div class="drawer-item-text">
+                            <strong>Audio & Video</strong>
+                            <span>Trim audio clips and convert video</span>
+                        </div>
+                    </a>
+                </nav>
+
+                <div class="drawer-section-label">EXPLORE & LEARN</div>
+                <nav class="drawer-nav-list" aria-label="Mobile Guides and Info">
+                    <a href="/blog" class="drawer-nav-item" data-route="/blog">
+                        <span class="drawer-item-icon">📚</span>
+                        <div class="drawer-item-text">
+                            <strong>Knowledge Hub</strong>
+                            <span>Step-by-step tutorials and productivity guides</span>
+                        </div>
+                    </a>
+                    <a href="/about" class="drawer-nav-item" data-route="/about">
+                        <span class="drawer-item-icon">ℹ️</span>
+                        <div class="drawer-item-text">
+                            <strong>About Platform</strong>
+                            <span>Mission, architecture & privacy commitment</span>
+                        </div>
+                    </a>
+                </nav>
+
+                <!-- Drawer Theme Switcher -->
+                <div class="drawer-theme-box">
+                    <span class="drawer-theme-label">Appearance</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="iosThemeToggle" aria-label="Toggle dark/light theme">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="theme-text" id="themeLabel">Dark Mode</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Search Modal (Triggered by Search Icon Button) -->
+        <div class="mobile-search-modal" id="mobileSearchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search Modal">
+            <div class="mobile-search-dialog">
+                <div class="mobile-search-input-box">
+                    <span class="modal-search-icon">🔍</span>
+                    <input type="text" id="modalSearchInput" placeholder="Search 77+ online tools..." aria-label="Search tools">
+                    <button type="button" class="modal-close-search-btn" id="modalCloseSearchBtn" aria-label="Close search">✕</button>
+                </div>
+                <div class="modal-search-results" id="modalSearchResults" role="listbox" aria-label="Search suggestions"></div>
+                <div class="modal-search-suggestions">
+                    <span class="suggestion-label">Popular Searches:</span>
                     <div class="suggestion-pills">
-                        <button type="button" class="suggestion-pill" data-query="PDF">📄 PDF Merger</button>
-                        <button type="button" class="suggestion-pill" data-query="Image">🖼️ Image Converter</button>
-                        <button type="button" class="suggestion-pill" data-query="CGPA">🎓 CGPA Calculator</button>
-                        <button type="button" class="suggestion-pill" data-query="EMI">📊 EMI Calculator</button>
+                        <button type="button" class="suggestion-pill" data-query="PDF Merge">📄 PDF Merge</button>
+                        <button type="button" class="suggestion-pill" data-query="Compress Image">🖼️ Compress Image</button>
+                        <button type="button" class="suggestion-pill" data-query="EMI">💰 EMI Calculator</button>
+                        <button type="button" class="suggestion-pill" data-query="GST">💸 GST Calculator</button>
                         <button type="button" class="suggestion-pill" data-query="Password">🔒 Password Generator</button>
                     </div>
                 </div>
@@ -112,22 +179,46 @@ export const renderHeader = () => {
         </div>
     `;
 
+    // Dynamic Header Scroll Shadow Listener (RAF-throttled & JSDOM safe)
+    let scrollTicking = false;
+    const safeRaf = (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function')
+        ? window.requestAnimationFrame
+        : (cb) => setTimeout(cb, 16);
+
+    const handleScroll = () => {
+        if (!scrollTicking) {
+            safeRaf(() => {
+                if (typeof window !== 'undefined' && window.scrollY > 15) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                scrollTicking = false;
+            });
+            scrollTicking = true;
+        }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
     // References
     const searchInput = header.querySelector('#globalSearch');
     const drawerSearchInput = header.querySelector('#drawerSearchInput');
     const mobileHeaderSearchBtn = header.querySelector('#mobileHeaderSearchBtn');
     const mobileBtn = header.querySelector('#mobileMenuBtn');
     const drawerCloseBtn = header.querySelector('#drawerCloseBtn');
-    const navMenu = header.querySelector('#navMenu');
+    const navMenu = header.querySelector('#mobileNavDrawer') || header.querySelector('#navMenu');
     const overlay = header.querySelector('#mobileNavOverlay');
     const iosThemeToggle = header.querySelector('#iosThemeToggle');
     const themeLabel = header.querySelector('#themeLabel');
+    const desktopThemeBtn = header.querySelector('#desktopThemeBtn');
+    const desktopThemeIcon = header.querySelector('#desktopThemeIcon');
 
     // Mobile Search Overlay References
-    const mobileSearchOverlay = header.querySelector('#mobileSearchOverlay');
-    const mobileSearchBoxInput = header.querySelector('#mobileSearchBoxInput');
+    const mobileSearchOverlay = header.querySelector('#mobileSearchModal') || header.querySelector('#mobileSearchOverlay');
+    const mobileSearchBoxInput = header.querySelector('#modalSearchInput') || header.querySelector('#mobileSearchBoxInput');
     const clearMobileSearchBtn = header.querySelector('#clearMobileSearchBtn');
-    const closeMobileSearchBtn = header.querySelector('#closeMobileSearchBtn');
+    const closeMobileSearchBtn = header.querySelector('#modalCloseSearchBtn') || header.querySelector('#closeMobileSearchBtn');
 
     let isDrawerPushedState = false;
     let isSearchPushedState = false;
@@ -143,25 +234,51 @@ export const renderHeader = () => {
         });
     });
 
-
-    // Theme Management Logic (Preserves existing theme attributes)
+    // Theme Management Logic
     const currentTheme = safeStorage.getItem('theme', 'dark');
     document.documentElement.setAttribute('data-theme', currentTheme);
-    iosThemeToggle.checked = currentTheme === 'dark';
-    themeLabel.textContent = currentTheme === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode';
+    if (iosThemeToggle) iosThemeToggle.checked = currentTheme === 'dark';
+    if (themeLabel) themeLabel.textContent = currentTheme === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode';
+    if (desktopThemeIcon) desktopThemeIcon.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
 
     const updateTheme = (newTheme) => {
         document.documentElement.setAttribute('data-theme', newTheme);
         safeStorage.setItem('theme', newTheme);
         Analytics.event(AnalyticsEvents.THEME_CHANGE, { to: newTheme });
-        iosThemeToggle.checked = newTheme === 'dark';
-        themeLabel.textContent = newTheme === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode';
+        if (iosThemeToggle) iosThemeToggle.checked = newTheme === 'dark';
+        if (themeLabel) themeLabel.textContent = newTheme === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode';
+        if (desktopThemeIcon) desktopThemeIcon.textContent = newTheme === 'dark' ? '🌙' : '☀️';
     };
 
-    iosThemeToggle.addEventListener('change', (e) => {
-        const newTheme = e.target.checked ? 'dark' : 'light';
-        updateTheme(newTheme);
-    });
+    if (iosThemeToggle) {
+        iosThemeToggle.addEventListener('change', (e) => {
+            const newTheme = e.target.checked ? 'dark' : 'light';
+            updateTheme(newTheme);
+        });
+    }
+
+    if (desktopThemeBtn) {
+        desktopThemeBtn.addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            updateTheme(next);
+        });
+    }
+
+    // Active Navigation Highlight
+    const updateActiveNav = () => {
+        const path = window.location.pathname;
+        header.querySelectorAll('.desktop-nav-link, .nav-link').forEach(link => {
+            const href = link.getAttribute('href') || link.getAttribute('data-route');
+            if (href === path || (path === '/' && href === '/')) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    };
+    updateActiveNav();
+    window.addEventListener('popstate', updateActiveNav);
 
     // Sync Live Search between inputs
     const syncSearch = (val) => {
@@ -182,19 +299,20 @@ export const renderHeader = () => {
         }
     };
 
-    drawerSearchInput.addEventListener('input', (e) => syncSearch(e.target.value));
-    mobileSearchBoxInput.addEventListener('input', (e) => syncSearch(e.target.value));
+    if (drawerSearchInput) drawerSearchInput.addEventListener('input', (e) => syncSearch(e.target.value));
+    if (mobileSearchBoxInput) mobileSearchBoxInput.addEventListener('input', (e) => syncSearch(e.target.value));
     
-    clearMobileSearchBtn.addEventListener('click', () => {
-        syncSearch('');
-        mobileSearchBoxInput.focus();
-    });
+    if (clearMobileSearchBtn) {
+        clearMobileSearchBtn.addEventListener('click', () => {
+            syncSearch('');
+            if (mobileSearchBoxInput) mobileSearchBoxInput.focus();
+        });
+    }
 
     // Mobile Search Overlay Functions
     const openSearchOverlay = () => {
-        if (mobileSearchOverlay.classList.contains('active')) return;
+        if (!mobileSearchOverlay || mobileSearchOverlay.classList.contains('active')) return;
         
-        // Close drawer if open
         closeMenu();
 
         mobileSearchOverlay.classList.add('active');
@@ -206,16 +324,18 @@ export const renderHeader = () => {
             isSearchPushedState = true;
         }
 
-        setTimeout(() => mobileSearchBoxInput.focus(), 100);
+        setTimeout(() => {
+            if (mobileSearchBoxInput) mobileSearchBoxInput.focus();
+        }, 100);
     };
 
     const closeSearchOverlay = (fromPopState = false) => {
-        if (!mobileSearchOverlay.classList.contains('active')) return;
+        if (!mobileSearchOverlay || !mobileSearchOverlay.classList.contains('active')) return;
 
         mobileSearchOverlay.classList.remove('active');
         mobileSearchOverlay.setAttribute('aria-hidden', 'true');
         
-        if (!navMenu.classList.contains('active')) {
+        if (navMenu && !navMenu.classList.contains('active')) {
             document.body.style.overflow = '';
         }
 
@@ -229,16 +349,20 @@ export const renderHeader = () => {
             isSearchPushedState = false;
         }
 
-        setTimeout(() => mobileHeaderSearchBtn.focus(), 50);
+        setTimeout(() => {
+            if (mobileHeaderSearchBtn) mobileHeaderSearchBtn.focus();
+        }, 50);
     };
 
-    mobileHeaderSearchBtn.addEventListener('click', openSearchOverlay);
-    closeMobileSearchBtn.addEventListener('click', () => closeSearchOverlay());
-    mobileSearchOverlay.addEventListener('click', (e) => {
-        if (e.target === mobileSearchOverlay) closeSearchOverlay();
-    });
+    if (mobileHeaderSearchBtn) mobileHeaderSearchBtn.addEventListener('click', openSearchOverlay);
+    if (closeMobileSearchBtn) closeMobileSearchBtn.addEventListener('click', () => closeSearchOverlay());
+    if (mobileSearchOverlay) {
+        mobileSearchOverlay.addEventListener('click', (e) => {
+            if (e.target === mobileSearchOverlay) closeSearchOverlay();
+        });
+    }
 
-    // Global Keyboard Shortcut (Ctrl + K)
+    // Global Keyboard Shortcut (Ctrl + K / Cmd + K)
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
@@ -252,25 +376,29 @@ export const renderHeader = () => {
 
     // Drawer Open / Close Functions
     const closeMenu = (fromPopState = false) => {
-        if (!navMenu.classList.contains('active')) return;
+        if (!navMenu || !navMenu.classList.contains('active')) return;
 
-        mobileBtn.classList.remove('active');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-        mobileBtn.setAttribute('aria-label', 'Open navigation menu');
+        if (mobileBtn) {
+            mobileBtn.classList.remove('active');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            mobileBtn.setAttribute('aria-label', 'Open navigation menu');
+        }
         
         navMenu.classList.remove('active');
         navMenu.setAttribute('aria-hidden', 'true');
         
-        overlay.classList.remove('active');
-        overlay.setAttribute('aria-hidden', 'true');
+        if (overlay) {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+        }
         
-        if (!mobileSearchOverlay.classList.contains('active')) {
+        if (!mobileSearchOverlay || !mobileSearchOverlay.classList.contains('active')) {
             document.body.style.overflow = '';
         }
 
         if (isDrawerPushedState && !fromPopState) {
             isDrawerPushedState = false;
-            if (window.history.state?.drawerOpen) {
+            if (window.history.state?.menuOpen) {
                 window.history.back();
             }
         }
@@ -278,74 +406,73 @@ export const renderHeader = () => {
             isDrawerPushedState = false;
         }
 
-        setTimeout(() => mobileBtn.focus(), 50);
+        if (mobileBtn) mobileBtn.focus();
     };
 
-    const openMenu = (focusSearch = false) => {
-        if (navMenu.classList.contains('active')) return;
+    const openMenu = () => {
+        if (!navMenu || navMenu.classList.contains('active')) return;
 
-        // Close search overlay if open
         closeSearchOverlay();
 
-        mobileBtn.classList.add('active');
-        mobileBtn.setAttribute('aria-expanded', 'true');
-        mobileBtn.setAttribute('aria-label', 'Close navigation menu');
+        if (mobileBtn) {
+            mobileBtn.classList.add('active');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            mobileBtn.setAttribute('aria-label', 'Close navigation menu');
+        }
         
         navMenu.classList.add('active');
         navMenu.setAttribute('aria-hidden', 'false');
         
-        overlay.classList.add('active');
-        overlay.setAttribute('aria-hidden', 'false');
+        if (overlay) {
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+        }
         
         document.body.style.overflow = 'hidden';
 
         if (!isDrawerPushedState) {
-            window.history.pushState({ drawerOpen: true }, '');
+            window.history.pushState({ menuOpen: true }, '');
             isDrawerPushedState = true;
         }
 
         setTimeout(() => {
-            if (focusSearch && drawerSearchInput) {
+            if (drawerSearchInput) {
                 drawerSearchInput.focus();
-            } else {
+            } else if (drawerCloseBtn) {
                 drawerCloseBtn.focus();
             }
         }, 100);
     };
 
     const toggleMenu = () => {
-        if (navMenu.classList.contains('active')) {
+        if (navMenu && navMenu.classList.contains('active')) {
             closeMenu();
         } else {
-            openMenu(false);
+            openMenu();
         }
     };
 
-    // Event Listeners
-    mobileBtn.addEventListener('click', toggleMenu);
-    drawerCloseBtn.addEventListener('click', () => closeMenu());
-    overlay.addEventListener('click', () => closeMenu());
+    if (mobileBtn) mobileBtn.addEventListener('click', toggleMenu);
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', () => closeMenu());
+    if (overlay) overlay.addEventListener('click', () => closeMenu());
 
-    // Navigation Links Click Handler
-    header.querySelectorAll('.nav-link, .drawer-cta-btn').forEach(link => {
+    header.querySelectorAll('.nav-link, .drawer-nav-item, .drawer-cta-btn').forEach(link => {
         link.addEventListener('click', () => {
             closeMenu();
         });
     });
 
-    // Keyboard Accessibility: Escape key and Focus Trap
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            if (navMenu.classList.contains('active')) {
+            if (navMenu && navMenu.classList.contains('active')) {
                 closeMenu();
             }
-            if (mobileSearchOverlay.classList.contains('active')) {
+            if (mobileSearchOverlay && mobileSearchOverlay.classList.contains('active')) {
                 closeSearchOverlay();
             }
         }
 
-        // Focus Trap inside drawer
-        if (navMenu.classList.contains('active') && e.key === 'Tab') {
+        if (navMenu && navMenu.classList.contains('active') && e.key === 'Tab') {
             const focusableEls = navMenu.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
             if (focusableEls.length > 0) {
                 const firstFocusable = focusableEls[0];
@@ -366,16 +493,14 @@ export const renderHeader = () => {
         }
     });
 
-    // Android / Browser Back Button Listener
     window.addEventListener('popstate', () => {
-        if (navMenu.classList.contains('active')) {
+        if (navMenu && navMenu.classList.contains('active')) {
             closeMenu(true);
         }
-        if (mobileSearchOverlay.classList.contains('active')) {
+        if (mobileSearchOverlay && mobileSearchOverlay.classList.contains('active')) {
             closeSearchOverlay(true);
         }
     });
 
     return header;
 };
-

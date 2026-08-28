@@ -3,28 +3,14 @@ import './styles/main.css';
 
 import { tools, categories, toKebabCase } from './tools/toolRegistry.js';
 import { renderHeader } from './components/Header.js';
-import { renderHero } from './components/Hero.js';
 import { renderFooter } from './components/Footer.js';
-import { createToolCard } from './utils/dom.js';
-import { safeStorage } from './utils/safeStorage.js';
-import { initErrorHandling } from './utils/errorHandler.js';
 import { Analytics, AnalyticsEvents } from './analytics/analytics.js';
 import { updateSEO } from './seo.js';
 import { initRouter, navigate } from './router.js';
 import { renderHomePage } from './components/HomePage.js';
-import { renderToolPage } from './components/LandingPage.js';
-import { renderCategoryPage } from './components/CategoryPage.js';
-import { renderArticlePage } from './components/ArticlePage.js';
-import { renderContentHubPage } from './components/ContentHubPage.js';
-import { renderAdminDashboard } from './components/AdminDashboard.js';
-import { renderPrivacyPolicy } from './components/legal/PrivacyPolicy.js';
-import { renderTermsOfService } from './components/legal/TermsOfService.js';
-import { renderDisclaimer } from './components/legal/Disclaimer.js';
-import { renderContact } from './components/legal/Contact.js';
-import { renderAbout } from './components/legal/About.js';
 import { articles } from './tools/articleRegistry.js';
 import { initWebVitals } from './utils/webVitals.js';
-import { getFavorites, getRecentlyUsed, isFavorite, logSearchQuery } from './utils/userStorage.js';
+import { initErrorHandling } from './utils/errorHandler.js';
 
 // Initialize Web Vitals observer
 initWebVitals();
@@ -132,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     app.appendChild(footer);
 
     // 4. Initialize History Router
-    initRouter((rawPath) => {
+    initRouter(async (rawPath) => {
         // Track analytics page view on route transition
         Analytics.pageView(rawPath);
 
@@ -155,12 +141,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update SEO dynamically (Canonical, OG URL, JSON-LD) using normalized path
         updateSEO(path);
+
+        // Smooth fast page enter transition without forced reflow
+        mainContent.classList.remove('page-transition-enter');
+        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(() => {
+                mainContent.classList.add('page-transition-enter');
+            });
+        } else {
+            mainContent.classList.add('page-transition-enter');
+        }
         
         if (path === '/' || path === '/index.html') {
-            document.title = 'Student Utility Hub - 50+ Free Online Tools & Calculators';
+            document.title = 'Student Utility Hub - 77+ Free Online Tools & Calculators';
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
-                metaDesc.setAttribute('content', 'Student Utility Hub offers 75+ free online client-side tools for PDF, images, calculators, and developers. Fast, secure, and processes all files locally.');
+                metaDesc.setAttribute('content', 'Student Utility Hub offers 77+ free online client-side tools for PDF, images, calculators, and developers. Fast, secure, and processes all files locally.');
             }
             renderHomePage(mainContent);
         } else if (path.startsWith('/tools/')) {
@@ -179,13 +175,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (path !== canonicalPath) {
                     window.history.replaceState({}, '', canonicalPath);
                 }
+                const { renderToolPage } = await import('./components/LandingPage.js');
                 renderToolPage(mainContent, tool);
             } else {
                 render404(mainContent);
             }
         } else if (path === '/blog') {
+            const { renderContentHubPage } = await import('./components/ContentHubPage.js');
             renderContentHubPage(mainContent);
         } else if (path === '/analytics-dashboard') {
+            const { renderAdminDashboard } = await import('./components/AdminDashboard.js');
             renderAdminDashboard(mainContent);
         } else if (path.startsWith('/guides/')) {
             const slug = path.split('/guides/')[1];
@@ -199,19 +198,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (path !== canonicalPath) {
                     window.history.replaceState({}, '', canonicalPath);
                 }
+                const { renderArticlePage } = await import('./components/ArticlePage.js');
                 renderArticlePage(mainContent, article);
             } else {
                 render404(mainContent);
             }
         } else if (path === '/privacy-policy') {
+            const { renderPrivacyPolicy } = await import('./components/legal/PrivacyPolicy.js');
             renderPrivacyPolicy(mainContent);
         } else if (path === '/terms-of-service') {
+            const { renderTermsOfService } = await import('./components/legal/TermsOfService.js');
             renderTermsOfService(mainContent);
         } else if (path === '/disclaimer') {
+            const { renderDisclaimer } = await import('./components/legal/Disclaimer.js');
             renderDisclaimer(mainContent);
         } else if (path === '/contact') {
+            const { renderContact } = await import('./components/legal/Contact.js');
             renderContact(mainContent);
         } else if (path === '/about') {
+            const { renderAbout } = await import('./components/legal/About.js');
             renderAbout(mainContent);
         } else {
             const category = getCategoryByPath(path);
@@ -220,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (path !== canonicalPath) {
                     window.history.replaceState({}, '', canonicalPath);
                 }
+                const { renderCategoryPage } = await import('./components/CategoryPage.js');
                 renderCategoryPage(mainContent, category);
             } else {
                 render404(mainContent);

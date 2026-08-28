@@ -4,6 +4,7 @@ import { articles } from '../tools/articleRegistry.js';
 import { renderHero } from './Hero.js';
 import { navigate } from '../router.js';
 import { Analytics, AnalyticsEvents } from '../analytics/analytics.js';
+import { initScrollReveal } from '../utils/scrollReveal.js';
 
 export const renderHomePage = (container) => {
     container.innerHTML = `
@@ -15,34 +16,34 @@ export const renderHomePage = (container) => {
             <div id="hero-section"></div>
 
             <!-- 2. Trust & Value Strip -->
-            <section class="trust-value-section" aria-label="Why use Student Utility Hub">
+            <section class="trust-value-section reveal-on-scroll" aria-label="Why use Student Utility Hub">
                 <div class="section-header-compact">
                     <span class="section-kicker">BUILT FOR SPEED & SIMPLICITY</span>
                     <h2 class="section-heading-sm">Why use Student Utility Hub?</h2>
                 </div>
                 <div class="trust-grid">
-                    <div class="trust-card">
+                    <div class="trust-card hover-lift">
                         <div class="trust-icon-box">⚡</div>
                         <div class="trust-text">
                             <h3>100% Free to Use</h3>
                             <p>Every utility is completely free with no subscriptions, trials, or hidden fees.</p>
                         </div>
                     </div>
-                    <div class="trust-card">
+                    <div class="trust-card hover-lift">
                         <div class="trust-icon-box">🔒</div>
                         <div class="trust-text">
                             <h3>Privacy-Conscious</h3>
                             <p>Applicable tools process files directly in your browser without unnecessary server uploads.</p>
                         </div>
                     </div>
-                    <div class="trust-card">
+                    <div class="trust-card hover-lift">
                         <div class="trust-icon-box">🚀</div>
                         <div class="trust-text">
                             <h3>Zero Sign-Up Needed</h3>
                             <p>Jump straight into any calculator, converter, or editor without creating an account.</p>
                         </div>
                     </div>
-                    <div class="trust-card">
+                    <div class="trust-card hover-lift">
                         <div class="trust-icon-box">📱</div>
                         <div class="trust-text">
                             <h3>Lightweight & Responsive</h3>
@@ -53,7 +54,7 @@ export const renderHomePage = (container) => {
             </section>
 
             <!-- 3. Popular & Useful Tools Section -->
-            <section class="popular-tools-section" id="popular-tools-section" aria-label="Popular and Useful Tools">
+            <section class="popular-tools-section reveal-on-scroll" id="popular-tools-section" aria-label="Popular and Useful Tools">
                 <div class="section-header">
                     <div>
                         <span class="section-kicker">DISCOVER TOP UTILITIES</span>
@@ -76,7 +77,7 @@ export const renderHomePage = (container) => {
             <div class="ad-placeholder inline-ad" style="margin: 3rem 0;"></div>
 
             <!-- 4. Task-Based Discovery Section ("What are you trying to do?") -->
-            <section class="task-discovery-section" id="task-discovery" aria-label="Task-Based Discovery">
+            <section class="task-discovery-section reveal-on-scroll" id="task-discovery" aria-label="Task-Based Discovery">
                 <div class="section-header text-center">
                     <span class="section-kicker">INTENT-FIRST EXPLORATION</span>
                     <h2 class="section-heading">What are you trying to do?</h2>
@@ -84,57 +85,69 @@ export const renderHomePage = (container) => {
                 </div>
                 
                 <div class="task-grid">
-                    <a href="/pdf-tools" class="task-card">
-                        <div class="task-icon">📄</div>
+                    <a href="/pdf-tools" class="task-card hover-lift">
+                        <div class="task-icon-wrapper">
+                            <span class="task-icon">📄</span>
+                        </div>
                         <div class="task-content">
                             <h3>Work with a PDF</h3>
                             <p>Compress file sizes, merge multiple PDFs, split pages, add watermarks, or digitally sign.</p>
-                            <span class="task-link-text">Browse PDF Tools →</span>
+                            <span class="task-link-text">Browse PDF Tools <span class="task-arrow">→</span></span>
                         </div>
                     </a>
                     
-                    <a href="/image-tools" class="task-card">
-                        <div class="task-icon">🖼️</div>
+                    <a href="/image-tools" class="task-card hover-lift">
+                        <div class="task-icon-wrapper">
+                            <span class="task-icon">🖼️</span>
+                        </div>
                         <div class="task-content">
                             <h3>Optimize an Image</h3>
                             <p>Resize dimensions, compress KB size, convert formats (JPG, PNG, WEBP), or remove backgrounds.</p>
-                            <span class="task-link-text">Browse Image Tools →</span>
+                            <span class="task-link-text">Browse Image Tools <span class="task-arrow">→</span></span>
                         </div>
                     </a>
                     
-                    <a href="/calculators" class="task-card">
-                        <div class="task-icon">🧮</div>
+                    <a href="/calculators" class="task-card hover-lift">
+                        <div class="task-icon-wrapper">
+                            <span class="task-icon">🧮</span>
+                        </div>
                         <div class="task-content">
                             <h3>Calculate Something</h3>
                             <p>Compute GST tax slabs, loan EMIs, SIP wealth returns, compound interest, BMI, or CGPA.</p>
-                            <span class="task-link-text">Browse Calculators →</span>
+                            <span class="task-link-text">Browse Calculators <span class="task-arrow">→</span></span>
                         </div>
                     </a>
                     
-                    <a href="/developer-tools" class="task-card">
-                        <div class="task-icon">💻</div>
+                    <a href="/developer-tools" class="task-card hover-lift">
+                        <div class="task-icon-wrapper">
+                            <span class="task-icon">💻</span>
+                        </div>
                         <div class="task-content">
                             <h3>Developer Tasks</h3>
                             <p>Format JSON/SQL, decode JWT tokens, generate cryptographic hashes, test Regex, or encode Base64.</p>
-                            <span class="task-link-text">Browse Dev Tools →</span>
+                            <span class="task-link-text">Browse Dev Tools <span class="task-arrow">→</span></span>
                         </div>
                     </a>
                     
-                    <a href="/text-tools" class="task-card">
-                        <div class="task-icon">📝</div>
+                    <a href="/text-tools" class="task-card hover-lift">
+                        <div class="task-icon-wrapper">
+                            <span class="task-icon">📝</span>
+                        </div>
                         <div class="task-content">
                             <h3>Format & Analyze Text</h3>
                             <p>Count words and characters, convert letter casing, diff check, clean whitespace, or remove duplicate lines.</p>
-                            <span class="task-link-text">Browse Text Tools →</span>
+                            <span class="task-link-text">Browse Text Tools <span class="task-arrow">→</span></span>
                         </div>
                     </a>
                     
-                    <a href="/student-tools" class="task-card">
-                        <div class="task-icon">🎓</div>
+                    <a href="/student-tools" class="task-card hover-lift">
+                        <div class="task-icon-wrapper">
+                            <span class="task-icon">🎓</span>
+                        </div>
                         <div class="task-content">
                             <h3>Study & Academic Utilities</h3>
                             <p>Track study intervals with Pomodoro timers, format bibliography citations (APA/MLA), and convert GPA scales.</p>
-                            <span class="task-link-text">Browse Student Tools →</span>
+                            <span class="task-link-text">Browse Student Tools <span class="task-arrow">→</span></span>
                         </div>
                     </a>
                 </div>
@@ -143,7 +156,7 @@ export const renderHomePage = (container) => {
             <!-- 5. Category Showcase Sections -->
             <div id="category-showcase-section">
                 <!-- PDF Showcase -->
-                <section class="category-showcase-block" id="pdf-showcase">
+                <section class="category-showcase-block reveal-on-scroll" id="pdf-showcase">
                     <div class="showcase-header">
                         <div>
                             <span class="showcase-tag">DOCUMENT SUITE</span>
@@ -159,7 +172,7 @@ export const renderHomePage = (container) => {
                 </section>
 
                 <!-- Image Showcase -->
-                <section class="category-showcase-block" id="image-showcase">
+                <section class="category-showcase-block reveal-on-scroll" id="image-showcase">
                     <div class="showcase-header">
                         <div>
                             <span class="showcase-tag">MEDIA & GRAPHICS</span>
@@ -175,7 +188,7 @@ export const renderHomePage = (container) => {
                 </section>
 
                 <!-- Developer & Text Showcase -->
-                <section class="category-showcase-block" id="dev-showcase">
+                <section class="category-showcase-block reveal-on-scroll" id="dev-showcase">
                     <div class="showcase-header">
                         <div>
                             <span class="showcase-tag">ENGINEERING & TEXT</span>
@@ -191,7 +204,7 @@ export const renderHomePage = (container) => {
                 </section>
 
                 <!-- Calculators Showcase -->
-                <section class="category-showcase-block" id="calc-showcase">
+                <section class="category-showcase-block reveal-on-scroll" id="calc-showcase">
                     <div class="showcase-header">
                         <div>
                             <span class="showcase-tag">FINANCE & MATH</span>
@@ -207,7 +220,7 @@ export const renderHomePage = (container) => {
                 </section>
 
                 <!-- Student Utilities Showcase -->
-                <section class="category-showcase-block" id="student-showcase">
+                <section class="category-showcase-block reveal-on-scroll" id="student-showcase">
                     <div class="showcase-header">
                         <div>
                             <span class="showcase-tag">ACADEMIC & FOCUS</span>
@@ -223,32 +236,36 @@ export const renderHomePage = (container) => {
                 </section>
             </div>
 
-            <!-- 6. How It Works Section -->
-            <section class="how-it-works-section" aria-label="How Student Utility Hub Works">
+            <!-- 6. How It Works Section with Visual Process Connector -->
+            <section class="how-it-works-section reveal-on-scroll" aria-label="How Student Utility Hub Works">
                 <div class="section-header text-center">
                     <span class="section-kicker">STREAMLINED WORKFLOW</span>
                     <h2 class="section-heading">How Student Utility Hub Works</h2>
                     <p class="section-subheading">Complete your everyday tasks in three simple steps directly in your browser.</p>
                 </div>
                 
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-badge">01</div>
-                        <div class="step-icon">🎯</div>
+                <div class="steps-grid-connected">
+                    <div class="step-card-connected hover-lift">
+                        <div class="step-badge-connected">01</div>
+                        <div class="step-icon-connected">🎯</div>
                         <h3>Choose a Tool</h3>
                         <p>Search or pick from 77+ free utilities for PDFs, images, text formatting, and calculations.</p>
                     </div>
                     
-                    <div class="step-card">
-                        <div class="step-badge">02</div>
-                        <div class="step-icon">📥</div>
+                    <div class="step-connector-line" aria-hidden="true"></div>
+                    
+                    <div class="step-card-connected hover-lift">
+                        <div class="step-badge-connected">02</div>
+                        <div class="step-icon-connected">📥</div>
                         <h3>Upload or Enter Data</h3>
                         <p>Select your file or paste your text. Applicable tools process data securely in browser memory.</p>
                     </div>
                     
-                    <div class="step-card">
-                        <div class="step-badge">03</div>
-                        <div class="step-icon">⚡</div>
+                    <div class="step-connector-line" aria-hidden="true"></div>
+                    
+                    <div class="step-card-connected hover-lift">
+                        <div class="step-badge-connected">03</div>
+                        <div class="step-icon-connected">⚡</div>
                         <h3>Get Your Result</h3>
                         <p>Download your optimized document, copy converted output, or review calculated results instantly.</p>
                     </div>
@@ -256,7 +273,7 @@ export const renderHomePage = (container) => {
             </section>
 
             <!-- 7. Privacy & Browser Processing Section -->
-            <section class="privacy-highlight-section" aria-label="Privacy and Browser Processing">
+            <section class="privacy-highlight-section reveal-on-scroll" aria-label="Privacy and Browser Processing">
                 <div class="privacy-container">
                     <div class="privacy-content">
                         <span class="section-kicker">TRANSPARENT ARCHITECTURE</span>
@@ -307,12 +324,12 @@ export const renderHomePage = (container) => {
                                 <div class="visual-flow">
                                     <div class="flow-node">📁 Your File</div>
                                     <div class="flow-arrow">→</div>
-                                    <div class="flow-node highlight">⚙️ Web API Processing</div>
+                                    <div class="flow-node highlight">⚙️ Browser Sandbox</div>
                                     <div class="flow-arrow">→</div>
-                                    <div class="flow-node">💾 Download</div>
+                                    <div class="flow-node">💾 Instant Result</div>
                                 </div>
                                 <div class="visual-footer">
-                                    <span>🛡️ No remote file transmission on client-side tools</span>
+                                    <span>🛡️ Zero remote file retention on client-side tools</span>
                                 </div>
                             </div>
                         </div>
@@ -321,7 +338,7 @@ export const renderHomePage = (container) => {
             </section>
 
             <!-- 8. Guides & Knowledge Hub Section -->
-            <section class="guides-section" aria-label="Guides and Learning">
+            <section class="guides-section reveal-on-scroll" aria-label="Guides and Learning">
                 <div class="section-header">
                     <div>
                         <span class="section-kicker">PRACTICAL TUTORIALS</span>
@@ -338,7 +355,7 @@ export const renderHomePage = (container) => {
             </section>
 
             <!-- 9. SEO Educational Content Section -->
-            <section class="seo-overview-section" aria-label="Overview of Student Utility Hub">
+            <section class="seo-overview-section reveal-on-scroll" aria-label="Overview of Student Utility Hub">
                 <article class="seo-overview-article">
                     <header class="seo-article-header">
                         <span class="section-kicker">ONLINE UTILITIES DIRECTORY</span>
@@ -359,7 +376,7 @@ export const renderHomePage = (container) => {
             </section>
 
             <!-- 10. Frequently Asked Questions (FAQ) Section -->
-            <section class="faq-section" aria-label="Frequently Asked Questions">
+            <section class="faq-section reveal-on-scroll" aria-label="Frequently Asked Questions">
                 <div class="section-header text-center">
                     <span class="section-kicker">CLEAR ANSWERS</span>
                     <h2 class="section-heading">Frequently Asked Questions</h2>
@@ -370,17 +387,21 @@ export const renderHomePage = (container) => {
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
                             <span>What is Student Utility Hub?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                            <span class="faq-icon-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </button>
                         <div class="faq-answer" hidden>
-                            <p>Student Utility Hub is a free online platform featuring 75+ versatile productivity tools across PDF management, image conversion, developer utilities, financial calculators, text formatting, and student study aids.</p>
+                            <p>Student Utility Hub is a free online platform featuring 77+ versatile productivity tools across PDF management, image conversion, developer utilities, financial calculators, text formatting, and student study aids.</p>
                         </div>
                     </div>
                     
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
                             <span>Are all tools on Student Utility Hub free to use?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                            <span class="faq-icon-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </button>
                         <div class="faq-answer" hidden>
                             <p>Yes. All tools on Student Utility Hub are 100% free with no subscriptions, trials, paywalls, or usage caps.</p>
@@ -390,7 +411,9 @@ export const renderHomePage = (container) => {
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
                             <span>Do I need to install software or create an account?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                            <span class="faq-icon-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </button>
                         <div class="faq-answer" hidden>
                             <p>No. You do not need to register, create an account, or download any software. All utilities run directly inside your web browser on desktop, tablet, or smartphone.</p>
@@ -400,7 +423,9 @@ export const renderHomePage = (container) => {
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
                             <span>How does browser-based processing work?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                            <span class="faq-icon-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </button>
                         <div class="faq-answer" hidden>
                             <p>Many of our utilities utilize client-side JavaScript, WebAssembly, HTML5 Canvas, and Web Cryptography APIs to transform files and calculate values directly on your computer, eliminating the need to upload files to external servers.</p>
@@ -410,7 +435,9 @@ export const renderHomePage = (container) => {
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
                             <span>Can I use Student Utility Hub on mobile devices?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                            <span class="faq-icon-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </button>
                         <div class="faq-answer" hidden>
                             <p>Yes. Student Utility Hub is fully responsive and optimized for mobile browsers, including touch-friendly inputs, quick search overlays, and responsive tool interfaces.</p>
@@ -420,17 +447,19 @@ export const renderHomePage = (container) => {
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
                             <span>Can I use the tools offline?</span>
-                            <span class="faq-icon" aria-hidden="true">+</span>
+                            <span class="faq-icon-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </button>
                         <div class="faq-answer" hidden>
-                            <p>Yes. Student Utility Hub is configured as a Progressive Web App (PWA) that caches core application assets, allowing many client-side calculators and utilities to work even without an active internet connection.</p>
+                            <p>Yes. Student Utility Hub caches core application assets, allowing many client-side calculators and utilities to work even without an active internet connection.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- 11. Final Call-to-Action Section -->
-            <section class="final-cta-section" aria-label="Explore all tools CTA">
+            <section class="final-cta-section reveal-on-scroll" aria-label="Explore all tools CTA">
                 <div class="final-cta-box">
                     <div class="final-cta-ambient" aria-hidden="true"></div>
                     <span class="final-cta-badge">GET STARTED IN SECONDS</span>
@@ -480,7 +509,6 @@ export const renderHomePage = (container) => {
 
         displayTools.forEach((tool, index) => {
             const card = createToolCard(tool);
-            card.style.animation = `fadeInUp 0.4s ease forwards ${index * 0.03}s`;
             
             const btn = card.querySelector('.tool-button');
             if (btn) {
@@ -532,9 +560,8 @@ export const renderHomePage = (container) => {
             showcaseTools = tools.filter(t => t.category === 'student').slice(0, 4);
         }
 
-        showcaseTools.forEach((tool, idx) => {
+        showcaseTools.forEach((tool) => {
             const card = createToolCard(tool);
-            card.style.animation = `fadeInUp 0.4s ease forwards ${idx * 0.04}s`;
             
             const btn = card.querySelector('.tool-button');
             if (btn) {
@@ -551,22 +578,22 @@ export const renderHomePage = (container) => {
     const guidesGrid = container.querySelector('#homepageGuidesGrid');
     if (guidesGrid && articles.length > 0) {
         const featuredArticles = articles.slice(0, 4);
-        featuredArticles.forEach((art, index) => {
+        featuredArticles.forEach((art) => {
             const guideCard = document.createElement('article');
-            guideCard.className = 'guide-card';
+            guideCard.className = 'guide-card hover-lift';
             guideCard.innerHTML = `
                 <div class="guide-card-header">
                     <span class="guide-badge">📚 GUIDE</span>
-                    <span class="guide-read-time">${art.readTime || '4 min read'}</span>
+                    <span class="guide-read-time">⏱️ ${art.readTime || '4 min read'}</span>
                 </div>
                 <div class="guide-card-body">
                     <h3 class="guide-title">${escapeHtml(art.title)}</h3>
                     <p class="guide-summary">${escapeHtml(art.summary)}</p>
                 </div>
                 <div class="guide-card-footer">
-                    <a href="/guides/${art.slug}" class="guide-link-btn" data-slug="${art.slug}">
+                    <a href="/guides/${art.slug}" class="guide-link-btn" data-slug="${art.slug}" aria-label="Read guide: ${escapeHtml(art.title)}">
                         <span>Read Guide</span>
-                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        <svg class="guide-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
                 </div>
             `;
@@ -594,21 +621,18 @@ export const renderHomePage = (container) => {
         });
     });
 
-    // 6. Interactive FAQ Accordion
+    // 6. Interactive FAQ Accordion with Smooth Animation
     const faqItems = container.querySelectorAll('.faq-item');
     faqItems.forEach(item => {
         const questionBtn = item.querySelector('.faq-question');
         const answerEl = item.querySelector('.faq-answer');
-        const icon = item.querySelector('.faq-icon');
 
         if (questionBtn && answerEl) {
             questionBtn.addEventListener('click', () => {
                 const isExpanded = questionBtn.getAttribute('aria-expanded') === 'true';
                 
-                // Toggle current
                 questionBtn.setAttribute('aria-expanded', !isExpanded);
                 answerEl.hidden = isExpanded;
-                if (icon) icon.textContent = isExpanded ? '+' : '−';
                 item.classList.toggle('open', !isExpanded);
             });
         }
@@ -633,6 +657,9 @@ export const renderHomePage = (container) => {
             }
         });
     }
+
+    // Initialize Scroll Reveal
+    initScrollReveal(container);
 };
 
 function escapeHtml(str) {

@@ -8,6 +8,7 @@ import { navigate } from '../router.js';
 import { addRecentlyUsed, isFavorite, toggleFavorite } from '../utils/userStorage.js';
 import { Analytics, AnalyticsEvents } from '../analytics/analytics.js';
 import { createAdSlot } from '../monetization/AdSlot.js';
+import { initScrollReveal } from '../utils/scrollReveal.js';
 
 export const renderToolPage = async (container, tool) => {
     addRecentlyUsed(tool.id);
@@ -67,7 +68,7 @@ export const renderToolPage = async (container, tool) => {
 
             <!-- Related Guides Section -->
             ${relatedGuide ? `
-                <div class="tool-guide-card">
+                <div class="tool-guide-card hover-lift">
                     <div class="tool-guide-info">
                         <h4>📖 Step-by-Step Guide for ${tool.name}</h4>
                         <p>${relatedGuide.summary}</p>
@@ -184,7 +185,7 @@ export const renderToolPage = async (container, tool) => {
     const seoContentContainer = container.querySelector('#seoContentContainer');
     seoContentContainer.innerHTML = generateSEOHTML(tool);
 
-    // Populate Related Tools (Smart Internal Linking 3.0: prioritize category tools, then complementary tools)
+    // Populate Related Tools
     const relatedGrid = container.querySelector('#relatedToolsGrid');
     let relatedList = tools.filter(t => t.category === tool.category && t.id !== tool.id);
     if (relatedList.length < 6) {
@@ -205,4 +206,6 @@ export const renderToolPage = async (container, tool) => {
         }
         relatedGrid.appendChild(card);
     });
+
+    initScrollReveal(container);
 };

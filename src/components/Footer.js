@@ -7,7 +7,7 @@ export const renderFooter = () => {
         <div class="footer-container">
             <div class="footer-brand">
                 <a href="/" style="display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; margin-bottom:1rem;">
-                    <img src="/logo.png" alt="Student Utility Hub Logo" class="footer-logo" style="height: 42px; width: auto; object-fit: contain;" />
+                    <img src="/logo.png" alt="Student Utility Hub Logo" class="footer-logo" width="42" height="42" loading="lazy" decoding="async" style="height: 42px; width: 42px; object-fit: contain;" />
                     <span style="font-size:1.3rem; font-weight:700; color:var(--text-primary);">Student Utility Hub</span>
                 </a>
                 <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.6; max-width:320px;">

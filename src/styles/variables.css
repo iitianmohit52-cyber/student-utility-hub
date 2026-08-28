@@ -1,49 +1,86 @@
-/* Design System 2.0 - Enterprise SaaS Tokens */
+/* ==========================================================================
+   Student Utility Hub - Design System 3.0 Tokens
+   Modern Productivity SaaS & AI Utility Aesthetics
+   ========================================================================== */
+
 :root {
     --max-width: 1440px;
     --page-padding-mobile: 1rem;
-    --page-padding-desktop: 1.75rem;
+    --page-padding-desktop: 2rem;
     
-    /* Dark Mode (Default Premium Obsidian / Slate) */
-    --background-color: #090d16;
-    --surface-color: #111726;
-    --surface-elevated: #182032;
-    --surface-glass: rgba(17, 23, 38, 0.75);
+    /* ----------------------------------------------------------------------
+       Dark Mode Tokens (Default Premium Obsidian / Slate)
+       ---------------------------------------------------------------------- */
+    --background-color: #0b0f19;
+    --background-subtle: #0f172a;
+    --surface-color: #131c2e;
+    --surface-elevated: #1a253c;
+    --surface-glass: rgba(19, 28, 46, 0.78);
+    --surface-glass-heavy: rgba(15, 23, 42, 0.88);
     
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
+    --text-inverse: #0f172a;
     
+    /* Brand Accent Colors */
     --accent-color: #3b82f6;
     --accent-hover: #2563eb;
+    --accent-light: rgba(59, 130, 246, 0.12);
     --accent-glow: rgba(59, 130, 246, 0.35);
-    --accent-purple: #8b5cf6;
-    --accent-pink: #ec4899;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
     
+    --accent-purple: #8b5cf6;
+    --accent-purple-light: rgba(139, 92, 246, 0.12);
+    --accent-pink: #ec4899;
+    --accent-cyan: #06b6d4;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    
+    --success-color: #10b981;
+    --success-light: rgba(16, 185, 129, 0.12);
+    --danger-color: #ef4444;
+    --danger-light: rgba(239, 68, 68, 0.12);
+    --warning-color: #f59e0b;
+    --warning-light: rgba(245, 158, 11, 0.12);
+    --info-color: #06b6d4;
+    --info-light: rgba(6, 182, 212, 0.12);
+    
+    /* Gradients */
     --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
     --gradient-accent: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+    --gradient-emerald: linear-gradient(135deg, #059669 0%, #10b981 100%);
     --gradient-card-glow: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
-    --gradient-hero: linear-gradient(180deg, rgba(59, 130, 246, 0.12) 0%, rgba(139, 92, 246, 0.04) 50%, transparent 100%);
+    --gradient-hero: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.18) 0%, rgba(139, 92, 246, 0.08) 35%, transparent 70%);
+    --gradient-radial-subtle: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
     
-    --header-background: rgba(9, 13, 22, 0.82);
-    --tool-card-background: rgba(17, 23, 38, 0.65);
+    /* Header & Tool Cards */
+    --header-background: rgba(11, 15, 25, 0.82);
+    --header-border: rgba(255, 255, 255, 0.08);
+    --header-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    
+    --tool-card-background: rgba(19, 28, 46, 0.7);
     --tool-card-border: rgba(255, 255, 255, 0.08);
-    --tool-card-hover-border: rgba(59, 130, 246, 0.45);
-    --tool-card-hover: rgba(24, 32, 50, 0.85);
+    --tool-card-hover-border: rgba(59, 130, 246, 0.5);
+    --tool-card-hover: rgba(26, 37, 60, 0.9);
     
-    --glass-bg: rgba(17, 23, 38, 0.55);
+    --glass-bg: rgba(19, 28, 46, 0.6);
     --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.45);
+    --glass-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.45);
     
+    /* Shadow Scale */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 30px var(--accent-glow);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.55);
+    --shadow-glow: 0 0 35px var(--accent-glow);
+    --shadow-glow-purple: 0 0 35px rgba(139, 92, 246, 0.3);
+    --shadow-inner: inset 0 1px 2px rgba(255, 255, 255, 0.05);
     
-    --soft-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-    --card-hover-box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    --soft-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --card-hover-box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
     
     /* Spacing Scale */
     --space-2xs: 4px;
@@ -58,68 +95,103 @@
     --space-5xl: 96px;
     
     /* Border Radii */
+    --radius-xs: 4px;
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
-    --radius-xl: 24px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
     --radius-full: 9999px;
     
+    /* Typography */
     --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', 'Roboto Mono', Consolas, Monaco, monospace;
     --primary-color: var(--accent-color);
-    --primary-light: rgba(59, 130, 246, 0.12);
     
-    --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Motion Durations & Easing */
+    --transition-micro: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-normal: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-slow: 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out-cubic: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     
-    --ad-placeholder-bg: rgba(17, 23, 38, 0.5);
+    /* Ad Containers */
+    --ad-placeholder-bg: rgba(19, 28, 46, 0.5);
     --ad-placeholder-border: rgba(255, 255, 255, 0.08);
 }
 
+/* ----------------------------------------------------------------------
+   Light Mode Tokens (Crisp Porcelain / Precision Slate)
+   ---------------------------------------------------------------------- */
 [data-theme="light"] {
-    /* Light Mode Premium (Crisp Porcelain / Slate) */
     --background-color: #f8fafc;
+    --background-subtle: #f1f5f9;
     --surface-color: #ffffff;
-    --surface-elevated: #f1f5f9;
-    --surface-glass: rgba(255, 255, 255, 0.85);
+    --surface-elevated: #ffffff;
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --surface-glass-heavy: rgba(255, 255, 255, 0.95);
     
     --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #94a3b8;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --text-inverse: #f8fafc;
     
     --accent-color: #2563eb;
     --accent-hover: #1d4ed8;
-    --accent-glow: rgba(37, 99, 235, 0.25);
+    --accent-light: rgba(37, 99, 235, 0.08);
+    --accent-glow: rgba(37, 99, 235, 0.22);
+    
     --accent-purple: #7c3aed;
+    --accent-purple-light: rgba(124, 58, 237, 0.08);
     --accent-pink: #db2777;
+    --accent-cyan: #0891b2;
+    --accent-emerald: #059669;
+    --accent-amber: #d97706;
+    --accent-rose: #e11d48;
+    
     --success-color: #059669;
+    --success-light: rgba(5, 150, 105, 0.08);
     --danger-color: #dc2626;
+    --danger-light: rgba(220, 38, 38, 0.08);
+    --warning-color: #d97706;
+    --warning-light: rgba(217, 119, 6, 0.08);
+    --info-color: #0891b2;
+    --info-light: rgba(8, 145, 178, 0.08);
     
     --gradient-primary: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
     --gradient-accent: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    --gradient-purple: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    --gradient-emerald: linear-gradient(135deg, #047857 0%, #059669 100%);
     --gradient-card-glow: linear-gradient(90deg, #2563eb, #7c3aed, #db2777);
-    --gradient-hero: linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, rgba(124, 58, 237, 0.03) 50%, transparent 100%);
+    --gradient-hero: radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.12) 0%, rgba(124, 58, 237, 0.04) 35%, transparent 70%);
+    --gradient-radial-subtle: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 60%);
     
-    --header-background: rgba(255, 255, 255, 0.85);
-    --tool-card-background: rgba(255, 255, 255, 0.9);
-    --tool-card-border: rgba(226, 232, 240, 1);
-    --tool-card-hover-border: rgba(37, 99, 235, 0.4);
-    --tool-card-hover: rgba(248, 250, 252, 1);
+    --header-background: rgba(255, 255, 255, 0.88);
+    --header-border: rgba(226, 232, 240, 0.9);
+    --header-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
     
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(0, 0, 0, 0.08);
-    --glass-shadow: 0 16px 40px 0 rgba(31, 38, 135, 0.08);
+    --tool-card-background: #ffffff;
+    --tool-card-border: #e2e8f0;
+    --tool-card-hover-border: rgba(37, 99, 235, 0.5);
+    --tool-card-hover: #ffffff;
     
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.1);
-    --shadow-glow: 0 0 30px var(--accent-glow);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(226, 232, 240, 0.8);
+    --glass-shadow: 0 20px 40px 0 rgba(31, 38, 135, 0.06);
     
-    --soft-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-    --card-hover-box-shadow: 0 20px 40px rgba(37, 99, 235, 0.12);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.09);
+    --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.12);
+    --shadow-glow: 0 0 35px var(--accent-glow);
+    --shadow-glow-purple: 0 0 35px rgba(124, 58, 237, 0.2);
+    --shadow-inner: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    
+    --soft-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    --card-hover-box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15);
     
     --ad-placeholder-bg: rgba(241, 245, 249, 0.8);
     --ad-placeholder-border: rgba(226, 232, 240, 1);

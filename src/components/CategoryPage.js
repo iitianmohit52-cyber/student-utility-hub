@@ -3,6 +3,7 @@ import { articles } from '../tools/articleRegistry.js';
 import { createToolCard } from '../utils/dom.js';
 import { navigate } from '../router.js';
 import { injectJSONLDSchemas } from './SEOContentEngine.js';
+import { initScrollReveal } from '../utils/scrollReveal.js';
 
 export const renderCategoryPage = (container, category) => {
     const catTools = tools.filter(t => t.category === category.id);
@@ -351,4 +352,6 @@ export const renderCategoryPage = (container, category) => {
             navigate(link.getAttribute('href'));
         };
     });
+
+    initScrollReveal(container);
 };

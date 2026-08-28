@@ -48,6 +48,7 @@ export const renderHero = (container) => {
         <div class="hero-ambient-glow" aria-hidden="true">
             <div class="ambient-orb ambient-orb-1"></div>
             <div class="ambient-orb ambient-orb-2"></div>
+            <div class="ambient-grid-overlay"></div>
         </div>
         
         <div class="hero-content">
@@ -56,7 +57,7 @@ export const renderHero = (container) => {
             <div class="hero-badge-wrapper">
                 <span class="hero-badge">
                     <span class="badge-dot"></span>
-                    ${tools.length}+ Free Online Tools
+                    ${tools.length}+ Free Client-Side Tools
                 </span>
             </div>
             
@@ -69,7 +70,7 @@ export const renderHero = (container) => {
                 Zero registration, privacy-first processing, and 100% free to use.
             </p>
             
-            <!-- Hero Search-First Bar -->
+            <!-- Hero Search-First Bar (Command Palette Feel) -->
             <div class="hero-search-wrapper" role="search" aria-label="Search all tools">
                 <div class="hero-search-box">
                     <span class="hero-search-icon" aria-hidden="true">🔍</span>
@@ -77,7 +78,7 @@ export const renderHero = (container) => {
                         type="text" 
                         id="heroSearchInput" 
                         class="hero-search-input" 
-                        placeholder="Search for a tool... e.g. Compress PDF, QR Generator, GST Calculator" 
+                        placeholder="Search for a tool... e.g. Merge PDF, Image Compressor, GST Calculator, JSON Formatter" 
                         autocomplete="off" 
                         spellcheck="false"
                         aria-label="Search all online tools"
@@ -85,7 +86,7 @@ export const renderHero = (container) => {
                         aria-controls="heroSearchResults"
                     />
                     <button type="button" class="hero-search-clear-btn" id="heroSearchClearBtn" aria-label="Clear search query" style="display: none;">✕</button>
-                    <span class="hero-search-shortcut" aria-hidden="true">Ctrl K</span>
+                    <span class="hero-search-shortcut" aria-hidden="true"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
                 </div>
                 
                 <!-- Live Search Dropdown Suggestions -->
@@ -96,6 +97,7 @@ export const renderHero = (container) => {
             <div class="hero-cta-group">
                 <button type="button" class="primary-btn hero-cta-btn" id="heroExploreBtn" aria-label="Explore all tools">
                     <span>⚡ Explore All Tools</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </button>
                 <button type="button" class="secondary-btn hero-secondary-btn" id="heroBrowseCatBtn" aria-label="Browse categories">
                     <span>📂 Browse Categories</span>
@@ -186,7 +188,7 @@ export const renderHero = (container) => {
             const kwMatch = tool.keywords && tool.keywords.some(k => k.toLowerCase().includes(cleanQuery));
             const catMatch = tool.category.toLowerCase().includes(cleanQuery);
             return nameMatch || descMatch || kwMatch || catMatch;
-        }).slice(0, 7); // Max 7 suggestions in hero dropdown
+        }).slice(0, 7);
 
         if (matchedTools.length === 0) {
             searchResults.innerHTML = `
@@ -237,7 +239,6 @@ export const renderHero = (container) => {
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             renderHeroSearchResults(e.target.value);
-            // Also sync with global search if present
             const globalSearch = document.getElementById('globalSearch');
             if (globalSearch && globalSearch !== searchInput) {
                 globalSearch.value = e.target.value;

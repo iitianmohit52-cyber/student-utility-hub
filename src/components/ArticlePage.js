@@ -3,6 +3,7 @@ import { articles } from '../tools/articleRegistry.js';
 import { navigate } from '../router.js';
 import { addRecentlyRead } from '../utils/userStorage.js';
 import { SITE_URL } from '../config.js';
+import { initScrollReveal } from '../utils/scrollReveal.js';
 
 export const renderArticlePage = (container, article) => {
     addRecentlyRead(article.slug);
@@ -184,6 +185,8 @@ export const renderArticlePage = (container, article) => {
             navigate(href);
         };
     });
+
+    initScrollReveal(container);
 };
 
 const injectArticleSchemas = (article) => {
