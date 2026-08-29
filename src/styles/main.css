@@ -820,20 +820,21 @@ button:active,
     overflow: hidden;
     z-index: -1;
     pointer-events: none;
+    contain: paint layout;
 }
 
 .ambient-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.5;
-    will-change: transform;
+    filter: blur(30px);
+    opacity: 0.45;
+    pointer-events: none;
 }
 
 .ambient-orb-1 {
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%);
     top: -80px;
     left: 20%;
 }
@@ -841,7 +842,7 @@ button:active,
 .ambient-orb-2 {
     width: 350px;
     height: 350px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 70%);
     top: 10%;
     right: 15%;
 }

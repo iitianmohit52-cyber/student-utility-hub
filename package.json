@@ -20,7 +20,10 @@
     "indexnow": "node scripts/submit_indexnow.js"
   },
   "devDependencies": {
+    "chrome-remote-interface": "^0.34.0",
     "jsdom": "^30.0.1",
+    "lighthouse": "^13.4.1",
+    "puppeteer-core": "^25.9.0",
     "vite": "^5.0.0"
   }
 }

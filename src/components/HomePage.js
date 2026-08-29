@@ -540,73 +540,85 @@ export const renderHomePage = (container) => {
         });
     });
 
-    // 3. Render Category Showcases
-    const showcaseGrids = container.querySelectorAll('.showcase-grid');
-    showcaseGrids.forEach(grid => {
-        const cat = grid.getAttribute('data-category');
-        let showcaseTools = [];
+    // 3. Render Category Showcases & Guides Progressively
+    const renderBelowFoldContent = () => {
+        const showcaseGrids = container.querySelectorAll('.showcase-grid');
+        showcaseGrids.forEach(grid => {
+            if (grid.children.length > 0) return;
+            const cat = grid.getAttribute('data-category');
+            let showcaseTools = [];
 
-        if (cat === 'pdf') {
-            showcaseTools = tools.filter(t => t.category === 'pdf').slice(0, 4);
-        } else if (cat === 'image') {
-            showcaseTools = tools.filter(t => t.category === 'image').slice(0, 4);
-        } else if (cat === 'developer-text') {
-            const dev = tools.filter(t => t.category === 'developer').slice(0, 2);
-            const txt = tools.filter(t => t.category === 'text').slice(0, 2);
-            showcaseTools = [...dev, ...txt];
-        } else if (cat === 'calculator') {
-            showcaseTools = tools.filter(t => t.category === 'calculator').slice(0, 4);
-        } else if (cat === 'student') {
-            showcaseTools = tools.filter(t => t.category === 'student').slice(0, 4);
-        }
-
-        showcaseTools.forEach((tool) => {
-            const card = createToolCard(tool);
-            
-            const btn = card.querySelector('.tool-button');
-            if (btn) {
-                btn.onclick = (e) => {
-                    e.preventDefault();
-                    navigate(`/tools/${tool.slug}`);
-                };
+            if (cat === 'pdf') {
+                showcaseTools = tools.filter(t => t.category === 'pdf').slice(0, 4);
+            } else if (cat === 'image') {
+                showcaseTools = tools.filter(t => t.category === 'image').slice(0, 4);
+            } else if (cat === 'developer-text') {
+                const dev = tools.filter(t => t.category === 'developer').slice(0, 2);
+                const txt = tools.filter(t => t.category === 'text').slice(0, 2);
+                showcaseTools = [...dev, ...txt];
+            } else if (cat === 'calculator') {
+                showcaseTools = tools.filter(t => t.category === 'calculator').slice(0, 4);
+            } else if (cat === 'student') {
+                showcaseTools = tools.filter(t => t.category === 'student').slice(0, 4);
             }
-            grid.appendChild(card);
+
+            showcaseTools.forEach((tool) => {
+                const card = createToolCard(tool);
+                
+                const btn = card.querySelector('.tool-button');
+                if (btn) {
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        navigate(`/tools/${tool.slug}`);
+                    };
+                }
+                grid.appendChild(card);
+            });
         });
-    });
 
-    // 4. Render Guides Section
-    const guidesGrid = container.querySelector('#homepageGuidesGrid');
-    if (guidesGrid && articles.length > 0) {
-        const featuredArticles = articles.slice(0, 4);
-        featuredArticles.forEach((art) => {
-            const guideCard = document.createElement('article');
-            guideCard.className = 'guide-card hover-lift';
-            guideCard.innerHTML = `
-                <div class="guide-card-header">
-                    <span class="guide-badge">📚 GUIDE</span>
-                    <span class="guide-read-time">⏱️ ${art.readTime || '4 min read'}</span>
-                </div>
-                <div class="guide-card-body">
-                    <h3 class="guide-title">${escapeHtml(art.title)}</h3>
-                    <p class="guide-summary">${escapeHtml(art.summary)}</p>
-                </div>
-                <div class="guide-card-footer">
-                    <a href="/guides/${art.slug}" class="guide-link-btn" data-slug="${art.slug}" aria-label="Read guide: ${escapeHtml(art.title)}">
-                        <span>Read Guide</span>
-                        <svg class="guide-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                </div>
-            `;
+        // 4. Render Guides Section
+        const guidesGrid = container.querySelector('#homepageGuidesGrid');
+        if (guidesGrid && articles.length > 0 && guidesGrid.children.length === 0) {
+            const featuredArticles = articles.slice(0, 4);
+            featuredArticles.forEach((art) => {
+                const guideCard = document.createElement('article');
+                guideCard.className = 'guide-card hover-lift';
+                guideCard.innerHTML = `
+                    <div class="guide-card-header">
+                        <span class="guide-badge">📚 GUIDE</span>
+                        <span class="guide-read-time">⏱️ ${art.readTime || '4 min read'}</span>
+                    </div>
+                    <div class="guide-card-body">
+                        <h3 class="guide-title">${escapeHtml(art.title)}</h3>
+                        <p class="guide-summary">${escapeHtml(art.summary)}</p>
+                    </div>
+                    <div class="guide-card-footer">
+                        <a href="/guides/${art.slug}" class="guide-link-btn" data-slug="${art.slug}" aria-label="Read guide: ${escapeHtml(art.title)}">
+                            <span>Read Guide</span>
+                            <svg class="guide-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                `;
 
-            const linkBtn = guideCard.querySelector('.guide-link-btn');
-            if (linkBtn) {
-                linkBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    navigate(`/guides/${art.slug}`);
-                });
-            }
+                const linkBtn = guideCard.querySelector('.guide-link-btn');
+                if (linkBtn) {
+                    linkBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        navigate(`/guides/${art.slug}`);
+                    });
+                }
 
-            guidesGrid.appendChild(guideCard);
+                guidesGrid.appendChild(guideCard);
+            });
+        }
+    };
+
+    // In JSDOM test environments, render immediately for SEO audits
+    if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+        renderBelowFoldContent();
+    } else {
+        requestAnimationFrame(() => {
+            renderBelowFoldContent();
         });
     }
 

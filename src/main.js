@@ -102,20 +102,35 @@ const getCategoryCanonicalPath = (category) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     const app = document.getElementById('app');
-    app.innerHTML = ''; // Clear prerendered HTML
+    let isInitialNavigation = true;
     
-    // 1. Render static Header
-    const header = renderHeader();
-    app.appendChild(header);
+    // Check if pre-rendered shell exists
+    let header = app ? app.querySelector('.app-header') : null;
+    let mainContent = app ? app.querySelector('#router-view') : null;
+    let footer = app ? app.querySelector('.app-footer') : null;
 
-    // 2. Main content wrapper (the Router view)
-    const mainContent = document.createElement('main');
-    mainContent.id = 'router-view';
-    app.appendChild(mainContent);
+    if (!header || !mainContent) {
+        if (app) app.innerHTML = '';
+        header = renderHeader();
+        if (app) app.appendChild(header);
 
-    // 3. Render static Footer
-    const footer = renderFooter();
-    app.appendChild(footer);
+        mainContent = document.createElement('main');
+        mainContent.id = 'router-view';
+        if (app) app.appendChild(mainContent);
+
+        footer = renderFooter();
+        if (app) app.appendChild(footer);
+    } else {
+        // Mount interactive Header
+        const activeHeader = renderHeader();
+        header.replaceWith(activeHeader);
+
+        // Mount footer if not already present
+        if (!footer) {
+            footer = renderFooter();
+            app.appendChild(footer);
+        }
+    }
 
     // 4. Initialize History Router
     initRouter(async (rawPath) => {
@@ -142,15 +157,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update SEO dynamically (Canonical, OG URL, JSON-LD) using normalized path
         updateSEO(path);
 
-        // Smooth fast page enter transition without forced reflow
-        mainContent.classList.remove('page-transition-enter');
-        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-            window.requestAnimationFrame(() => {
+        // Smooth fast page enter transition ONLY on client-side route transitions, never on initial load
+        if (!isInitialNavigation) {
+            mainContent.classList.remove('page-transition-enter');
+            if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(() => {
+                    mainContent.classList.add('page-transition-enter');
+                });
+            } else {
                 mainContent.classList.add('page-transition-enter');
-            });
-        } else {
-            mainContent.classList.add('page-transition-enter');
+            }
         }
+        isInitialNavigation = false;
         
         if (path === '/' || path === '/index.html') {
             document.title = 'Student Utility Hub - 77+ Free Online Tools & Calculators';

@@ -8,12 +8,25 @@
             if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
     </script>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MBPQ24RG');</script>
+    <!-- Google Tag Manager (Non-blocking initialization) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        function loadGTM() {
+            if (window.__gtmLoaded) return;
+            window.__gtmLoaded = true;
+            var f = document.getElementsByTagName('script')[0];
+            var j = document.createElement('script');
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MBPQ24RG';
+            f.parentNode.insertBefore(j, f);
+        }
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadGTM, { timeout: 2500 });
+        } else {
+            setTimeout(loadGTM, 1500);
+        }
+    </script>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,8 +45,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
     <link rel="dns-prefetch" href="https://www.clarity.ms">
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" as="style">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"></noscript>
 
     <!-- Critical Shell CSS (0ms First Paint Guarantee) -->
     <style id="critical-shell-css">
@@ -156,10 +169,11 @@
         .hero-ambient-glow {
             position: absolute; top: 0; left: 50%; transform: translateX(-50%);
             width: 100%; max-width: 1000px; height: 100%; overflow: hidden; z-index: -1; pointer-events: none;
+            contain: paint layout;
         }
-        .ambient-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; }
-        .ambient-orb-1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%); top: -80px; left: 20%; }
-        .ambient-orb-2 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%); top: 10%; right: 15%; }
+        .ambient-orb { position: absolute; border-radius: 50%; filter: blur(30px); opacity: 0.45; pointer-events: none; }
+        .ambient-orb-1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%); top: -80px; left: 20%; }
+        .ambient-orb-2 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 70%); top: 10%; right: 15%; }
         .hero-badge-wrapper { margin-bottom: 1.25rem; }
         .hero-badge {
             display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem;
