@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.title = 'Student Utility Hub - 77+ Free Online Tools & Calculators';
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
-                metaDesc.setAttribute('content', 'Student Utility Hub offers 77+ free online client-side tools for PDF, images, calculators, and developers. Fast, secure, and processes all files locally.');
+                metaDesc.setAttribute('content', '77+ free browser-based tools for students, developers, and creators. Merge PDFs, compress images, calculate EMI & CGPA with 100% private client-side processing.');
             }
             renderHomePage(mainContent);
         } else if (path.startsWith('/tools/')) {

@@ -293,8 +293,8 @@ const toolIntentMetadata = {
         seoDescription: 'Encode special characters for URL query strings (percent-encoding) and decode encoded URLs back to human-readable strings.'
     },
     regexTester: {
-        seoTitle: 'Regex Tester & Debugger – Real-Time Regular Expression Evaluator | Student Utility Hub',
-        seoDescription: 'Test regular expressions against sample text with real-time match highlighting, capture groups breakdown, and flag controls.'
+        seoTitle: 'Online Regex Tester & Evaluator (Real-Time Matcher) | Student Utility Hub',
+        seoDescription: 'Test and debug regular expressions in real-time with instant match highlighting, capture group extraction, regex cheat sheet, and common regex templates.'
     },
     colorPicker: {
         seoTitle: 'Color Picker & Hex Converter – HEX, RGB, HSL & CMYK Codes | Student Utility Hub',
@@ -335,8 +335,8 @@ const toolIntentMetadata = {
         seoDescription: 'Estimate future returns and wealth growth from monthly Systematic Investment Plans (SIP). Calculate compounding mutual fund investment values.'
     },
     bmiCalculator: {
-        seoTitle: 'BMI Calculator – Body Mass Index & WHO Health Classification | Student Utility Hub',
-        seoDescription: 'Calculate Body Mass Index (BMI) using metric (kg/cm) or imperial (lbs/inches) units. Includes WHO weight category classifications.'
+        seoTitle: 'BMI Calculator – Calculate Body Mass Index Online | Student Utility Hub',
+        seoDescription: 'Calculate your Body Mass Index (BMI) instantly using metric (kg/cm) or imperial (lbs/ft) measurements. See WHO weight categories and healthy BMI ranges.'
     },
     percentageCalculator: {
         seoTitle: 'Percentage Calculator – Calculate Percentages & Percent Change | Student Utility Hub',
@@ -553,6 +553,13 @@ export const categories = [
     { id: 'text', name: 'Text & Content', icon: '📝', description: 'Format, analyze, clean, and generate text.' },
     { id: 'developer', name: 'Developer Tools', icon: '💻', description: 'Utilities for coding, token decoding, and web development.' },
     { id: 'calculator', name: 'Calculators', icon: '🧮', description: 'Financial, tax, health, and mathematical calculators.' },
-    { id: 'student', name: 'Student Utilities', icon: '🎓', description: 'Tools for studying, Pomodoro timing, and academic success.' },
+    { 
+        id: 'student', 
+        name: 'Student Utilities', 
+        icon: '🎓', 
+        description: 'Free online academic tools for students. Calculate CGPA & GPA, run Pomodoro timers, and format citations with private client-side utilities.',
+        seoTitle: 'Student Utilities – Free GPA, CGPA & Study Tools | Student Utility Hub',
+        seoDescription: 'Free online academic utilities for students. Calculate CGPA & GPA, run Pomodoro study timers, format citations, and track grades with 100% private client-side tools.'
+    },
     { id: 'media', name: 'Audio & Video', icon: '🎵', description: 'Convert and trim media files locally.' }
 ];

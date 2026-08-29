@@ -11,10 +11,10 @@ export const renderCategoryPage = (container, category) => {
     const catArticles = articles.filter(a => a.category === category.id);
 
     // Set page SEO metadata dynamically
-    document.title = `${catName} - Free Client-Side Utilities | Student Utility Hub`;
+    document.title = category.seoTitle || `${catName} - Free Client-Side Utilities | Student Utility Hub`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-        metaDesc.setAttribute('content', category.description || `Browse our free online ${catName} matching highest productivity, speed, and privacy standards.`);
+        metaDesc.setAttribute('content', category.seoDescription || category.description || `Browse our free online ${catName} matching highest productivity, speed, and privacy standards.`);
     }
 
     // Inject Category Schemas

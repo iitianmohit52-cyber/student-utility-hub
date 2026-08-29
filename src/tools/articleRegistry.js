@@ -8,22 +8,22 @@ export const articles = [
     {
         id: 'how-to-merge-pdfs-guide',
         slug: 'how-to-merge-pdfs-guide',
-        title: 'How to Merge PDF Files Online: The Complete Guide',
-        summary: 'Learn how to combine multiple PDF documents into a single organized file securely using browser-native streams without uploading files to remote servers.',
+        title: 'How to Merge PDF Files Online (Combine Multiple PDFs Guide)',
+        summary: 'Learn how to combine multiple PDF documents into a single file in seconds. Free browser-based tutorial with zero file uploads and custom page ordering.',
         category: 'pdf',
         toolId: 'pdfMerge',
         type: 'guide',
         keywords: ['pdf merge', 'combine pdf', 'join pdf files', 'free pdf tools', 'browser pdf merger'],
         reviewedBy: 'SUH Document Engineering Panel',
         lastUpdated: 'August 2026',
-        version: '1.2.0',
+        version: '1.3.0',
         readTime: '6 min read',
         references: [
             'ISO 32000-1:2008 Document Management — Portable Document Format (PDF)',
             'Mozilla Developer Network (MDN) — ArrayBuffer and WebAssembly Streams'
         ],
         content: {
-            intro: 'Merging PDF documents is one of the most common productivity tasks in academic, legal, and corporate workflows. Whether you are assembling a multi-chapter academic thesis, consolidating monthly vendor invoices, or packaging signed contract addenda with identification proofs, having a unified document simplifies sharing, emailing, and digital archival. However, traditional online PDF utilities often introduce serious privacy risks by uploading confidential files to third-party cloud servers where they can be cached or intercepted. Student Utility Hub\'s PDF Merger solves this problem by using WebAssembly and client-side JavaScript streams, executing the entire page-concatenation process directly inside your web browser\'s isolated memory sandbox with zero network uploads.',
+            intro: 'Merging multiple PDF documents into a single organized file is essential for combining thesis chapters, application dossiers, and business reports. Here is how to combine PDF files in seconds with custom page ordering using client-side browser processing with zero server uploads.',
             steps: [
                 'Launch the PDF Merger tool on Student Utility Hub.',
                 'Click "Select PDF Files" or drag and drop all the PDF files you need to combine into the workspace.',
@@ -155,22 +155,22 @@ export const articles = [
     {
         id: 'emi-loan-repayment-guide',
         slug: 'emi-loan-repayment-guide',
-        title: 'Demystifying EMIs: How Monthly Loan Amortization Works',
-        summary: 'Understand the mathematical amortization formula behind EMI loans, compounding interest curves, and strategies to minimize total interest payouts.',
+        title: 'How to Calculate Loan EMI (Formula, Calculation & Amortization)',
+        summary: 'Learn how monthly loan EMIs are calculated using the standard mathematical formula: E = P × r × (1 + r)^n / ((1 + r)^n - 1). Includes worked examples.',
         category: 'calculator',
         toolId: 'emiCalculator',
         type: 'guide',
-        keywords: ['emi calculator', 'loan repayment', 'amortization schedule', 'interest rates', 'home loan emi'],
+        keywords: ['emi calculator', 'loan repayment', 'amortization schedule', 'interest rates', 'home loan emi', 'how to calculate emi'],
         reviewedBy: 'SUH Financial Advisor Panel',
         lastUpdated: 'August 2026',
-        version: '1.2.0',
+        version: '1.3.0',
         readTime: '7 min read',
         references: [
             'Reserve Bank of India (RBI) — Consumer Financial Literacy Guide on Retail Lending & Amortization',
             'Investopedia — Equated Monthly Installment (EMI) Formula & Debt Structures'
         ],
         content: {
-            intro: 'An Equated Monthly Installment (EMI) is a fixed monthly payment made by a borrower to a financial institution on a set calendar date. EMIs apply to personal loans, education loans, vehicle financing, and home mortgages. Every EMI payment comprises two distinct components: interest on the outstanding principal balance and a repayment towards the principal itself. In the early years of a loan, the majority of each installment goes towards interest, whereas later payments primarily reduce principal. Understanding this amortization curve allows borrowers to plan strategic pre-payments and save significant interest over the life of a loan.',
+            intro: 'An Equated Monthly Installment (EMI) is calculated using the formula: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n - 1), where P is loan principal, r is the periodic monthly interest rate (Annual Rate ÷ 12 ÷ 100), and n is the loan tenure in months. Here is how financial institutions determine your monthly payment, interest share, and amortization schedule.',
             steps: [
                 'Open the EMI Calculator on Student Utility Hub.',
                 'Enter the total principal loan amount you wish to borrow in the "Loan Amount" field.',
@@ -341,22 +341,22 @@ export const articles = [
     {
         id: 'how-to-calculate-sip-returns-guide',
         slug: 'how-to-calculate-sip-returns-guide',
-        title: 'How to Calculate SIP Returns: Compounding Formula & Wealth Growth',
-        summary: 'Understand the power of monthly Systematic Investment Plans (SIP), compounding interest curves, and long-term mutual fund wealth creation.',
+        title: 'How to Calculate SIP Returns (Formula, Examples & Compounding)',
+        summary: 'Learn how to calculate mutual fund SIP returns using the monthly compounding formula (FV = P × [((1 + i)^n - 1) / i] × (1 + i)) with worked examples.',
         category: 'calculator',
         toolId: 'sipCalculator',
         type: 'tutorial',
-        keywords: ['sip calculator', 'mutual fund returns', 'calculate sip', 'systematic investment plan', 'compound interest wealth'],
+        keywords: ['sip calculator', 'mutual fund returns', 'calculate sip', 'systematic investment plan', 'compound interest wealth', 'how to calculate sip returns'],
         reviewedBy: 'SUH Financial Advisor Panel',
         lastUpdated: 'August 2026',
-        version: '1.2.0',
+        version: '1.3.0',
         readTime: '7 min read',
         references: [
             'Association of Mutual Funds in India (AMFI) — Systematic Investment Plan Guidelines & Compounding Principles',
             'Investopedia — Dollar-Cost Averaging & Compounding Growth Models'
         ],
         content: {
-            intro: 'A Systematic Investment Plan (SIP) is an investment strategy that allows individuals to invest a fixed sum of money at regular intervals (typically monthly) into mutual funds or index funds rather than making infrequent lump-sum deposits. Through Rupee-Cost Averaging (buying more units when market prices are low and fewer units when prices are high) and the mathematical power of compound interest, SIPs allow students and early-career professionals to build substantial long-term wealth steadily. Student Utility Hub\'s SIP Calculator models future maturity values and compares total invested capital against compounding returns in real time.',
+            intro: 'Systematic Investment Plan (SIP) returns are calculated using the compound interest annuity formula: FV = P × [((1 + i)^n - 1) / i] × (1 + i), where P is your monthly investment amount, i is the periodic monthly interest rate (Annual Return ÷ 12 ÷ 100), and n is total monthly installments. Below is the mathematical breakdown, worked examples, and compounding wealth projections.',
             steps: [
                 'Open the SIP Calculator on Student Utility Hub.',
                 'Enter your planned monthly contribution amount (e.g. ₹5,000).',
@@ -387,21 +387,21 @@ export const articles = [
     {
         id: 'how-to-convert-images-to-pdf-guide',
         slug: 'how-to-convert-images-to-pdf-guide',
-        title: 'How to Convert Images (JPG, PNG, WebP) into a PDF Document Online',
-        summary: 'Compile multiple photos, scanned notes, and assignment pages into a single organized PDF file securely inside your browser.',
+        title: 'How to Convert Images to PDF Online (JPG, PNG to PDF Guide)',
+        summary: 'Convert JPG, PNG, and WebP images into a single clean PDF document securely in your browser. Step-by-step tutorial with zero server uploads.',
         category: 'pdf',
         toolId: 'imageToPdf',
         type: 'guide',
-        keywords: ['image to pdf', 'jpg to pdf', 'convert photo to pdf', 'combine images pdf', 'browser image compiler'],
+        keywords: ['image to pdf', 'jpg to pdf', 'convert photo to pdf', 'combine images pdf', 'browser image compiler', 'how to convert images to pdf'],
         reviewedBy: 'SUH Document Engineering Panel',
         lastUpdated: 'August 2026',
-        version: '1.2.0',
+        version: '1.3.0',
         readTime: '6 min read',
         references: [
             'ISO 32000-1:2008 PDF Specifications — Raster Image Embedding Standards'
         ],
         content: {
-            intro: 'Submitting handwritten academic assignments, scanned identification cards, photographed receipts, or creative portfolios as loose image files is messy and frequently rejected by university assignment portals and corporate accounting systems. Compiling multiple pictures into a single organized PDF document standardizes page orientation, preserves visual resolution, and creates a clean, easily shareable file. Student Utility Hub\'s Image to PDF Converter compiles JPG, PNG, and WebP images into standardized PDF documents natively in your web browser without sending your private photos across the network.',
+            intro: 'Converting images (JPG, PNG, WebP) into a compiled PDF document allows you to assemble multi-page assignments, receipts, and photo scans into one clean file. Our browser-native Image to PDF tool converts and compiles your pictures locally in seconds with zero file uploads, protecting your private documents.',
             steps: [
                 'Open the Image to PDF Converter on Student Utility Hub.',
                 'Click "Select Images" or drag and drop your photos into the workspace.',
@@ -433,22 +433,22 @@ export const articles = [
     {
         id: 'how-to-convert-cgpa-to-percentage-guide',
         slug: 'how-to-convert-cgpa-to-percentage-guide',
-        title: 'How to Convert CGPA to Percentage: University Formulas & Conversion Rules',
-        summary: 'Master university CGPA and GPA percentage conversion formulas for CBSE, AICTE, and international academic grading systems.',
+        title: 'How to Convert CGPA to Percentage (9.5x Formula & Examples)',
+        summary: 'Convert CGPA to percentage instantly using the standard CBSE 9.5x formula. See step-by-step conversion examples, grading scales, and calculation rules.',
         category: 'calculator',
         toolId: 'cgpaCalculator',
         type: 'tutorial',
-        keywords: ['cgpa to percentage', 'convert gpa to percentage', 'cbse cgpa formula', 'calculate percentage from cgpa', 'aicte gpa converter'],
+        keywords: ['cgpa to percentage', 'convert gpa to percentage', 'cbse cgpa formula', 'calculate percentage from cgpa', 'aicte gpa converter', 'how to convert cgpa to percentage'],
         reviewedBy: 'SUH Academic Evaluation Panel',
         lastUpdated: 'August 2026',
-        version: '1.2.0',
+        version: '1.3.0',
         readTime: '6 min read',
         references: [
             'Central Board of Secondary Education (CBSE) — Official Examination Byelaws and CGPA Conversion Norms',
             'All India Council for Technical Education (AICTE) — Standardized Grading Guidelines'
         ],
         content: {
-            intro: 'Converting Cumulative Grade Point Average (CGPA) into an equivalent percentage score is a mandatory step when applying for university entrance exams, corporate job placements, scholarship applications, and higher education admissions abroad. However, because different educational boards and universities utilize different conversion standards (such as the standard CBSE/AICTE 9.5 multiplier vs. linear 10x scales), reporting the correct percentage is essential. Student Utility Hub\'s CGPA to Percentage Calculator provides instantaneous, accurate score conversions aligned with official academic standards.',
+            intro: 'To convert Cumulative Grade Point Average (CGPA) into percentage under standard CBSE and AICTE guidelines, multiply your CGPA by 9.5 (Percentage = CGPA × 9.5). For example, an 8.4 CGPA equals 79.80%. Below is the complete step-by-step calculation breakdown, worked conversion examples, university grading scales, and our instant online conversion calculator.',
             steps: [
                 'Open the CGPA to Percentage Calculator on Student Utility Hub.',
                 'Enter your cumulative CGPA or SGPA score (e.g. 8.4) in the input field.',
@@ -479,22 +479,22 @@ export const articles = [
     {
         id: 'how-to-use-pomodoro-technique-guide',
         slug: 'how-to-use-pomodoro-technique-guide',
-        title: 'How to Master the Pomodoro Technique: Boost Study & Work Focus',
-        summary: 'Learn how to eliminate digital distractions and maximize study productivity using structured 25-minute focus intervals and strategic cognitive breaks.',
+        title: 'How to Use the Pomodoro Technique (25/5 Study Method Guide)',
+        summary: 'Master the 25-minute Pomodoro study routine. Learn how structured 25/5 focus intervals eliminate distractions, with study schedules and break rules.',
         category: 'student',
         toolId: 'pomodoroTimer',
         type: 'guide',
-        keywords: ['pomodoro technique', 'study focus timer', 'productivity technique', '25 minute focus block', 'study intervals'],
+        keywords: ['pomodoro technique', 'study focus timer', 'productivity technique', '25 minute focus block', 'study intervals', 'how to use pomodoro technique'],
         reviewedBy: 'SUH Cognitive Productivity Panel',
         lastUpdated: 'August 2026',
-        version: '1.2.0',
+        version: '1.3.0',
         readTime: '6 min read',
         references: [
             'The Pomodoro Technique by Francesco Cirillo',
             'Journal of Educational Psychology — Spaced Learning and Cognitive Recovery Intervals'
         ],
         content: {
-            intro: 'The Pomodoro Technique, created by Francesco Cirillo in the late 1980s, is one of the most widely researched and effective time-management frameworks for students, developers, and writers. Modern studying is constantly interrupted by notifications, social media, and digital cognitive overload. By structuring workloads into uninterrupted 25-minute focus blocks separated by 5-minute restorative breaks, the technique prevents mental exhaustion, eliminates procrastination, and maintains deep focus. Student Utility Hub\'s Pomodoro Study Timer provides a clean, client-side study timer with customizable intervals and sound notifications.',
+            intro: 'The Pomodoro Technique is a time-management framework that structures study and work sessions into uninterrupted 25-minute focus intervals followed by 5-minute restorative breaks. After completing four consecutive cycles (called Pomodoros), you take a longer 15-to-30 minute break. Here is how to implement the 25/5 study routine, eliminate digital distractions, and sustain deep mental focus.',
             steps: [
                 'Choose one specific task, chapter, or problem set you want to accomplish.',
                 'Open the Pomodoro Timer on Student Utility Hub.',
