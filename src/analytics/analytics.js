@@ -33,7 +33,60 @@ class AnalyticsSystem {
         initPerformanceMonitoring((name, data) => this.track(name, data));
         initErrorReporting((name, data) => this.track(name, data));
 
+        // Initialize non-invasive referral attribution
+        this.initReferralAttribution();
+
         this.initialized = true;
+    }
+
+    /**
+     * Non-invasive Referral Attribution Capture (Captures UTM/Referrer on landing without PII or canonical alteration)
+     */
+    initReferralAttribution() {
+        try {
+            if (typeof window === 'undefined') return;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const utmSource = urlParams.get('utm_source');
+            const utmMedium = urlParams.get('utm_medium');
+            const utmCampaign = urlParams.get('utm_campaign');
+            const referrer = document.referrer ? (new URL(document.referrer)).hostname : null;
+
+            if (utmSource || utmMedium || utmCampaign || (referrer && !referrer.includes(window.location.hostname))) {
+                const attribution = {
+                    source: utmSource || (referrer || 'direct'),
+                    medium: utmMedium || (referrer ? 'referral' : 'none'),
+                    campaign: utmCampaign || 'general',
+                    landingPage: window.location.pathname,
+                    timestamp: Date.now()
+                };
+
+                if (!window.growthAnalytics) {
+                    window.growthAnalytics = {
+                        toolViews: 0,
+                        toolStarts: 0,
+                        toolSuccesses: 0,
+                        downloads: 0,
+                        guideClicks: 0,
+                        relatedClicks: 0,
+                        referrals: []
+                    };
+                }
+                if (!window.growthAnalytics.referrals) {
+                    window.growthAnalytics.referrals = [];
+                }
+                window.growthAnalytics.referrals.push(attribution);
+
+                this.track(AnalyticsEvents.REFERRAL_LANDING, {
+                    ref_source: attribution.source,
+                    ref_medium: attribution.medium,
+                    ref_campaign: attribution.campaign,
+                    landing_path: attribution.landingPage
+                });
+            }
+        } catch (e) {
+            // Ignore referral parsing errors
+        }
     }
 
     /**
@@ -87,7 +140,8 @@ class AnalyticsSystem {
                 toolSuccesses: 0,
                 downloads: 0,
                 guideClicks: 0,
-                relatedClicks: 0
+                relatedClicks: 0,
+                referrals: []
             };
         }
 

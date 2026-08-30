@@ -4,6 +4,7 @@ import { navigate } from '../router.js';
 import { addRecentlyRead } from '../utils/userStorage.js';
 import { SITE_URL } from '../config.js';
 import { initScrollReveal } from '../utils/scrollReveal.js';
+import { renderShareSection } from './ui/ShareSection.js';
 
 export const renderArticlePage = (container, article) => {
     addRecentlyRead(article.slug);
@@ -137,6 +138,9 @@ export const renderArticlePage = (container, article) => {
                         </div>
                     </section>
 
+                    <!-- Share & Citation Box -->
+                    <div id="articleShareBox"></div>
+
                     <!-- References -->
                     ${article.references ? `
                         <section style="margin-bottom: 2.5rem; background: var(--surface-elevated); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--tool-card-border);">
@@ -167,6 +171,16 @@ export const renderArticlePage = (container, article) => {
             </div>
         </div>
     `;
+
+    // Mount Share Section
+    const shareSlot = container.querySelector('#articleShareBox');
+    if (shareSlot) {
+        shareSlot.appendChild(renderShareSection({
+            title: `${article.title} - Student Utility Hub`,
+            text: `Read this guide on Student Utility Hub: ${article.title}`,
+            url: `${SITE_URL}/guides/${article.slug}`
+        }));
+    }
 
     // Hook Launch Tool transition handler
     const launchBtn = container.querySelector('#launchToolBtn');

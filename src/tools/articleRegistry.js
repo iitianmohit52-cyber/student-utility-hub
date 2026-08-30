@@ -746,6 +746,247 @@ export const articles = [
                 { q: 'Is it safe to inspect authentication tokens in this tool?', a: 'Yes. Our JWT decoder executes 100% locally in your browser memory via Base64URL parsing. Zero tokens or header credentials are transmitted across the network.' }
             ]
         }
+    },
+    {
+        id: 'developer-encoding-reference-guide',
+        slug: 'developer-encoding-reference-guide',
+        title: 'Developer Encoding Reference: Base64, URL Encoding, UTF-8 & Unicode',
+        summary: 'A comprehensive guide to text and binary data encodings: Base64 algorithms, URL percent-encoding RFC 3986, UTF-8 character byte structures, and common developer pitfalls.',
+        category: 'developer',
+        toolId: 'urlEncoder',
+        type: 'guide',
+        keywords: ['developer encoding reference', 'url encoding rfc 3986', 'base64 binary encoding', 'utf-8 unicode byte mapping', 'ascii character codes', 'percent encoding tutorial'],
+        reviewedBy: 'SUH Developer Architecture Panel',
+        lastUpdated: 'August 2026',
+        version: '1.0.0',
+        readTime: '8 min read',
+        references: [
+            'RFC 3986 Uniform Resource Identifier (URI): Generic Syntax',
+            'RFC 4648 The Base16, Base32, and Base64 Data Encodings',
+            'The Unicode Standard Version 15.0 – Core Specification'
+        ],
+        content: {
+            intro: 'Data encoding is the deterministic process of transforming information from one format or character set into another to ensure safe transmission across networks, reliable storage in databases, and seamless interoperability between heterogenous operating systems. Unlike encryption, which obscures data for confidentiality, encoding is fully reversible and standardized across computing platforms. Understanding the differences between percent-encoding (URL encoding), binary-to-text radix-64 representation (Base64), and multi-byte variable length character sets (UTF-8) is critical for developers constructing REST APIs, debugging query strings, and handling raw binary streams. Student Utility Hub\'s URL Encoder and Base64 Decoder utilities provide instant, client-side transformation with zero network transmission.',
+            steps: [
+                'Open the URL Encoder/Decoder or Base64 Encoder on Student Utility Hub.',
+                'Paste your raw text, query parameter string, or token into the workspace.',
+                'Select your transformation mode ("Encode" to format for network safety or "Decode" to inspect raw strings).',
+                'Inspect the real-time converted output and verify that special reserved characters (such as "?", "&", "=", "/", and space) are properly handled.',
+                'Copy the encoded or decoded string directly to your clipboard for your API configuration or code implementation.'
+            ],
+            examples: [
+                '<strong>URL Query Parameter Sanitization:</strong> Encoding a user query string `search?query=react & node+js` into `search%3Fquery%3Dreact%20%26%20node%2Bjs` to prevent parameter injection and query truncation.',
+                '<strong>Base64 Data URI Scheme:</strong> Encoding a 16x16 PNG icon into `data:image/png;base64,iVBORw0KGgoAAAANS...` to embed images directly into CSS stylesheets without extra HTTP requests.',
+                '<strong>OAuth & Webhook Payloads:</strong> Decoding URL-encoded form data (`application/x-www-form-urlencoded`) during payment gateway or OAuth callback verification.'
+            ],
+            tips: [
+                'In URL encoding under RFC 3986, alphanumeric characters (`A-Z`, `a-z`, `0-9`) and four unreserved punctuation marks (`-`, `_`, `.`, `~`) should never be encoded.',
+                'Remember that URL encoding spaces as `+` is valid specifically in `application/x-www-form-urlencoded` POST bodies, whereas `%20` is the standard percent-encoding for URI paths and modern query components.',
+                'When encoding binary files to Base64, keep in mind that the resulting text output will be approximately 33% larger in byte size due to 6-bit grouping into 8-bit ASCII characters.'
+            ],
+            warnings: [
+                'Never use standard Base64 in URL query parameters without converting `+` to `-` and `/` to `_` (Base64URL encoding), as standard `+` and `/` are reserved URL delimiters.',
+                'Avoid double-encoding strings (e.g. encoding `%20` into `%2520`), which causes decoding errors in web servers and API gateways.'
+            ],
+            faqs: [
+                { q: 'What is the difference between encodeURI and encodeURIComponent in JavaScript?', a: '`encodeURI` is designed for complete URIs and preserves protocol delimiters like `http://`, `:`, `/`, `?`, and `&`. `encodeURIComponent` encodes all reserved characters and is meant for individual query parameter keys and values.' },
+                { q: 'Why does Base64 output sometimes end with one or two "=" signs?', a: 'The `=` character is used as padding. Base64 processes data in 3-byte chunks (24 bits). If the input byte length is not divisible by 3, one or two `=` characters are appended to complete the final 4-character output group.' },
+                { q: 'What is UTF-8 and how does it relate to ASCII?', a: 'UTF-8 is a variable-length character encoding that represents every character in the Unicode standard using 1 to 4 bytes. The first 128 Unicode code points match 7-bit ASCII byte-for-byte, ensuring 100% backward compatibility.' }
+            ]
+        }
+    },
+    {
+        id: 'unit-conversion-formulas-guide',
+        slug: 'unit-conversion-formulas-guide',
+        title: 'Unit Conversion Formulas & Multiplier Handbook: Metric to Imperial',
+        summary: 'Complete mathematical reference for unit conversions: length, mass, temperature, area, digital storage, and pressure with exact conversion formulas and worked examples.',
+        category: 'calculator',
+        toolId: 'unitConverter',
+        type: 'guide',
+        keywords: ['unit conversion formulas', 'metric to imperial conversion table', 'temperature celsius to fahrenheit formula', 'digital storage byte conversion', 'standard conversion factors'],
+        reviewedBy: 'SUH STEM Education & Standards Panel',
+        lastUpdated: 'August 2026',
+        version: '1.0.0',
+        readTime: '7 min read',
+        references: [
+            'NIST Special Publication 811 – Guide for the Use of the International System of Units (SI)',
+            'BIPM – The International System of Units (SI Brochure)'
+        ],
+        content: {
+            intro: 'Accurate unit conversion is fundamental across scientific research, engineering calculations, academic problem solving, international commerce, and everyday cooking. The International System of Units (SI), commonly known as the metric system, operates on base-10 decimal multipliers, making scaling intuitive. In contrast, the United States Customary and British Imperial systems rely on historical, non-decimal ratios (such as 12 inches per foot, 16 ounces per pound, and 5,280 feet per mile). Converting between these measurement systems requires applying exact mathematical coefficients to prevent cumulative rounding discrepancies. Student Utility Hub\'s Unit Converter computes high-precision conversions across length, mass, temperature, data storage, and volume in real time inside your browser.',
+            steps: [
+                'Open the Unit Converter on Student Utility Hub.',
+                'Select your measurement dimension (Length, Mass/Weight, Temperature, Digital Storage, Area, or Volume).',
+                'Enter the numeric quantity you want to convert into the "Value" field.',
+                'Choose your source unit (e.g. Kilograms or Celsius) and target unit (e.g. Pounds or Fahrenheit).',
+                'View the instant computed conversion, exact formula breakdown, and scientific multiplier.',
+                'Copy the calculated result directly into your engineering notebook, homework problem, or spreadsheet.'
+            ],
+            examples: [
+                '<strong>Temperature Conversion (Celsius to Fahrenheit):</strong> Formula: °F = (°C × 9/5) + 32. Example: 25°C = (25 × 1.8) + 32 = 77°F.',
+                '<strong>Mass Conversion (Kilograms to Pounds):</strong> Multiplier: 1 kg = 2.2046226218 lbs. Example: 68 kg × 2.20462 = 149.91 lbs.',
+                '<strong>Digital Data Storage (Binary vs Decimal):</strong> 1 Gibibyte (GiB, IEC 2^30) = 1,073,741,824 bytes, whereas 1 Gigabyte (GB, SI 10^9) = 1,000,000,000 bytes. This explains why a 1TB hard drive formats as ~931 GiB in Windows.'
+            ],
+            tips: [
+                'For quick mental estimates: 1 meter is approximately 3.3 feet (or 3 feet 3 inches), and 1 kilogram is slightly more than 2.2 pounds.',
+                'When converting temperatures between Celsius and Kelvin, simple addition is used: K = °C + 273.15.',
+                'Keep rounding until the final calculation step in multi-stage engineering problems to avoid intermediate truncation error.'
+            ],
+            warnings: [
+                'Never use standard multiplication factors for temperature conversions because temperature scales have different zero reference points (affine transformation).',
+                'Be aware of the difference between US liquid fluid ounces (29.57 ml) and Imperial fluid ounces (28.41 ml).'
+            ],
+            faqs: [
+                { q: 'Why is the international inch defined as exactly 25.4 millimeters?', a: 'In 1959, the International Yard and Pound Agreement formally standardized 1 yard as 0.9144 meters, which mathematically fixed 1 inch at exactly 2.54 centimeters (25.4 mm).' },
+                { q: 'What is the formula to convert Fahrenheit back to Celsius?', a: 'Formula: °C = (°F - 32) × 5/9. For example: (68°F - 32) × 5/9 = 36 × 5/9 = 20°C.' },
+                { q: 'What is the difference between mass and weight in physics units?', a: 'Mass (measured in kilograms or pounds-mass) is an intrinsic scalar property representing the amount of matter in an object. Weight (measured in Newtons or pounds-force) is the gravitational force exerted on that mass.' }
+            ]
+        }
+    },
+    {
+        id: 'academic-citation-styles-guide',
+        slug: 'academic-citation-styles-guide',
+        title: 'Academic Citation Guide: APA 7th, MLA 9th & Chicago 17th Style Manual',
+        summary: 'Master academic referencing formats: structural rules, in-text citations, reference lists, and bibliography examples for journal articles, books, and digital sources.',
+        category: 'student',
+        toolId: 'citationGenerator',
+        type: 'guide',
+        keywords: ['apa 7th edition citation guide', 'mla 9th format examples', 'chicago 17th style bibliography', 'academic referencing standards', 'how to cite journal articles'],
+        reviewedBy: 'SUH Academic Research & Editorial Panel',
+        lastUpdated: 'August 2026',
+        version: '1.0.0',
+        readTime: '8 min read',
+        references: [
+            'Publication Manual of the American Psychological Association (7th ed.)',
+            'MLA Handbook (9th ed.) by the Modern Language Association',
+            'The Chicago Manual of Style (17th ed.)'
+        ],
+        content: {
+            intro: 'Proper academic citation is the cornerstone of scholarly integrity, scientific attribution, and research credibility. Citing authoritative sources enables readers to track the lineage of ideas, verifies empirical claims, and protects student and faculty researchers from accidental plagiarism. Different academic disciplines mandate distinct citation formats: the American Psychological Association (APA 7th) is standard across social sciences and STEM, the Modern Language Association (MLA 9th) is standard in humanities and literature, and the Chicago Manual of Style (Notes & Bibliography / Author-Date) is favored in history and publishing. Student Utility Hub\'s Citation Generator formats compliant bibliographic entries and in-text references instantly.',
+            steps: [
+                'Open the Citation Generator on Student Utility Hub.',
+                'Select your required academic citation style (APA 7th, MLA 9th, or Chicago 17th).',
+                'Select the source type (Journal Article, Book, Website, or Conference Proceeding).',
+                'Enter source metadata: Author(s), Publication Year/Date, Title, Journal/Publisher Name, Volume, Issue, Page numbers, and DOI/URL.',
+                'Click "Generate Citation" to compile both the complete Reference List entry and the Parenthetical In-Text citation.',
+                'Copy the formatted reference directly into your paper\'s bibliography with correct italics and punctuation.'
+            ],
+            examples: [
+                '<strong>APA 7th Journal Article:</strong> Author, A. A., & Author, B. B. (2024). Title of journal article. <em>Journal Title</em>, 15(2), 101–115. https://doi.org/10.xxxx/xxxx',
+                '<strong>MLA 9th Book Citation:</strong> Smith, John. <em>The Principles of Cognitive Learning</em>. Oxford University Press, 2023.',
+                '<strong>Chicago 17th Author-Date Website:</strong> Doe, Jane. 2025. "Modern Web Architecture." Tech Review. Accessed August 12, 2026. https://example.com/article.'
+            ],
+            tips: [
+                'Always prioritize DOIs (Digital Object Identifiers) over ephemeral web URLs when citing peer-reviewed journal papers; format DOIs as complete HTTPS links (e.g. `https://doi.org/10.1000/182`).',
+                'In APA 7th, use sentence casing for article and book titles (capitalize only the first word and proper nouns), but title case for the journal or periodical name.',
+                'In MLA 9th, use headline title capitalization across both container titles and article titles.'
+            ],
+            warnings: [
+                'Do not include "Retrieved from" before URLs in APA 7th style unless the online resource is designed to continuously change over time without version archiving (like Wikipedia or live dashboards).',
+                'Avoid manual spacing hacks for hanging indents in word processors; always configure the paragraph formatting rule to 0.5 inches (1.27 cm).'
+            ],
+            faqs: [
+                { q: 'What is a hanging indent and how is it used in bibliographies?', a: 'A hanging indent is a paragraph style where the first line of the citation starts at the left margin and all subsequent lines are indented 0.5 inches. It allows readers to scan alphabetically by author last name quickly.' },
+                { q: 'How do I cite a source with more than three authors in APA 7th?', a: 'In the in-text citation, list only the first author\'s last name followed immediately by "et al." and the year (e.g. Smith et al., 2024). In the reference list, list up to 20 authors before using an ellipsis.' },
+                { q: 'When should I use parenthetical vs narrative in-text citations?', a: 'Parenthetical citations place both author and year in parentheses at the end of a clause: "(Smith, 2024)". Narrative citations incorporate the author name directly into the sentence structure: "According to Smith (2024)...".' }
+            ]
+        }
+    },
+    {
+        id: 'regex-syntax-practical-guide',
+        slug: 'regex-syntax-practical-guide',
+        title: 'Regular Expressions (Regex) Handbook: Syntax, Quantifiers & Patterns',
+        summary: 'A practical cheat sheet and guide for regular expressions: character classes, greedy vs lazy quantifiers, lookahead and lookbehind assertions, and validated real-world patterns.',
+        category: 'developer',
+        toolId: 'regexTester',
+        type: 'guide',
+        keywords: ['regular expressions cheat sheet', 'regex lookahead lookbehind tutorial', 'regex quantifiers explained', 'email validation regex pattern', 'javascript regex guide'],
+        reviewedBy: 'SUH Developer Architecture Panel',
+        lastUpdated: 'August 2026',
+        version: '1.0.0',
+        readTime: '8 min read',
+        references: [
+            'ECMAScript® 2026 Language Specification – RegExp Objects',
+            'Mastering Regular Expressions by Jeffrey E.F. Friedl (O\'Reilly Media)'
+        ],
+        content: {
+            intro: 'Regular expressions (Regex) are formalized pattern-matching sequences that allow software developers, data analysts, and system administrators to validate input strings, search complex text corpora, extract structured tokens, and execute targeted text replacements. While basic regex syntax involves literal character matching, the true power of regular expressions emerges from character classes, boundary anchors, greedy and non-greedy quantifiers, capture groups, and non-capturing zero-width assertions (lookaheads and lookbehinds). Student Utility Hub\'s Regex Tester & Evaluator executes real-time regular expression compilation and match highlighting directly in your browser.',
+            steps: [
+                'Open the Regex Tester & Evaluator on Student Utility Hub.',
+                'Enter your regular expression pattern in the pattern input (e.g. `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$`).',
+                'Select your active regex flags: `g` (global match), `i` (case-insensitive), `m` (multiline mode), or `s` (dot-all mode).',
+                'Paste your sample test string or data log into the test text area.',
+                'Inspect the instant visual match highlights and explore extracted capture groups in the match breakdown table.',
+                'Copy the tested pattern directly into your Python, JavaScript, Java, or PHP codebase.'
+            ],
+            examples: [
+                '<strong>Email Validation Pattern:</strong> `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$` — Validates standard email address formats.',
+                '<strong>ISO 8601 Date Extractor (YYYY-MM-DD):</strong> `\\b(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])\\b` — Matches dates with capture groups for year, month, and day.',
+                '<strong>Password Strength Assertion (Positive Lookahead):</strong> `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$` — Enforces 8+ characters with uppercase, lowercase, digit, and special symbol.'
+            ],
+            tips: [
+                'Use non-capturing groups `(?:pattern)` when you need to group sub-expressions for quantifiers or alternation but do not need to extract the matched slice into memory.',
+                'Append `?` after any quantifier (`+?`, `*?`, `{n,}?`) to switch from greedy evaluation (matching as much as possible) to lazy evaluation (matching the smallest possible slice).',
+                'Use word boundary anchors `\\b` to match whole words and prevent substring false positives (e.g. `\\bcat\\b` will match "cat" but not "catch" or "scatter").'
+            ],
+            warnings: [
+                'Beware of "Catastrophic Backtracking" caused by nested greedy quantifiers (e.g. `(a+)+$`) evaluated against non-matching strings, which can freeze browser tabs and CPU threads.',
+                'Remember to escape reserved regex metacharacters (`.`, `*`, `+`, `?`, `^`, `$`, `(`, `)`, `[`, `]`, `{`, `}`, `|`, `\\`) with a backslash when matching literal symbols.'
+            ],
+            faqs: [
+                { q: 'What is the difference between Positive Lookahead (?=...) and Positive Lookbehind (?<=...)?', a: 'A Positive Lookahead `(?=foo)` asserts that what follows the current position must match "foo" without consuming characters. A Positive Lookbehind `(?<=foo)` asserts that what immediately precedes the current position must match "foo".' },
+                { q: 'How does the "m" (multiline) flag change anchor behavior?', a: 'By default, `^` and `$` match only the very beginning and end of the entire string. When the `m` flag is enabled, `^` and `$` match the beginning and end of each individual line (after and before `\\n`).' },
+                { q: 'Is client-side regex testing secure for proprietary data?', a: 'Yes. Our Regex Tester runs 100% locally in your browser\'s V8 JavaScript engine. Your test strings and regex patterns are never transmitted over the network.' }
+            ]
+        }
+    },
+    {
+        id: 'gpa-scale-conversion-guide',
+        slug: 'gpa-scale-conversion-guide',
+        title: 'International GPA & Grading Scale Conversion Guide (4.0, 10.0, ECTS & UK)',
+        summary: 'Compare and convert international academic grading scales: US 4.0 GPA, Indian 10.0 CGPA, UK Degree Honours Classifications, and European ECTS grading models.',
+        category: 'student',
+        toolId: 'gpaScaleConverter',
+        type: 'guide',
+        keywords: ['gpa scale conversion guide', 'us 4.0 gpa to 10.0 scale', 'uk degree classification to gpa', 'european ects grade mapping', 'international student grade evaluation'],
+        reviewedBy: 'SUH Global Education & Evaluation Panel',
+        lastUpdated: 'August 2026',
+        version: '1.0.0',
+        readTime: '7 min read',
+        references: [
+            'World Education Services (WES) – International Grade Evaluation Standards',
+            'European Commission – ECTS Users\' Guide for Higher Education'
+        ],
+        content: {
+            intro: 'Applying to international universities, study-abroad programs, foreign scholarship foundations, or multinational corporate employers requires converting academic transcripts into the destination country\'s recognized grading scale. Grading systems vary dramatically across continents: the United States and Canada predominantly employ the 4.0 unweighted Grade Point Average (GPA) scale, Indian institutions use a 10.0 Cumulative Grade Point Average (CGPA) or percentage model, the United Kingdom utilizes Honours Classifications (First Class, 2:1, 2:2), and European institutions use the European Credit Transfer and Accumulation System (ECTS) with letter grades A through F. Because grading philosophies differ—for example, a 70% score represents a top First Class degree in the UK but a modest C-minus in the US—conversions must use standardized credential evaluation mappings. Student Utility Hub\'s GPA Scale Converter provides transparent multi-country grade conversions.',
+            steps: [
+                'Open the GPA Scale Converter on Student Utility Hub.',
+                'Enter your current cumulative grade score (e.g. 3.7 or 8.5) in the input field.',
+                'Select your source grading scale (e.g. US 4.0 GPA, Indian 10.0 CGPA, or Percentage).',
+                'Select your target institution scale (4.0 Scale, 5.0 Scale, 10.0 Scale, or UK Honours Equivalent).',
+                'Review the converted GPA score, letter grade classification, and percentage equivalent range.',
+                'Copy your standardized score for college application portals, scholarship resumes, or CV profiles.'
+            ],
+            examples: [
+                '<strong>US 4.0 to Indian 10.0 Scale:</strong> A 3.6 / 4.0 GPA converts approximately to an 8.5 to 9.0 on a standard 10-point scale (Distinction / First Class with Distinction).',
+                '<strong>Indian 10.0 CGPA to UK Honours:</strong> A CGPA of 8.0+ (approx. 70%+) maps to UK First Class Honours (1st), while a CGPA of 6.8 to 7.9 maps to Upper Second Class (2:1).',
+                '<strong>Percentage to 4.0 US Scale:</strong> Indian engineering scores above 75% typically translate to 3.7–4.0 US GPA under WES evaluations due to rigorous institutional grading distributions.'
+            ],
+            tips: [
+                'Always check if your target university requires a formal third-party credential evaluation (such as WES, ECE, or SpanTran) before submitting official graduate applications.',
+                'When listing grades on international resumes, specify both your original native scale and the converted score (e.g. "CGPA: 8.8 / 10.0 — US GPA Equivalent: 3.8 / 4.0").',
+                'Differentiate between semester SGPA (which represents a single term) and cumulative CGPA (which represents your entire degree performance).'
+            ],
+            warnings: [
+                'Do not perform crude linear mathematical scaling (e.g. multiplying a 4.0 GPA by 2.5 to claim a 10.0 CGPA) because grade frequency distributions are non-linear across countries.',
+                'Never self-certify converted grades on official visa or university application forms without citing the standardized conversion methodology.'
+            ],
+            faqs: [
+                { q: 'What is considered a "Good" GPA internationally?', a: 'Across US institutions, a 3.5+ GPA (out of 4.0) is considered very good (Honor Roll / Cum Laude). In the UK, a 2:1 (Upper Second) is the standard benchmark for competitive graduate admission. In India, a 7.5+ CGPA (First Class with Distinction) is highly competitive.' },
+                { q: 'How does ECTS credit weighting work across European universities?', a: 'ECTS measures student workload rather than just contact hours (1 full academic year = 60 ECTS credits). Grade conversion evaluates student standing against historical cohort percentile distributions.' },
+                { q: 'Does Student Utility Hub\'s calculator charge any fees for scale conversion?', a: 'No. The GPA Scale Converter is 100% free and processes all calculations instantly in your browser without requiring account creation.' }
+            ]
+        }
     }
 ];
 

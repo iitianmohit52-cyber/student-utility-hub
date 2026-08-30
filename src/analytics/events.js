@@ -25,6 +25,8 @@ export const AnalyticsEvents = {
     SHARE: 'share',
     FAVORITE: 'favorite',
     EXTERNAL_LINK_CLICK: 'external_link_click',
+    REFERRAL_LANDING: 'referral_landing',
+    OUTREACH_ATTRIBUTION: 'outreach_attribution',
 
     // PWA
     PWA_INSTALL_PROMPT: 'pwa_install_prompt',

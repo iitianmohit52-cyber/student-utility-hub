@@ -11,6 +11,17 @@ import {
     getGSCWebmasterChecklist, 
     getBingWebmasterChecklist 
 } from '../seo/growthEngine.js';
+import { 
+    getLinkableAssetCatalog, 
+    generateOutreachDraft, 
+    getAnchorTextGuidelines, 
+    getMonthlyOffPageKPIFramework,
+    PROSPECT_PRIORITIES 
+} from '../seo/outreachOpportunityEngine.js';
+import { 
+    getAllOpportunities, 
+    getOutreachPipelineStats 
+} from '../seo/backlinkOpportunities.js';
 
 export const renderAdminDashboard = (container) => {
     document.title = 'SEO & Monetization Growth Console | Student Utility Hub';
@@ -25,7 +36,8 @@ export const renderAdminDashboard = (container) => {
         toolSuccesses: 0,
         downloads: 0,
         guideClicks: 0,
-        relatedClicks: 0
+        relatedClicks: 0,
+        referrals: []
     };
 
     // Run Internal Audits & Scoring Engines
@@ -34,16 +46,23 @@ export const renderAdminDashboard = (container) => {
     const adSenseCheck = runAdSenseReadinessCheck();
     const monetizationScores = computeMonetizationOpportunities();
 
-    // SEO & Growth Launch Analysis (Requirement 14)
+    // SEO & Growth Launch Analysis
     const indexingAudit = runIndexingHealthAudit();
     const searchDemand = getSearchDemandReport();
     const priorityModel = getIndexingPriorityModel();
     const gscChecklist = getGSCWebmasterChecklist();
     const bingChecklist = getBingWebmasterChecklist();
 
+    // Off-Page SEO & Authority Engines
+    const linkableAssets = getLinkableAssetCatalog();
+    const prospects = getAllOpportunities();
+    const outreachStats = getOutreachPipelineStats();
+    const kpiFramework = getMonthlyOffPageKPIFramework();
+    const anchorGuidelines = getAnchorTextGuidelines();
+
     const totalIndexable = indexingAudit.filter(p => p.intendedIndex).length;
     const sitemapCount = indexingAudit.filter(p => p.inSitemap).length;
-    const canonicalCount = indexingAudit.length; // all have self-referencing canonicals
+    const canonicalCount = indexingAudit.length;
     const orphanCount = indexingAudit.filter(p => p.incomingLinks <= 1 && p.group !== 'Error' && p.group !== 'Legal').length;
     const noindexCount = indexingAudit.filter(p => !p.intendedIndex).length;
     const missingMetaCount = indexingAudit.filter(p => p.checks.some(c => !c.pass && ['Title Present', 'Description Present', 'H1 Header Present'].includes(c.name))).length;
@@ -90,11 +109,11 @@ export const renderAdminDashboard = (container) => {
                         <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
                             <span style="font-size: 2rem;">💎</span>
                             <h1 style="font-size: 2rem; margin: 0; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em;">
-                                SEO Intelligence & Monetization Console
+                                SEO Intelligence, Authority & Monetization Console
                             </h1>
                         </div>
                         <p style="font-size: 0.98rem; color: var(--text-secondary); margin: 0; max-width: 800px;">
-                            Realtime content quality audit, AdSense readiness checklist, conversion funnel metrics, Core Web Vitals guardrails, and page monetization scoring.
+                            Realtime content quality audit, white-hat outreach pipeline, linkable asset catalog, AdSense readiness checklist, and Core Web Vitals guardrails.
                         </p>
                     </div>
                     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
@@ -105,9 +124,9 @@ export const renderAdminDashboard = (container) => {
                             </div>
                         </div>
                         <div style="background: var(--surface-color); padding: 0.85rem 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--tool-card-border); text-align: center;">
-                            <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">AdSense Readiness</span>
-                            <div style="font-size: 1.8rem; font-weight: 800; color: #10b981; line-height: 1.1; margin-top: 0.2rem;">
-                                ${adSenseCheck.readinessScore}%
+                            <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Outreach Pipeline</span>
+                            <div style="font-size: 1.8rem; font-weight: 800; color: #3b82f6; line-height: 1.1; margin-top: 0.2rem;">
+                                ${outreachStats.totalProspects} Prospects
                             </div>
                         </div>
                     </div>
@@ -117,26 +136,145 @@ export const renderAdminDashboard = (container) => {
             <!-- Top Summary KPI Cards -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2.25rem;">
                 <div style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg); text-align: left;">
-                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">TARGET INDEXED URLS</span>
-                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--text-primary); margin-top: 0.2rem;">${auditResult.summary.totalIndexedURLs}</div>
+                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">LINKABLE ASSETS</span>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--text-primary); margin-top: 0.2rem;">${linkableAssets.length} Guides</div>
                 </div>
                 <div style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg); text-align: left;">
-                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">ADSENSE PLACEMENTS</span>
-                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-color); margin-top: 0.2rem;">5 Active</div>
+                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">P0 HIGH-RELEVANCE</span>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: #10b981; margin-top: 0.2rem;">${outreachStats.highPriorityP0} Sites</div>
                 </div>
                 <div style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg); text-align: left;">
-                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">HIGH-VALUE PAGES</span>
-                    <div style="font-size: 1.8rem; font-weight: 800; color: #10b981; margin-top: 0.2rem;">
-                        ${monetizationScores.filter(s => s.grade === 'HIGH').length} Pages
-                    </div>
+                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">ACTIVE REFERRALS</span>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-color); margin-top: 0.2rem;">${analytics.referrals ? analytics.referrals.length : 0} Tracked</div>
                 </div>
                 <div style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg); text-align: left;">
-                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">ESTIMATED RPM/CPC</span>
-                    <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted); margin-top: 0.5rem;">
-                        External Telemetry Req.
+                    <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">BACKLINK INTEL</span>
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-top: 0.5rem;">
+                        Verified External Req.
                     </div>
                 </div>
             </div>
+
+            <!-- SECTION: Off-Page SEO, Authority Building & Outreach Opportunity Engine -->
+            <section style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.75rem; border-radius: var(--radius-xl); margin-bottom: 2.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.3rem; color: var(--text-primary); font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🌐</span> Off-Page SEO & Backlink Opportunity Engine
+                        </h3>
+                        <p style="margin: 0.3rem 0 0 0; font-size: 0.88rem; color: var(--text-secondary);">
+                            Sustainable white-hat editorial outreach system. 100% human-in-the-loop review. Zero link schemes or paid ranking links.
+                        </p>
+                    </div>
+                    <span style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 0.3rem 0.75rem; border-radius: 20px; font-weight: 700;">
+                        100% Google Spam-Safe
+                    </span>
+                </div>
+
+                <!-- Monthly Off-Page KPI Framework -->
+                <div style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg); margin-bottom: 1.75rem;">
+                    <strong style="color: var(--text-primary); font-size: 0.95rem; display: block; margin-bottom: 0.75rem;">📊 Monthly Off-Page KPI Framework</strong>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
+                        ${kpiFramework.metrics.map(m => `
+                            <div style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 0.75rem 1rem; border-radius: var(--radius-md);">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <strong style="font-size: 0.85rem; color: var(--text-primary);">${m.name}</strong>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">${m.frequency}</span>
+                                </div>
+                                <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem;">Target: <span style="color: var(--accent-color); font-weight: 600;">${m.target}</span></div>
+                                <div style="font-size: 0.72rem; color: var(--text-muted);">Source: ${m.source}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top: 0.85rem; font-size: 0.82rem; color: var(--text-secondary); font-style: italic; border-top: 1px dashed var(--tool-card-border); padding-top: 0.5rem;">
+                        💡 <strong>Golden Rule:</strong> ${kpiFramework.goldenRule}
+                    </div>
+                </div>
+
+                <!-- Outreach Prospect Opportunity Matrix -->
+                <div style="margin-bottom: 1.75rem;">
+                    <strong style="color: var(--text-primary); font-size: 1.05rem; display: block; margin-bottom: 0.85rem;">🎯 Curated Editorial Outreach Prospects</strong>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--tool-card-border); color: var(--text-secondary);">
+                                    <th style="padding: 0.65rem 0.5rem;">Priority</th>
+                                    <th style="padding: 0.65rem 0.5rem;">Prospect / Domain</th>
+                                    <th style="padding: 0.65rem 0.5rem;">Sector</th>
+                                    <th style="padding: 0.65rem 0.5rem;">Matched Asset</th>
+                                    <th style="padding: 0.65rem 0.5rem;">Status</th>
+                                    <th style="padding: 0.65rem 0.5rem; text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${prospects.map(p => {
+                                    const prio = PROSPECT_PRIORITIES[p.priority] || PROSPECT_PRIORITIES.P2;
+                                    return `
+                                        <tr style="border-bottom: 1px dashed var(--tool-card-border);">
+                                            <td style="padding: 0.75rem 0.5rem;">
+                                                <span style="padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700; font-size: 0.75rem; background: var(--surface-elevated); color: ${prio.color}; border: 1px solid var(--tool-card-border);">
+                                                    ${p.priority} (${p.relevanceScore})
+                                                </span>
+                                            </td>
+                                            <td style="padding: 0.75rem 0.5rem;">
+                                                <strong style="color: var(--text-primary); display: block;">${p.prospectName}</strong>
+                                                <span style="font-size: 0.78rem; color: var(--text-muted);">${p.domain}</span>
+                                            </td>
+                                            <td style="padding: 0.75rem 0.5rem; color: var(--text-secondary);">${p.category}</td>
+                                            <td style="padding: 0.75rem 0.5rem; color: var(--text-primary); font-size: 0.84rem;">${p.suggestedAsset}</td>
+                                            <td style="padding: 0.75rem 0.5rem;">
+                                                <span style="font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 20px; background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary);">
+                                                    ${p.status}
+                                                </span>
+                                            </td>
+                                            <td style="padding: 0.75rem 0.5rem; text-align: right;">
+                                                <button class="preview-draft-btn secondary-btn" data-prospect-id="${p.id}" style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border-radius: var(--radius-md); cursor: pointer;">
+                                                    ✉️ Preview Email
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interactive Email Draft Inspector Box -->
+                <div id="outreachDraftModal" style="display: none; background: var(--surface-elevated); border: 2px solid var(--accent-color); border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <strong id="draftRecipientTitle" style="color: var(--text-primary); font-size: 1.05rem;">✉️ Personalized Outreach Draft (Human Review Mandatory)</strong>
+                        <button id="closeDraftBtn" style="background: transparent; border: none; color: var(--text-secondary); font-size: 1.2rem; cursor: pointer;">✕</button>
+                    </div>
+                    <div style="margin-bottom: 0.75rem;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Subject:</span>
+                        <div id="draftSubjectText" style="font-weight: 700; color: var(--text-primary); font-size: 0.92rem; margin-top: 0.2rem;"></div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Body:</span>
+                        <pre id="draftBodyText" style="white-space: pre-wrap; font-family: inherit; font-size: 0.88rem; background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1rem; border-radius: var(--radius-md); color: var(--text-primary); line-height: 1.6;"></pre>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                        <div id="draftComplianceNotes" style="font-size: 0.78rem; color: #10b981;"></div>
+                        <button id="copyDraftBtn" class="primary-btn" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; border-radius: var(--radius-md); cursor: pointer;">
+                            📋 Copy Email Draft
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Google Search Safety & Spam Policy Verification -->
+                <div style="margin-top: 2rem; background: var(--surface-elevated); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg);">
+                    <strong style="color: var(--text-primary); font-size: 0.95rem; display: block; margin-bottom: 0.5rem;">🛡️ Google Search Essentials & Spam Policy Safeguards</strong>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.5rem; font-size: 0.82rem; color: var(--text-secondary);">
+                        <div>✅ Zero paid ranking links or link purchasing</div>
+                        <div>✅ Zero automated backlink bots or submission tools</div>
+                        <div>✅ Zero link networks, PBNs, or low-quality directories</div>
+                        <div>✅ Zero fake testimonials, endorsements, or credentials</div>
+                        <div>✅ Zero keyword-stuffed exact match anchor schemes</div>
+                        <div>✅ 100% human-in-the-loop review before editorial contact</div>
+                    </div>
+                </div>
+            </section>
 
             <!-- AdSense Policy 16-Point Readiness Checklist -->
             <section style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.75rem; border-radius: var(--radius-xl); margin-bottom: 2.25rem;">
@@ -194,7 +332,7 @@ export const renderAdminDashboard = (container) => {
                 </div>
             </section>
 
-            <!-- SEO & Growth Launch Panel (Requirement 14) -->
+            <!-- SEO & Growth Launch Panel -->
             <section style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.75rem; border-radius: var(--radius-xl); margin-bottom: 2.25rem;">
                 <h3 style="margin: 0 0 1.5rem 0; font-size: 1.3rem; color: var(--text-primary); font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
                     <span>🚀</span> SEO & Growth Launch Control Center
@@ -214,7 +352,7 @@ export const renderAdminDashboard = (container) => {
                             <li style="display: flex; justify-content: space-between;"><span>Total Indexable URLs:</span><strong style="color: var(--text-primary);">${totalIndexable}</strong></li>
                             <li style="display: flex; justify-content: space-between;"><span>Sitemap URLs:</span><strong style="color: var(--text-primary);">${sitemapCount}</strong></li>
                             <li style="display: flex; justify-content: space-between;"><span>Canonical URLs:</span><strong style="color: var(--text-primary);">${canonicalCount}</strong></li>
-                            <li style="display: flex; justify-content: space-between;"><span>Potential Orphans (Requirement 8):</span><strong style="color: ${orphanCount > 0 ? '#ef4444' : 'var(--text-primary)'};">${orphanCount}</strong></li>
+                            <li style="display: flex; justify-content: space-between;"><span>Potential Orphans:</span><strong style="color: ${orphanCount > 0 ? '#ef4444' : 'var(--text-primary)'};">${orphanCount}</strong></li>
                             <li style="display: flex; justify-content: space-between;"><span>Noindex Pages:</span><strong style="color: var(--text-primary);">${noindexCount}</strong></li>
                             <li style="display: flex; justify-content: space-between;"><span>Missing Metadata (Title/Desc/H1):</span><strong style="color: ${missingMetaCount > 0 ? '#ef4444' : 'var(--text-primary)'};">${missingMetaCount}</strong></li>
                         </ul>
@@ -238,7 +376,7 @@ export const renderAdminDashboard = (container) => {
 
                     <!-- Search Demand Intelligence -->
                     <div style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); padding: 1.25rem; border-radius: var(--radius-lg);">
-                        <strong style="color: var(--text-primary); font-size: 1rem; display: block; margin-bottom: 0.85rem;">🔍 Search Demand Logs (Requirement 9)</strong>
+                        <strong style="color: var(--text-primary); font-size: 1rem; display: block; margin-bottom: 0.85rem;">🔍 Search Demand Logs</strong>
                         
                         <div style="margin-bottom: 0.75rem;">
                             <span style="font-size: 0.75rem; color: #10b981; font-weight: 700; text-transform: uppercase;">🔥 High Demand</span>
@@ -290,26 +428,6 @@ export const renderAdminDashboard = (container) => {
                 </div>
             </section>
 
-            <!-- Future Revenue Streams Architecture -->
-            <section style="background: var(--surface-color); border: 1px solid var(--tool-card-border); padding: 1.75rem; border-radius: var(--radius-xl); margin-bottom: 2.25rem;">
-                <h3 style="margin: 0 0 1.25rem 0; font-size: 1.2rem; color: var(--text-primary); font-weight: 700;">
-                    Future Extensible Revenue Architecture
-                </h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
-                    ${Object.entries(MonetizationConfig.futureRevenueStreams).map(([key, stream]) => `
-                        <div style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); padding: 1.15rem; border-radius: var(--radius-lg);">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                                <strong style="color: var(--text-primary); font-size: 0.95rem;">${stream.label}</strong>
-                                <span style="font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 20px; font-weight: 700; background: var(--surface-color); color: var(--text-muted); border: 1px solid var(--tool-card-border);">
-                                    PREPARED
-                                </span>
-                            </div>
-                            <span style="font-size: 0.82rem; color: var(--text-secondary);">Architecture ready for zero-latency module integration.</span>
-                        </div>
-                    `).join('')}
-                </div>
-            </section>
-
             <!-- Original Diagnostics & Web Vitals Panel -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
                 <!-- Content Quality Audit Summary -->
@@ -335,4 +453,55 @@ export const renderAdminDashboard = (container) => {
 
         </div>
     `;
+
+    // Hook Preview Draft Modal Event Handlers
+    const draftModal = container.querySelector('#outreachDraftModal');
+    const draftSubjectText = container.querySelector('#draftSubjectText');
+    const draftBodyText = container.querySelector('#draftBodyText');
+    const draftComplianceNotes = container.querySelector('#draftComplianceNotes');
+    const closeDraftBtn = container.querySelector('#closeDraftBtn');
+    const copyDraftBtn = container.querySelector('#copyDraftBtn');
+
+    if (closeDraftBtn) {
+        closeDraftBtn.addEventListener('click', () => {
+            if (draftModal) draftModal.style.display = 'none';
+        });
+    }
+
+    container.querySelectorAll('.preview-draft-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const oppId = e.currentTarget.getAttribute('data-prospect-id');
+            const opp = prospects.find(p => p.id === oppId);
+            if (!opp) return;
+
+            const asset = linkableAssets.find(a => a.id === opp.assetId) || linkableAssets[0];
+            const draft = generateOutreachDraft(opp, asset);
+
+            if (draftSubjectText) draftSubjectText.textContent = draft.subject;
+            if (draftBodyText) draftBodyText.textContent = draft.body;
+            if (draftComplianceNotes) {
+                draftComplianceNotes.innerHTML = draft.complianceNotes.join(' &bull; ');
+            }
+
+            if (draftModal) {
+                draftModal.style.display = 'block';
+                draftModal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            if (copyDraftBtn) {
+                copyDraftBtn.onclick = async () => {
+                    const fullText = `Subject: ${draft.subject}\nTo: ${draft.recipient}\n\n${draft.body}`;
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(fullText);
+                        }
+                        copyDraftBtn.textContent = '✅ Copied to Clipboard!';
+                        setTimeout(() => {
+                            copyDraftBtn.textContent = '📋 Copy Email Draft';
+                        }, 2500);
+                    } catch (err) {}
+                };
+            }
+        });
+    });
 };
