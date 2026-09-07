@@ -7,8 +7,12 @@
 const STORAGE_KEYS = {
     FAVORITES: 'suh_favorites',
     RECENT_TOOLS: 'suh_recent_tools',
+    RECENT_META: 'suh_recent_meta',
     RECENT_GUIDES: 'suh_recent_guides',
-    SEARCH_TERMS: 'suh_search_terms'
+    SEARCH_TERMS: 'suh_search_terms',
+    EXAM_COUNTDOWNS: 'suh_exam_countdowns',
+    ASSIGNMENTS: 'suh_assignments',
+    BUDGET: 'suh_budget_snapshot'
 };
 
 const safeGet = (key, defaultVal = []) => {
@@ -51,11 +55,60 @@ export const toggleFavorite = (toolId) => {
 // Recently Used Tools
 export const getRecentlyUsed = () => safeGet(STORAGE_KEYS.RECENT_TOOLS, []);
 
+export const getRecentlyUsedWithTimestamps = () => {
+    const meta = safeGet(STORAGE_KEYS.RECENT_META, {});
+    const recent = getRecentlyUsed();
+    return recent.map(id => ({
+        id,
+        timestamp: meta[id] || Date.now()
+    }));
+};
+
 export const addRecentlyUsed = (toolId) => {
     let recent = getRecentlyUsed().filter(id => id !== toolId);
     recent.unshift(toolId); // Add to beginning
-    if (recent.length > 10) recent = recent.slice(0, 10);
+    if (recent.length > 8) recent = recent.slice(0, 8);
     safeSet(STORAGE_KEYS.RECENT_TOOLS, recent);
+
+    const meta = safeGet(STORAGE_KEYS.RECENT_META, {});
+    meta[toolId] = Date.now();
+    safeSet(STORAGE_KEYS.RECENT_META, meta);
+};
+
+// Exam Countdowns (Local-First)
+export const getExamCountdowns = () => safeGet(STORAGE_KEYS.EXAM_COUNTDOWNS, []);
+
+export const addExamCountdown = (name, examDate) => {
+    const list = getExamCountdowns();
+    const item = {
+        id: 'exam_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        name: name.trim(),
+        date: examDate,
+        createdAt: Date.now()
+    };
+    list.push(item);
+    safeSet(STORAGE_KEYS.EXAM_COUNTDOWNS, list);
+    return item;
+};
+
+export const removeExamCountdown = (id) => {
+    const list = getExamCountdowns().filter(e => e.id !== id);
+    safeSet(STORAGE_KEYS.EXAM_COUNTDOWNS, list);
+    return list;
+};
+
+// Student Assignments & Tasks (Local-First)
+export const getAssignments = () => safeGet(STORAGE_KEYS.ASSIGNMENTS, []);
+
+export const saveAssignments = (assignments) => {
+    safeSet(STORAGE_KEYS.ASSIGNMENTS, assignments);
+};
+
+// Student Budget Snapshot (Local-First)
+export const getBudgetSnapshot = () => safeGet(STORAGE_KEYS.BUDGET, null);
+
+export const saveBudgetSnapshot = (data) => {
+    safeSet(STORAGE_KEYS.BUDGET, data);
 };
 
 // Recently Read Guides

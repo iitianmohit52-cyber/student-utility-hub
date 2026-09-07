@@ -9,6 +9,7 @@ import { addRecentlyUsed, isFavorite, toggleFavorite } from '../utils/userStorag
 import { Analytics, AnalyticsEvents } from '../analytics/analytics.js';
 import { createAdSlot } from '../monetization/AdSlot.js';
 import { initScrollReveal } from '../utils/scrollReveal.js';
+import { toast } from '../utils/toast.js';
 
 export const renderToolPage = async (container, tool) => {
     addRecentlyUsed(tool.id);
@@ -99,9 +100,13 @@ export const renderToolPage = async (container, tool) => {
             <!-- Centralized Non-Intrusive Ad Placement (Below Workspace & Guide) -->
             <div id="toolAdPlacement"></div>
 
-            <!-- 5. Related Tools Grid -->
+            <!-- 5. What's Next? Recommended Workflows & Related Tools -->
             <section class="related-tools-section" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--tool-card-border);">
-                <h3 style="font-size: 1.5rem; margin-bottom: 2rem; color: var(--text-primary); font-weight: 700;">Related ${catName} Tools</h3>
+                <div class="section-header-compact" style="margin-bottom: 1.5rem;">
+                    <span class="section-kicker" style="font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent-color); font-weight: 700;">WORKFLOW CONTINUATION</span>
+                    <h2 style="font-size: 1.6rem; color: var(--text-primary); font-weight: 700; margin: 0.25rem 0;">What&apos;s next? Recommended Workflows</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Continue your task seamlessly with these curated utilities.</p>
+                </div>
                 <div class="tool-grid" id="relatedToolsGrid"></div>
             </section>
         </div>
@@ -125,9 +130,11 @@ export const renderToolPage = async (container, tool) => {
             if (isFavNow) {
                 favBtn.classList.add('active');
                 favBtn.innerHTML = '❤️ Favorited';
+                toast.success(`Added ${tool.name} to favorites`);
             } else {
                 favBtn.classList.remove('active');
                 favBtn.innerHTML = '⭐ Favorite';
+                toast.info(`Removed ${tool.name} from favorites`);
             }
         };
     }
@@ -153,6 +160,7 @@ export const renderToolPage = async (container, tool) => {
                 }).catch(console.error);
             } else {
                 navigator.clipboard.writeText(pageUrl);
+                toast.success('Tool link copied to clipboard!');
                 const orig = shareBtn.textContent;
                 shareBtn.textContent = 'Copied Link!';
                 setTimeout(() => shareBtn.textContent = orig, 2000);
@@ -164,6 +172,7 @@ export const renderToolPage = async (container, tool) => {
         copyBtn.onclick = () => {
             Analytics.event(AnalyticsEvents.COPY, { tool_id: tool.id });
             navigator.clipboard.writeText(pageUrl);
+            toast.success('Link copied to clipboard!');
             const originalText = copyBtn.textContent;
             copyBtn.textContent = 'Copied!';
             setTimeout(() => copyBtn.textContent = originalText, 2000);
@@ -185,12 +194,15 @@ export const renderToolPage = async (container, tool) => {
     const seoContentContainer = container.querySelector('#seoContentContainer');
     seoContentContainer.innerHTML = generateSEOHTML(tool);
 
-    // Populate Related Tools
+    // Populate Curated Related Tools ("What's Next?")
     const relatedGrid = container.querySelector('#relatedToolsGrid');
-    let relatedList = tools.filter(t => t.category === tool.category && t.id !== tool.id);
-    if (relatedList.length < 6) {
-        const otherTools = tools.filter(t => t.category !== tool.category && t.id !== tool.id);
-        relatedList = [...relatedList, ...otherTools];
+    let relatedList = [];
+    if (tool.relatedTools && tool.relatedTools.length > 0) {
+        relatedList = tool.relatedTools.map(id => tools.find(t => t.id === id)).filter(Boolean);
+    }
+    if (relatedList.length < 4) {
+        const fallback = tools.filter(t => t.category === tool.category && t.id !== tool.id);
+        relatedList = [...relatedList, ...fallback];
     }
     relatedList = relatedList.slice(0, 6);
 

@@ -1,5 +1,6 @@
 import { createElement } from '../utils/dom.js';
 import { categories, tools } from '../tools/toolRegistry.js';
+import { articles } from '../tools/articleRegistry.js';
 import { getFavorites, getRecentlyUsed } from '../utils/userStorage.js';
 import { navigate } from '../router.js';
 import { Analytics, AnalyticsEvents } from '../analytics/analytics.js';
@@ -22,7 +23,7 @@ export const renderHero = (container) => {
                 <div class="retention-user-panel" role="region" aria-label="Recent and Favorite Tools">
                     <div class="retention-header">
                         <strong class="retention-title">👋 Welcome Back!</strong>
-                        <span class="retention-subtitle">Quick jump to your recent and favorited tools:</span>
+                        <span class="retention-subtitle">Quick jump to your recent and favorited utilities:</span>
                     </div>
                     <div class="retention-pills">
                         ${retentionTools.map(t => `
@@ -57,31 +58,30 @@ export const renderHero = (container) => {
             <div class="hero-badge-wrapper">
                 <span class="hero-badge">
                     <span class="badge-dot"></span>
-                    ${tools.length}+ Free Client-Side Tools
+                    StudentOS · ${tools.length}+ Free Client-Side Tools
                 </span>
             </div>
             
             <h1 class="hero-title">
-                Powerful Online Tools. <span class="gradient-text">Made Simple.</span>
+                Everything a student needs, <span class="gradient-text">in one place.</span>
             </h1>
             
             <p class="hero-description">
-                Fast, browser-friendly tools for students, creators, developers and everyday tasks. 
-                Zero registration, privacy-first processing, and 100% free to use.
+                Study smarter, plan better, manage your money, and get everyday student tasks done — without jumping between dozens of websites.
             </p>
             
-            <!-- Hero Search-First Bar (Command Palette Feel) -->
-            <div class="hero-search-wrapper" role="search" aria-label="Search all tools">
+            <!-- Hero Search-First Bar (Command Palette Style) -->
+            <div class="hero-search-wrapper" role="search" aria-label="Search all tools and workflows">
                 <div class="hero-search-box">
                     <span class="hero-search-icon" aria-hidden="true">🔍</span>
                     <input 
                         type="text" 
                         id="heroSearchInput" 
                         class="hero-search-input" 
-                        placeholder="Search for a tool... e.g. Merge PDF, Image Compressor, GST Calculator, JSON Formatter" 
+                        placeholder="What do you need help with? e.g. calculate my CGPA, plan study time, budget..." 
                         autocomplete="off" 
                         spellcheck="false"
-                        aria-label="Search all online tools"
+                        aria-label="Search tools, guides, and workflows"
                         aria-autocomplete="list"
                         aria-controls="heroSearchResults"
                     />
@@ -90,22 +90,36 @@ export const renderHero = (container) => {
                 </div>
                 
                 <!-- Live Search Dropdown Suggestions -->
-                <div class="hero-search-results" id="heroSearchResults" role="listbox" aria-label="Tool search results" style="display: none;"></div>
+                <div class="hero-search-results" id="heroSearchResults" role="listbox" aria-label="Tool and workflow results" style="display: none;"></div>
             </div>
 
-            <!-- Hero Action Buttons -->
-            <div class="hero-cta-group">
-                <button type="button" class="primary-btn hero-cta-btn" id="heroExploreBtn" aria-label="Explore all tools">
-                    <span>⚡ Explore All Tools</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
-                <button type="button" class="secondary-btn hero-secondary-btn" id="heroBrowseCatBtn" aria-label="Browse categories">
-                    <span>📂 Browse Categories</span>
-                </button>
+            <!-- Hero Quick Actions (Intent-Based Real Workflows) -->
+            <div class="hero-quick-actions" role="region" aria-label="Student Quick Actions">
+                <span class="quick-actions-label">QUICK ACTIONS:</span>
+                <div class="quick-actions-pills">
+                    <button type="button" class="quick-action-pill" data-target="/tools/gpa-calculator">
+                        <span>📚</span> Calculate my grades
+                    </button>
+                    <button type="button" class="quick-action-pill" data-scroll="#study-academic">
+                        <span>⏱️</span> Plan my study time
+                    </button>
+                    <button type="button" class="quick-action-pill" data-scroll="#plan-semester">
+                        <span>📝</span> Manage an assignment
+                    </button>
+                    <button type="button" class="quick-action-pill" data-scroll="#study-academic">
+                        <span>🎯</span> Prepare for an exam
+                    </button>
+                    <button type="button" class="quick-action-pill" data-scroll="#student-money">
+                        <span>💰</span> Plan my student budget
+                    </button>
+                    <button type="button" class="quick-action-pill" data-target="/pdf-tools">
+                        <span>📄</span> Work with a PDF
+                    </button>
+                </div>
             </div>
         </div>
         
-        <!-- Quick Category Strip -->
+        <!-- Quick Category Navigation Strip -->
         <div class="hero-category-strip-container" id="categories-nav">
             <div class="hero-category-strip" role="navigation" aria-label="Quick Category Navigation">
                 ${activeCategories.map(cat => {
@@ -141,61 +155,216 @@ export const renderHero = (container) => {
         });
     });
 
-    // Hero Action Buttons
-    const exploreBtn = heroSection.querySelector('#heroExploreBtn');
-    if (exploreBtn) {
-        exploreBtn.addEventListener('click', () => {
-            const targetEl = document.getElementById('popular-tools-section') || document.querySelector('.tool-grid');
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth' });
+    // Quick Action Pill Click Handlers
+    heroSection.querySelectorAll('.quick-action-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            const target = pill.getAttribute('data-target');
+            const scrollId = pill.getAttribute('data-scroll');
+
+            Analytics.event(AnalyticsEvents.STUDENTOS_ACTION_CLICKED, { 
+                action_text: pill.textContent.trim(),
+                target: target || scrollId 
+            });
+
+            if (target) {
+                navigate(target);
+            } else if (scrollId) {
+                const targetEl = document.querySelector(scrollId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
             }
         });
-    }
+    });
 
-    const browseCatBtn = heroSection.querySelector('#heroBrowseCatBtn');
-    if (browseCatBtn) {
-        browseCatBtn.addEventListener('click', () => {
-            const targetEl = document.getElementById('category-showcase-section') || document.getElementById('categories-nav');
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    }
-
-    // Hero Live Search Logic
+    // Hero Live Search Logic with Intent Matching
     const searchInput = heroSection.querySelector('#heroSearchInput');
     const searchResults = heroSection.querySelector('#heroSearchResults');
     const clearBtn = heroSection.querySelector('#heroSearchClearBtn');
 
     let activeSuggestionIndex = -1;
 
+    // Student Intent Keywords Dictionary
+    const workflowIntents = [
+        {
+            keywords: ['cgpa', 'gpa', 'grades', 'percentage', 'marks', 'scale', 'convert grade', 'calculate my cgpa', 'how much do i need'],
+            title: 'Calculate My Grades & CGPA',
+            desc: 'Semester GPA Calculator, CGPA to Percentage, GPA Scale Converter',
+            icon: '🎓',
+            type: 'WORKFLOW',
+            route: '/tools/gpa-calculator'
+        },
+        {
+            keywords: ['exam', 'countdown', 'finals', 'midterm', 'prepare for an exam', 'study schedule', 'exam countdown'],
+            title: 'Exam Study Time & Countdown',
+            desc: 'Calculate daily study hours, topic milestones, and exam countdowns',
+            icon: '🎯',
+            type: 'WORKFLOW',
+            scroll: '#study-academic'
+        },
+        {
+            keywords: ['pomodoro', 'focus', 'study time', 'timer', 'plan my study time', '25 minutes', 'stopwatch'],
+            title: 'Pomodoro Study Focus Timer',
+            desc: 'Timed 25-minute study intervals with automated break cycles',
+            icon: '⏱️',
+            type: 'WORKFLOW',
+            route: '/tools/pomodoro-timer'
+        },
+        {
+            keywords: ['budget', 'money', 'rent', 'expense', 'student budget', 'plan my student budget', 'affordability', 'cost'],
+            title: 'Student Monthly Budget Calculator',
+            desc: 'Calculate living costs, rent affordability (30% rule), and part-time hours',
+            icon: '💰',
+            type: 'WORKFLOW',
+            scroll: '#student-money'
+        },
+        {
+            keywords: ['assignment', 'task', 'homework', 'manage an assignment', 'due date', 'coursework', 'deadline'],
+            title: 'Assignment & Task Planner',
+            desc: 'Track assignment deadlines, priority, and remaining days locally',
+            icon: '📝',
+            type: 'WORKFLOW',
+            scroll: '#plan-semester'
+        },
+        {
+            keywords: ['pdf', 'compress a pdf', 'merge pdf', 'split pdf', 'work with a pdf', 'convert image to pdf'],
+            title: 'PDF & Document Suite',
+            desc: 'Compress, merge, split, watermark, and sign PDF files client-side',
+            icon: '📄',
+            type: 'WORKFLOW',
+            route: '/pdf-tools'
+        },
+        {
+            keywords: ['abroad', 'international', 'visa', 'study abroad', 'living cost abroad', 'foreign student'],
+            title: 'International Student Tools',
+            desc: 'Living costs, tuition planning, visa work caps, and abroad budgeting',
+            icon: '🌍',
+            type: 'WORKFLOW',
+            route: '/international-student-tools'
+        }
+    ];
+
+    // Local Recent Searches Store
+    const RECENT_SEARCHES_KEY = 'studentos_recent_searches';
+    const getRecentSearches = () => {
+        try {
+            const raw = localStorage.getItem(RECENT_SEARCHES_KEY);
+            return raw ? JSON.parse(raw) : [];
+        } catch {
+            return [];
+        }
+    };
+
+    const addRecentSearch = (term) => {
+        if (!term || typeof term !== 'string') return;
+        const clean = term.trim();
+        if (clean.length < 2) return;
+        try {
+            const existing = getRecentSearches().filter(q => q.toLowerCase() !== clean.toLowerCase());
+            existing.unshift(clean);
+            localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(existing.slice(0, 5)));
+        } catch {}
+    };
+
+    const clearRecentSearches = () => {
+        try {
+            localStorage.removeItem(RECENT_SEARCHES_KEY);
+        } catch {}
+    };
+
+    const renderEmptyStateSuggestions = () => {
+        const recents = getRecentSearches();
+        let html = '';
+        if (recents.length > 0) {
+            html += `
+                <div class="search-recents-section" style="padding: 0.75rem 1rem 0.5rem; border-bottom: 1px solid var(--border-subtle);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.05em;">🕒 RECENT SEARCHES</span>
+                        <button type="button" id="clearSearchHistoryBtn" style="background: none; border: none; font-size: 0.75rem; color: var(--accent-color); cursor: pointer;">Clear history</button>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                        ${recents.map(q => `<button type="button" class="search-recent-chip" data-query="${escapeHtml(q)}" style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer;">${escapeHtml(q)}</button>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        html += `
+            <div class="search-quick-suggestions" style="padding: 0.75rem 1rem;">
+                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">⚡ POPULAR UTILITIES</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                    <button type="button" class="search-recent-chip" data-query="GPA" style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer;">🎓 GPA Calculator</button>
+                    <button type="button" class="search-recent-chip" data-query="PDF Merge" style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer;">📄 Merge PDF</button>
+                    <button type="button" class="search-recent-chip" data-query="Pomodoro" style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer;">⏱️ Pomodoro Timer</button>
+                    <button type="button" class="search-recent-chip" data-query="Student Budget" style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer;">💰 Monthly Budget</button>
+                    <button type="button" class="search-recent-chip" data-query="Image Compress" style="background: var(--surface-elevated); border: 1px solid var(--tool-card-border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 50px; font-size: 0.8rem; cursor: pointer;">🖼️ Compress Image</button>
+                </div>
+            </div>
+        `;
+        searchResults.innerHTML = html;
+        searchResults.style.display = 'block';
+
+        const clearHistory = searchResults.querySelector('#clearSearchHistoryBtn');
+        if (clearHistory) {
+            clearHistory.onclick = (e) => {
+                e.stopPropagation();
+                clearRecentSearches();
+                renderEmptyStateSuggestions();
+            };
+        }
+
+        searchResults.querySelectorAll('.search-recent-chip').forEach(chip => {
+            chip.onclick = (e) => {
+                e.stopPropagation();
+                const q = chip.getAttribute('data-query');
+                if (q && searchInput) {
+                    searchInput.value = q;
+                    renderHeroSearchResults(q);
+                    addRecentSearch(q);
+                }
+            };
+        });
+    };
+
     const renderHeroSearchResults = (query) => {
         const cleanQuery = query.trim().toLowerCase();
         activeSuggestionIndex = -1;
 
         if (!cleanQuery) {
-            searchResults.innerHTML = '';
-            searchResults.style.display = 'none';
+            renderEmptyStateSuggestions();
             if (clearBtn) clearBtn.style.display = 'none';
             return;
         }
 
         if (clearBtn) clearBtn.style.display = 'flex';
 
+        // 1. Match Workflow Intents
+        const matchedWorkflows = workflowIntents.filter(wf => 
+            wf.keywords.some(k => k.includes(cleanQuery) || cleanQuery.includes(k))
+        ).slice(0, 2);
+
+        // 2. Match Tools
         const matchedTools = tools.filter(tool => {
             const nameMatch = tool.name.toLowerCase().includes(cleanQuery);
             const descMatch = tool.description.toLowerCase().includes(cleanQuery);
             const kwMatch = tool.keywords && tool.keywords.some(k => k.toLowerCase().includes(cleanQuery));
             const catMatch = tool.category.toLowerCase().includes(cleanQuery);
             return nameMatch || descMatch || kwMatch || catMatch;
-        }).slice(0, 7);
+        }).slice(0, 5);
 
-        if (matchedTools.length === 0) {
+        // 3. Match Guides
+        const matchedGuides = articles ? articles.filter(a => 
+            a.title.toLowerCase().includes(cleanQuery) || 
+            (a.summary && a.summary.toLowerCase().includes(cleanQuery))
+        ).slice(0, 2) : [];
+
+        const totalMatches = matchedWorkflows.length + matchedTools.length + matchedGuides.length;
+
+        if (totalMatches === 0) {
             searchResults.innerHTML = `
                 <div class="search-no-results">
                     <span class="no-results-emoji">🔍</span>
                     <span>No tools found matching "<strong>${escapeHtml(query)}</strong>"</span>
-                    <button type="button" class="btn-link-sm" id="heroSearchBrowseAll">Browse all ${tools.length}+ tools →</button>
+                    <button type="button" class="btn-link-sm" id="heroSearchBrowseAll">Browse all ${tools.length}+ utilities →</button>
                 </div>
             `;
             searchResults.style.display = 'block';
@@ -204,39 +373,94 @@ export const renderHero = (container) => {
             if (browseAll) {
                 browseAll.addEventListener('click', () => {
                     searchResults.style.display = 'none';
-                    const targetEl = document.getElementById('popular-tools-section') || document.querySelector('.tool-grid');
+                    const targetEl = document.getElementById('everyday-utilities') || document.querySelector('.tool-grid');
                     if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
                 });
             }
             return;
         }
 
-        searchResults.innerHTML = matchedTools.map((tool, idx) => `
-            <div class="search-suggestion-item" role="option" data-slug="${tool.slug}" data-index="${idx}" tabindex="-1">
-                <div class="suggestion-item-icon">${tool.icon}</div>
-                <div class="suggestion-item-content">
-                    <div class="suggestion-item-title">${highlightMatch(tool.name, cleanQuery)}</div>
-                    <div class="suggestion-item-desc">${escapeHtml(tool.description)}</div>
-                </div>
-                <span class="suggestion-item-category">${tool.category.toUpperCase()}</span>
-            </div>
-        `).join('');
+        let resultsHTML = '';
 
+        // Render Workflow Suggestions
+        matchedWorkflows.forEach((wf, idx) => {
+            resultsHTML += `
+                <div class="search-suggestion-item is-workflow" role="option" data-route="${wf.route || ''}" data-scroll="${wf.scroll || ''}" data-index="${idx}" tabindex="-1">
+                    <div class="suggestion-item-icon">${wf.icon}</div>
+                    <div class="suggestion-item-content">
+                        <div class="suggestion-item-title">${escapeHtml(wf.title)}</div>
+                        <div class="suggestion-item-desc">${escapeHtml(wf.desc)}</div>
+                    </div>
+                    <span class="suggestion-item-category tag-workflow">WORKFLOW</span>
+                </div>
+            `;
+        });
+
+        // Render Tool Suggestions
+        matchedTools.forEach((tool, idx) => {
+            resultsHTML += `
+                <div class="search-suggestion-item" role="option" data-slug="${tool.slug}" data-index="${matchedWorkflows.length + idx}" tabindex="-1">
+                    <div class="suggestion-item-icon">${tool.icon}</div>
+                    <div class="suggestion-item-content">
+                        <div class="suggestion-item-title">${highlightMatch(tool.name, cleanQuery)}</div>
+                        <div class="suggestion-item-desc">${escapeHtml(tool.description)}</div>
+                    </div>
+                    <span class="suggestion-item-category">${tool.category.toUpperCase()}</span>
+                </div>
+            `;
+        });
+
+        // Render Guide Suggestions
+        matchedGuides.forEach((art, idx) => {
+            resultsHTML += `
+                <div class="search-suggestion-item is-guide" role="option" data-guide="${art.slug}" data-index="${matchedWorkflows.length + matchedTools.length + idx}" tabindex="-1">
+                    <div class="suggestion-item-icon">📚</div>
+                    <div class="suggestion-item-content">
+                        <div class="suggestion-item-title">${highlightMatch(art.title, cleanQuery)}</div>
+                        <div class="suggestion-item-desc">${escapeHtml(art.summary)}</div>
+                    </div>
+                    <span class="suggestion-item-category tag-guide">GUIDE</span>
+                </div>
+            `;
+        });
+
+        searchResults.innerHTML = resultsHTML;
         searchResults.style.display = 'block';
 
         // Add Click Handlers to Suggestion Items
         searchResults.querySelectorAll('.search-suggestion-item').forEach(item => {
             item.addEventListener('click', () => {
+                searchResults.style.display = 'none';
                 const slug = item.getAttribute('data-slug');
+                const route = item.getAttribute('data-route');
+                const scrollId = item.getAttribute('data-scroll');
+                const guideSlug = item.getAttribute('data-guide');
+
                 if (slug) {
-                    searchResults.style.display = 'none';
+                    addRecentSearch(searchInput.value || slug);
                     navigate(`/tools/${slug}`);
+                } else if (route) {
+                    addRecentSearch(searchInput.value || route);
+                    navigate(route);
+                } else if (guideSlug) {
+                    addRecentSearch(searchInput.value || guideSlug);
+                    navigate(`/guides/${guideSlug}`);
+                } else if (scrollId) {
+                    addRecentSearch(searchInput.value || scrollId);
+                    const el = document.querySelector(scrollId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }
             });
         });
     };
 
     if (searchInput) {
+        searchInput.addEventListener('focus', () => {
+            if (!searchInput.value.trim()) {
+                renderHeroSearchResults('');
+            }
+        });
+
         searchInput.addEventListener('input', (e) => {
             renderHeroSearchResults(e.target.value);
             const globalSearch = document.getElementById('globalSearch');
@@ -258,18 +482,9 @@ export const renderHero = (container) => {
                     updateActiveSuggestion(items);
                 } else if (e.key === 'Enter') {
                     e.preventDefault();
-                    if (activeSuggestionIndex >= 0 && items[activeSuggestionIndex]) {
-                        const slug = items[activeSuggestionIndex].getAttribute('data-slug');
-                        if (slug) {
-                            searchResults.style.display = 'none';
-                            navigate(`/tools/${slug}`);
-                        }
-                    } else if (items[0]) {
-                        const slug = items[0].getAttribute('data-slug');
-                        if (slug) {
-                            searchResults.style.display = 'none';
-                            navigate(`/tools/${slug}`);
-                        }
+                    const targetItem = (activeSuggestionIndex >= 0 && items[activeSuggestionIndex]) ? items[activeSuggestionIndex] : items[0];
+                    if (targetItem) {
+                        targetItem.click();
                     }
                 } else if (e.key === 'Escape') {
                     searchResults.style.display = 'none';

@@ -10,19 +10,20 @@ export const renderHeader = () => {
             <div class="logo">
                 <a href="/" style="display:flex; align-items:center; text-decoration:none; gap:0.6rem;">
                     <img src="/logo.png" alt="Student Utility Hub Logo" class="brand-logo" width="44" height="44" />
-                    <span class="logo-title">Student Utility Hub<span class="sr-only"> - 77+ Free Online Tools</span></span>
+                    <div class="brand-text-block" style="display:flex; flex-direction:column; line-height:1.15;">
+                        <span class="logo-title" style="font-size:1.18rem; font-weight:800; color:var(--text-primary); letter-spacing:-0.02em;">StudentOS</span>
+                        <span class="logo-subtitle" style="font-size:0.72rem; color:var(--text-secondary); font-weight:500;">by Student Utility Hub</span>
+                    </div>
                 </a>
             </div>
 
             <!-- Desktop Nav Items -->
             <nav class="desktop-main-nav" aria-label="Main Navigation">
-                <a href="/pdf-tools" class="desktop-nav-link" data-route="/pdf-tools">PDF Tools</a>
-                <a href="/image-tools" class="desktop-nav-link" data-route="/image-tools">Image Tools</a>
-                <a href="/developer-tools" class="desktop-nav-link" data-route="/developer-tools">Dev Tools</a>
-                <a href="/calculators" class="desktop-nav-link" data-route="/calculators">Calculators</a>
-                <a href="/text-tools" class="desktop-nav-link" data-route="/text-tools">Text Tools</a>
-                <a href="/student-tools" class="desktop-nav-link" data-route="/student-tools">Student Tools</a>
-                <a href="/media-tools" class="desktop-nav-link" data-route="/media-tools">Media Tools</a>
+                <a href="/#study-academic" class="desktop-nav-link" data-scroll="#study-academic">Study</a>
+                <a href="/#student-money" class="desktop-nav-link" data-scroll="#student-money">Money</a>
+                <a href="/#plan-semester" class="desktop-nav-link" data-scroll="#plan-semester">Productivity</a>
+                <a href="/#everyday-utilities" class="desktop-nav-link" data-scroll="#everyday-utilities">Tools</a>
+                <a href="/international-student-tools" class="desktop-nav-link" data-route="/international-student-tools">Abroad</a>
                 <a href="/blog" class="desktop-nav-link" data-route="/blog">Guides</a>
                 <a href="/about" class="desktop-nav-link" data-route="/about">About</a>
             </nav>
@@ -73,7 +74,39 @@ export const renderHeader = () => {
 
             <!-- Main Drawer Navigation Links -->
             <div class="drawer-scroll-body">
-                <div class="drawer-section-label">TOOL CATEGORIES</div>
+                <div class="drawer-section-label">STUDENTOS WORKSPACES</div>
+                <nav class="drawer-nav-list" aria-label="StudentOS Workspaces">
+                    <a href="/#study-academic" class="drawer-nav-item" data-scroll="#study-academic">
+                        <span class="drawer-item-icon">🎓</span>
+                        <div class="drawer-item-text">
+                            <strong>Study &amp; Academic</strong>
+                            <span>GPA calculator, study timer, and exam prep</span>
+                        </div>
+                    </a>
+                    <a href="/#student-money" class="drawer-nav-item" data-scroll="#student-money">
+                        <span class="drawer-item-icon">💰</span>
+                        <div class="drawer-item-text">
+                            <strong>Student Money</strong>
+                            <span>Monthly budget, rent ratio, and loan EMIs</span>
+                        </div>
+                    </a>
+                    <a href="/#plan-semester" class="drawer-nav-item" data-scroll="#plan-semester">
+                        <span class="drawer-item-icon">📋</span>
+                        <div class="drawer-item-text">
+                            <strong>Plan Your Semester</strong>
+                            <span>Assignment deadlines and Pomodoro workflows</span>
+                        </div>
+                    </a>
+                    <a href="/international-student-tools" class="drawer-nav-item" data-route="/international-student-tools">
+                        <span class="drawer-item-icon">🌍</span>
+                        <div class="drawer-item-text">
+                            <strong>International Student Tools</strong>
+                            <span>Study abroad cost estimator &amp; part-time limits</span>
+                        </div>
+                    </a>
+                </nav>
+
+                <div class="drawer-section-label">ALL UTILITY CATEGORIES</div>
                 <nav class="drawer-nav-list" aria-label="Mobile Tool Categories">
                     <a href="/pdf-tools" class="drawer-nav-item" data-route="/pdf-tools">
                         <span class="drawer-item-icon">📄</span>
@@ -458,6 +491,28 @@ export const renderHeader = () => {
 
     header.querySelectorAll('.nav-link, .drawer-nav-item, .drawer-cta-btn').forEach(link => {
         link.addEventListener('click', () => {
+            closeMenu();
+        });
+    });
+
+    header.querySelectorAll('[data-scroll]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const scrollTarget = link.getAttribute('data-scroll');
+            if (!scrollTarget) return;
+            if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+                e.preventDefault();
+                const el = document.querySelector(scrollTarget);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                e.preventDefault();
+                import('../router.js').then(m => {
+                    m.navigate('/');
+                    setTimeout(() => {
+                        const el = document.querySelector(scrollTarget);
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }, 150);
+                });
+            }
             closeMenu();
         });
     });

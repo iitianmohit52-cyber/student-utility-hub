@@ -32,6 +32,7 @@ export const renderFooter = () => {
                         <li><a href="/calculators" class="nav-link">Calculators</a></li>
                         <li><a href="/text-tools" class="nav-link">Text & Content</a></li>
                         <li><a href="/student-tools" class="nav-link">Student Utilities</a></li>
+                        <li><a href="/international-student-tools" class="nav-link">Study Abroad Hub</a></li>
                         <li><a href="/media-tools" class="nav-link">Audio & Video</a></li>
                     </ul>
                 </div>

@@ -1,4 +1,5 @@
 import { isFavorite, toggleFavorite } from './userStorage.js';
+import { toast } from './toast.js';
 
 export const $ = (selector) => document.querySelector(selector);
 export const $$ = (selector) => document.querySelectorAll(selector);
@@ -61,10 +62,12 @@ export const createToolCard = (tool) => {
             favBtn.classList.add('active');
             icon.style.fill = '#ff4757';
             icon.style.stroke = '#ff4757';
+            toast.success(`Added ${tool.name} to favorites`);
         } else {
             favBtn.classList.remove('active');
             icon.style.fill = 'none';
             icon.style.stroke = 'currentColor';
+            toast.info(`Removed ${tool.name} from favorites`);
         }
     });
     

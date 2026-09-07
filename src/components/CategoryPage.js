@@ -300,17 +300,32 @@ export const renderCategoryPage = (container, category) => {
 
             <!-- Grid of Tools -->
             <section style="margin-bottom: 3.5rem;">
-                <h2 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700;">Available Tools in ${catName} (${catTools.length})</h2>
+                <div class="category-tools-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-size: 1.6rem; color: var(--text-primary); font-weight: 700; margin: 0 0 0.25rem 0;">Available Tools in ${catName}</h2>
+                        <span class="category-tool-count-badge" id="categoryToolCount" style="font-size: 0.9rem; color: var(--text-secondary);">Showing ${catTools.length} of ${catTools.length} utilities</span>
+                    </div>
+                    <div class="category-search-box" style="position: relative; max-width: 320px; width: 100%;">
+                        <span style="position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); font-size: 0.95rem; color: var(--text-muted);" aria-hidden="true">🔍</span>
+                        <input type="text" id="categoryToolSearch" placeholder="Filter ${catName} tools..." aria-label="Filter ${catName} tools" style="width: 100%; padding: 0.6rem 1rem 0.6rem 2.4rem; border-radius: var(--radius-md, 10px); border: 1px solid var(--tool-card-border); background: var(--surface-color); color: var(--text-primary); font-size: 0.9rem;" />
+                    </div>
+                </div>
                 <div class="tool-grid" id="categoryToolsGrid"></div>
+                <div id="categoryToolsEmpty" style="display: none; text-align: center; padding: 3rem 1rem; background: var(--surface-color); border: 1px dashed var(--tool-card-border); border-radius: var(--radius-lg); margin-top: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;" aria-hidden="true">🔍</div>
+                    <h3 style="font-size: 1.2rem; color: var(--text-primary); margin: 0 0 0.5rem 0;">No tools match your filter</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 1rem 0;">Try a different keyword or reset to view all tools.</p>
+                    <button type="button" id="clearCategoryFilterBtn" class="btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.88rem; border-radius: var(--radius-md);">Reset Filter</button>
+                </div>
             </section>
 
             <!-- Category Guides Section -->
             ${categoryGuidesHTML}
 
             <!-- Category FAQS Section -->
-            <section style="margin-bottom: 4rem; padding-top: 3rem; border-top: 1px solid var(--tool-card-border);">
+            <section class="category-faqs-section" style="margin-bottom: 4rem; padding-top: 3rem; border-top: 1px solid var(--tool-card-border);">
                 <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 700;">Frequently Asked Questions: ${catName}</h3>
-                <div>
+                <div class="category-faqs-list">
                     ${faqsHTML}
                 </div>
             </section>
@@ -329,19 +344,64 @@ export const renderCategoryPage = (container, category) => {
         </div>
     `;
 
-    // Populate Tool Cards
+    // Populate Tool Cards with Live Filter Engine
     const grid = container.querySelector('#categoryToolsGrid');
-    if (grid) {
-        catTools.forEach(tool => {
-            const card = createToolCard(tool);
-            const btn = card.querySelector('.tool-button');
-            if (btn) {
-                btn.onclick = (e) => {
-                    e.preventDefault();
-                    navigate(`/tools/${tool.slug}`);
-                };
+    const emptyState = container.querySelector('#categoryToolsEmpty');
+    const countBadge = container.querySelector('#categoryToolCount');
+    const searchInput = container.querySelector('#categoryToolSearch');
+    const clearFilterBtn = container.querySelector('#clearCategoryFilterBtn');
+
+    const renderTools = (filteredTools) => {
+        if (!grid) return;
+        grid.innerHTML = '';
+        if (filteredTools.length === 0) {
+            if (emptyState) emptyState.style.display = 'block';
+            grid.style.display = 'none';
+        } else {
+            if (emptyState) emptyState.style.display = 'none';
+            grid.style.display = 'grid';
+            filteredTools.forEach(tool => {
+                const card = createToolCard(tool);
+                const btn = card.querySelector('.tool-button');
+                if (btn) {
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        navigate(`/tools/${tool.slug}`);
+                    };
+                }
+                grid.appendChild(card);
+            });
+        }
+        if (countBadge) {
+            countBadge.textContent = `Showing ${filteredTools.length} of ${catTools.length} utilities`;
+        }
+    };
+
+    renderTools(catTools);
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            if (!q) {
+                renderTools(catTools);
+            } else {
+                const filtered = catTools.filter(t => 
+                    t.name.toLowerCase().includes(q) ||
+                    t.description.toLowerCase().includes(q) ||
+                    (t.keywords && t.keywords.some(k => k.toLowerCase().includes(q)))
+                );
+                renderTools(filtered);
             }
-            grid.appendChild(card);
+        });
+    }
+
+    if (clearFilterBtn) {
+        clearFilterBtn.addEventListener('click', () => {
+            if (searchInput) {
+                searchInput.value = '';
+                renderTools(catTools);
+                searchInput.focus();
+            }
         });
     }
 

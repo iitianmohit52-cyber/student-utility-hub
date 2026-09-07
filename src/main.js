@@ -100,6 +100,42 @@ const getCategoryCanonicalPath = (category) => {
     return `/${category.id}-tools`;
 };
 
+const initBackToTop = () => {
+    if (typeof document === 'undefined') return;
+    if (document.getElementById('backToTopBtn')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'backToTopBtn';
+    btn.className = 'back-to-top-btn';
+    btn.setAttribute('type', 'button');
+    btn.setAttribute('aria-label', 'Scroll back to top');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+    
+    document.body.appendChild(btn);
+
+    btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            const raf = (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function')
+                ? window.requestAnimationFrame
+                : (cb) => setTimeout(cb, 16);
+            raf(() => {
+                if (typeof window !== 'undefined' && window.scrollY > 350) {
+                    btn.classList.add('is-visible');
+                } else {
+                    btn.classList.remove('is-visible');
+                }
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const app = document.getElementById('app');
     let isInitialNavigation = true;
@@ -131,6 +167,28 @@ document.addEventListener('DOMContentLoaded', () => {
             app.appendChild(footer);
         }
     }
+
+    // Initialize Floating Back-to-Top Button
+    initBackToTop();
+
+    // Global Command Palette Shortcut (Ctrl + K / Cmd + K)
+    window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            const heroInput = document.getElementById('heroSearchInput');
+            const globalInput = document.getElementById('globalSearch');
+            const mobileBtn = document.getElementById('mobileHeaderSearchBtn');
+
+            if (heroInput && window.location.pathname === '/') {
+                heroInput.focus();
+                heroInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else if (globalInput && window.innerWidth > 768) {
+                globalInput.focus();
+            } else if (mobileBtn) {
+                mobileBtn.click();
+            }
+        }
+    });
 
     // 4. Initialize History Router
     initRouter(async (rawPath) => {
@@ -171,12 +229,15 @@ document.addEventListener('DOMContentLoaded', () => {
         isInitialNavigation = false;
         
         if (path === '/' || path === '/index.html') {
-            document.title = 'Student Utility Hub - 77+ Free Online Tools & Calculators';
+            document.title = 'StudentOS – Everything a student needs, in one place | Student Utility Hub';
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
-                metaDesc.setAttribute('content', '77+ free browser-based tools for students, developers, and creators. Merge PDFs, compress images, calculate EMI & CGPA with 100% private client-side processing.');
+                metaDesc.setAttribute('content', 'Study smarter, plan better, manage your money, and get everyday student tasks done — without jumping between dozens of websites. 77+ free client-side tools.');
             }
             renderHomePage(mainContent);
+        } else if (path === '/international-student-tools') {
+            const { renderInternationalStudentTools } = await import('./components/studentos/InternationalStudentTools.js');
+            renderInternationalStudentTools(mainContent);
         } else if (path.startsWith('/tools/')) {
             const slug = path.split('/tools/')[1];
             const cleanSlug = slug.toLowerCase().replace(/\/+$/, '');

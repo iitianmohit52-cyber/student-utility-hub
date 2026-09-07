@@ -162,7 +162,8 @@ writeSitemap('sitemap-legal.xml', legalUrls);
 
 // 6. Generate sitemap-main.xml (Homepage)
 const mainUrls = [
-    { loc: '', changefreq: 'daily', priority: '1.0' }
+    { loc: '', changefreq: 'daily', priority: '1.0' },
+    { loc: 'international-student-tools', changefreq: 'weekly', priority: '0.8' }
 ];
 writeSitemap('sitemap-main.xml', mainUrls);
 

@@ -18,6 +18,7 @@ import { renderAbout } from '../src/components/legal/About.js';
 import { renderHero } from '../src/components/Hero.js';
 import { renderContentHubPage } from '../src/components/ContentHubPage.js';
 import { renderAdminDashboard } from '../src/components/AdminDashboard.js';
+import { renderInternationalStudentTools } from '../src/components/studentos/InternationalStudentTools.js';
 
 // Setup Mock globals before running any tests
 class IntersectionObserverMock {
@@ -115,6 +116,10 @@ const resolveRoute = (path) => {
         return { type: 'admin', title: 'Admin Analytics Dashboard | Student Utility Hub' };
     }
     
+    if (normalized === '/international-student-tools') {
+        return { type: 'international', title: 'International Student Tools – Living Cost, Budget & Work Hours | Student Utility Hub' };
+    }
+    
     if (normalized === '/privacy-policy') {
         return { type: 'legal', name: 'privacy-policy', title: `Privacy Policy - Student Utility Hub` };
     }
@@ -169,6 +174,9 @@ const renderRoute = async (pathSegment, container, resolved) => {
             else if (resolved.name === 'disclaimer') renderDisclaimer(container);
             else if (resolved.name === 'contact') renderContact(container);
             else if (resolved.name === 'about') renderAbout(container);
+            break;
+        case 'international':
+            renderInternationalStudentTools(container);
             break;
     }
 };

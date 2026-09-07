@@ -19,6 +19,7 @@ import { renderHero } from '../src/components/Hero.js';
 import { renderContentHubPage } from '../src/components/ContentHubPage.js';
 import { renderHeader } from '../src/components/Header.js';
 import { renderFooter } from '../src/components/Footer.js';
+import { renderInternationalStudentTools } from '../src/components/studentos/InternationalStudentTools.js';
 
 // Setup Mocks
 class IntersectionObserverMock {
@@ -110,6 +111,10 @@ const resolveRoute = (pathStr) => {
         return { type: 'blog', title: 'Evergreen Knowledge Hub - Ultimate Guides & Tutorials | Student Utility Hub' };
     }
     
+    if (normalized === '/international-student-tools') {
+        return { type: 'international', title: 'International Student Tools – Living Cost, Budget & Work Hours | Student Utility Hub' };
+    }
+    
     if (normalized === '/privacy-policy') {
         return { type: 'legal', name: 'privacy-policy', title: `Privacy Policy - Student Utility Hub` };
     }
@@ -161,6 +166,9 @@ const renderRouteInDOM = async (resolved, container) => {
             else if (resolved.name === 'disclaimer') renderDisclaimer(container);
             else if (resolved.name === 'contact') renderContact(container);
             else if (resolved.name === 'about') renderAbout(container);
+            break;
+        case 'international':
+            renderInternationalStudentTools(container);
             break;
     }
 };
