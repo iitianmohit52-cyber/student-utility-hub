@@ -11,17 +11,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://studentutilityhub.in/guides/gst-formula-calculation-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://studentutilityhub.in/guides/compress-image-without-losing-quality-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://studentutilityhub.in/guides/emi-loan-repayment-guide</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -32,16 +22,6 @@
     </url>
     <url>
         <loc>https://studentutilityhub.in/guides/how-to-split-pdf-pages-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://studentutilityhub.in/guides/how-to-format-validate-json-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://studentutilityhub.in/guides/how-to-calculate-sip-returns-guide</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -61,11 +41,6 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://studentutilityhub.in/guides/understanding-cryptographic-hashes-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://studentutilityhub.in/guides/text-formatting-word-count-guide</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -81,16 +56,6 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://studentutilityhub.in/guides/jwt-token-inspection-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://studentutilityhub.in/guides/developer-encoding-reference-guide</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://studentutilityhub.in/guides/unit-conversion-formulas-guide</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -101,12 +66,47 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://studentutilityhub.in/guides/regex-syntax-practical-guide</loc>
+        <loc>https://studentutilityhub.in/guides/gpa-scale-conversion-guide</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://studentutilityhub.in/guides/gpa-scale-conversion-guide</loc>
+        <loc>https://studentutilityhub.in/guides/cbse-cgpa-to-percentage-formula</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/sgbau-amravati-university-cgpa-to-percentage</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/vtu-cgpa-to-percentage-formula</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/ktu-cgpa-to-percentage-formula</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/aktu-cgpa-to-percentage-formula</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/mumbai-university-cgpa-to-percentage</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/sppu-pune-university-cgpa-to-percentage</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://studentutilityhub.in/guides/anna-university-cgpa-to-percentage</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>

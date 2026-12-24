@@ -112,7 +112,7 @@ export const generateSEOHTML = (tool) => {
             <div class="eeat-badge-panel">
                 <div>
                     <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Maintained By</span>
-                    <strong style="color: var(--text-primary);">Student Utility Hub Engineering Team</strong>
+                    <strong style="color: var(--text-primary);"><a href="/about" style="color: var(--text-primary); text-decoration: none;">Inventor Mohit</a></strong>
                 </div>
                 <div>
                     <span style="color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Privacy Guarantee</span>

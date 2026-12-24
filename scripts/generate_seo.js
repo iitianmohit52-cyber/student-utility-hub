@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { tools } from '../src/tools/toolRegistry.js';
 import { articles } from '../src/tools/articleRegistry.js';
+import { isToolIndexable, isGuideIndexable, isCategoryIndexable } from '../src/config/siteFocus.js';
 
 import { SITE_URL } from '../src/config.js';
 
@@ -119,30 +120,35 @@ const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /analytics-dashboard\n\nSi
 fs.writeFileSync(robotsTxtPath, robotsTxt, 'utf8');
 console.log(`Generated robots.txt with Disallow: /analytics-dashboard and Sitemap: ${SITE_URL}/sitemap.xml`);
 
-// 2. Generate sitemap-tools.xml
-const toolUrls = tools.map(tool => ({
+// 2. Generate sitemap-tools.xml (Focused on core student, exam, PDF, image & study tools)
+const indexableTools = tools.filter(t => isToolIndexable(t));
+const toolUrls = indexableTools.map(tool => ({
     loc: `tools/${tool.slug}`,
     changefreq: 'monthly',
     priority: '0.8'
 }));
 writeSitemap('sitemap-tools.xml', toolUrls);
 
-// 3. Generate sitemap-categories.xml
-const categoryUrls = [
-    { loc: 'pdf-tools', changefreq: 'weekly', priority: '0.9' },
-    { loc: 'image-tools', changefreq: 'weekly', priority: '0.9' },
-    { loc: 'text-tools', changefreq: 'weekly', priority: '0.9' },
-    { loc: 'developer-tools', changefreq: 'weekly', priority: '0.9' },
-    { loc: 'calculators', changefreq: 'weekly', priority: '0.9' },
-    { loc: 'student-tools', changefreq: 'weekly', priority: '0.9' },
-    { loc: 'media-tools', changefreq: 'weekly', priority: '0.9' }
+// 3. Generate sitemap-categories.xml (Focused on student core categories)
+const allCategoryUrls = [
+    { id: 'pdf', loc: 'pdf-tools', changefreq: 'weekly', priority: '0.9' },
+    { id: 'image', loc: 'image-tools', changefreq: 'weekly', priority: '0.9' },
+    { id: 'text', loc: 'text-tools', changefreq: 'weekly', priority: '0.9' },
+    { id: 'developer', loc: 'developer-tools', changefreq: 'weekly', priority: '0.9' },
+    { id: 'calculator', loc: 'calculators', changefreq: 'weekly', priority: '0.9' },
+    { id: 'student', loc: 'student-tools', changefreq: 'weekly', priority: '0.9' },
+    { id: 'media', loc: 'media-tools', changefreq: 'weekly', priority: '0.9' }
 ];
+const categoryUrls = allCategoryUrls
+    .filter(c => isCategoryIndexable(c.id))
+    .map(({ loc, changefreq, priority }) => ({ loc, changefreq, priority }));
 writeSitemap('sitemap-categories.xml', categoryUrls);
 
-// 4. Generate sitemap-blog.xml
+// 4. Generate sitemap-blog.xml (Focused on student, academic, university CGPA & doc guides)
+const indexableArticles = articles.filter(a => isGuideIndexable(a));
 const blogUrls = [
     { loc: 'blog', changefreq: 'weekly', priority: '0.8' },
-    ...articles.map(art => ({
+    ...indexableArticles.map(art => ({
         loc: `guides/${art.slug}`,
         changefreq: 'weekly',
         priority: '0.7'

@@ -1,4 +1,6 @@
 import { SITE_URL } from './config.js';
+import { isToolIndexable, isGuideIndexable, isCategoryIndexable } from './config/siteFocus.js';
+import { tools } from './tools/toolRegistry.js';
 
 export function updateSEO(path = window.location.pathname) {
     // Clean path (treat /index.html as homepage)
@@ -30,10 +32,25 @@ export function updateSEO(path = window.location.pathname) {
         ogUrl.content = currentCanonicalUrl;
     }
 
-    // 3. Reset Robots directive to index, follow for valid routes
+    // 3. Set Robots directive based on Student Utility Hub focus config
+    let shouldIndex = true;
+    const normalized = cleanPath.toLowerCase().replace(/\/+$/, '');
+    if (normalized === '/analytics-dashboard') {
+        shouldIndex = false;
+    } else if (normalized.startsWith('/tools/')) {
+        const slug = normalized.split('/tools/')[1];
+        const tool = tools.find(t => (t.slug || '').toLowerCase() === slug || (t.id || '').toLowerCase() === slug);
+        if (tool && !isToolIndexable(tool)) shouldIndex = false;
+    } else if (normalized.startsWith('/guides/')) {
+        const slug = normalized.split('/guides/')[1];
+        if (!isGuideIndexable(slug)) shouldIndex = false;
+    } else if (normalized === '/developer-tools' || normalized === '/media-tools') {
+        shouldIndex = isCategoryIndexable(normalized === '/developer-tools' ? 'developer' : 'media');
+    }
+
     let robotsMeta = document.querySelector('meta[name="robots"]');
     if (robotsMeta) {
-        robotsMeta.setAttribute('content', 'index, follow');
+        robotsMeta.setAttribute('content', shouldIndex ? 'index, follow' : 'noindex, follow');
     }
 
     // 3. JSON-LD Website URL updates

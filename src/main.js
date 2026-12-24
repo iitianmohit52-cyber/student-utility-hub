@@ -229,10 +229,10 @@ document.addEventListener('DOMContentLoaded', () => {
         isInitialNavigation = false;
         
         if (path === '/' || path === '/index.html') {
-            document.title = 'StudentOS – Everything a student needs, in one place | Student Utility Hub';
+            document.title = 'Student Utility Hub — Free Student Tools, CGPA Formulas & PDF Utilities';
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
-                metaDesc.setAttribute('content', 'Study smarter, plan better, manage your money, and get everyday student tasks done — without jumping between dozens of websites. 77+ free client-side tools.');
+                metaDesc.setAttribute('content', 'Free privacy-first browser tools for Indian students: verified university CGPA-to-percentage calculators, PDF merger & compressor, exam photo resizer, GPA converter, and Pomodoro study timer.');
             }
             renderHomePage(mainContent);
         } else if (path === '/international-student-tools') {

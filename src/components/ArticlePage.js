@@ -56,9 +56,9 @@ export const renderArticlePage = (container, article) => {
                     ${article.title}
                 </h1>
                 
-                <!-- Editorial & Trust Indicator -->
+                <!-- Author & Trust Indicator -->
                 <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-secondary);">
-                    <span>Published by: <strong style="color:var(--text-primary);">Student Utility Hub Editorial Team</strong></span>
+                    <span>Written &amp; maintained by: <a href="/about" style="color:var(--text-primary); font-weight:600; text-decoration:none;">Inventor Mohit</a></span>
                     <span>Last Updated: <strong>${article.lastUpdated}</strong></span>
                     <span>Standard: <strong>Client-Side Web Guide</strong></span>
                 </div>
@@ -70,6 +70,8 @@ export const renderArticlePage = (container, article) => {
                     <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 2rem;">
                         ${article.content.intro}
                     </p>
+
+                    ${article.extraHTML ? `<section style="margin-bottom: 2.5rem;">${article.extraHTML}</section>` : ''}
 
                     <!-- Steps Section -->
                     <section style="margin-bottom: 2.5rem;">
@@ -140,6 +142,14 @@ export const renderArticlePage = (container, article) => {
 
                     <!-- Share & Citation Box -->
                     <div id="articleShareBox"></div>
+
+                    <!-- Authentic Author Bio Box -->
+                    <section style="margin: 2rem 0; background: var(--surface-elevated); padding: 1.35rem; border-radius: var(--radius-md); border: 1px solid var(--tool-card-border);">
+                        <h4 style="margin:0 0 0.4rem 0; color:var(--text-primary); font-size:1rem;">About the Author — Inventor Mohit</h4>
+                        <p style="margin:0; font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">
+                            Student Utility Hub is independently built and maintained by <strong>Mohit (Inventor Mohit)</strong>, a developer creating free, fast, privacy-first browser utilities for Indian students. Formulas and guides are compiled from official university ordinances and verified against real student workflows. Read more on the <a href="/about" style="color:var(--accent-color);">About page</a> or report an update on <a href="/contact" style="color:var(--accent-color);">Contact</a>.
+                        </p>
+                    </section>
 
                     <!-- References -->
                     ${article.references ? `
@@ -223,10 +233,11 @@ const injectArticleSchemas = (article) => {
         "headline": article.title,
         "description": article.summary,
         "url": articleUrl,
-        "dateModified": "2026-08-07",
+        "dateModified": "2026-12-24",
         "author": {
-            "@type": "Organization",
-            "name": "Student Utility Hub Editorial & Security Panel"
+            "@type": "Person",
+            "name": "Inventor Mohit",
+            "url": "https://inventor-mohit.vercel.app/"
         },
         "publisher": {
             "@type": "Organization",

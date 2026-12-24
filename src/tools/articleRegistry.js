@@ -1,3 +1,9 @@
+import {
+    getUniversityFormulaGuides,
+    buildUniversityConversionTableHTML,
+    buildAllUniversitiesComparisonTableHTML
+} from '../data/universityCgpaData.js';
+
 /**
  * articleRegistry.js
  * Central database for evergreen educational guides, technical tutorials, and resources.
@@ -14,7 +20,7 @@ export const articles = [
         toolId: 'pdfMerge',
         type: 'guide',
         keywords: ['pdf merge', 'combine pdf', 'join pdf files', 'free pdf tools', 'browser pdf merger'],
-        reviewedBy: 'SUH Document Engineering Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.3.0',
         readTime: '6 min read',
@@ -65,7 +71,7 @@ export const articles = [
         toolId: 'gstCalculator',
         type: 'tutorial',
         keywords: ['gst formula', 'calculate tax', 'gst inclusive', 'gst exclusive', 'tax invoice calculation'],
-        reviewedBy: 'SUH Financial & Tax Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.2.0',
         readTime: '7 min read',
@@ -113,7 +119,7 @@ export const articles = [
         toolId: 'imageCompressor',
         type: 'guide',
         keywords: ['image compression', 'optimize photos', 'reduce image size', 'convert format', 'webp compression'],
-        reviewedBy: 'SUH Web Performance & Media Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.2.0',
         readTime: '6 min read',
@@ -161,7 +167,7 @@ export const articles = [
         toolId: 'emiCalculator',
         type: 'guide',
         keywords: ['emi calculator', 'loan repayment', 'amortization schedule', 'interest rates', 'home loan emi', 'how to calculate emi'],
-        reviewedBy: 'SUH Financial Advisor Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.3.0',
         readTime: '7 min read',
@@ -208,7 +214,7 @@ export const articles = [
         toolId: 'pdfCompress',
         type: 'guide',
         keywords: ['compress pdf', 'reduce pdf size', 'pdf compression', 'free pdf compressor', 'client side pdf tool'],
-        reviewedBy: 'SUH Document Engineering Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.2.0',
         readTime: '6 min read',
@@ -254,7 +260,7 @@ export const articles = [
         toolId: 'pdfSplit',
         type: 'tutorial',
         keywords: ['split pdf', 'extract pdf pages', 'separate pdf', 'pdf splitter', 'browser pdf extractor'],
-        reviewedBy: 'SUH Document Engineering Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.2.0',
         readTime: '6 min read',
@@ -300,7 +306,7 @@ export const articles = [
         toolId: 'jsonFormatter',
         type: 'guide',
         keywords: ['json formatter', 'validate json', 'minify json', 'json beautifier', 'json validator'],
-        reviewedBy: 'SUH Developer Architecture Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.2.0',
         readTime: '6 min read',
@@ -347,7 +353,7 @@ export const articles = [
         toolId: 'sipCalculator',
         type: 'tutorial',
         keywords: ['sip calculator', 'mutual fund returns', 'calculate sip', 'systematic investment plan', 'compound interest wealth', 'how to calculate sip returns'],
-        reviewedBy: 'SUH Financial Advisor Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.3.0',
         readTime: '7 min read',
@@ -393,7 +399,7 @@ export const articles = [
         toolId: 'imageToPdf',
         type: 'guide',
         keywords: ['image to pdf', 'jpg to pdf', 'convert photo to pdf', 'combine images pdf', 'browser image compiler', 'how to convert images to pdf'],
-        reviewedBy: 'SUH Document Engineering Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.3.0',
         readTime: '6 min read',
@@ -439,7 +445,7 @@ export const articles = [
         toolId: 'cgpaCalculator',
         type: 'tutorial',
         keywords: ['cgpa to percentage', 'convert gpa to percentage', 'cbse cgpa formula', 'calculate percentage from cgpa', 'aicte gpa converter', 'how to convert cgpa to percentage'],
-        reviewedBy: 'SUH Academic Evaluation Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.3.0',
         readTime: '6 min read',
@@ -485,7 +491,7 @@ export const articles = [
         toolId: 'pomodoroTimer',
         type: 'guide',
         keywords: ['pomodoro technique', 'study focus timer', 'productivity technique', '25 minute focus block', 'study intervals', 'how to use pomodoro technique'],
-        reviewedBy: 'SUH Cognitive Productivity Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.3.0',
         readTime: '6 min read',
@@ -531,7 +537,7 @@ export const articles = [
         toolId: 'hashGenerator',
         type: 'guide',
         keywords: ['cryptographic hash', 'sha256 hash', 'md5 checksum', 'data integrity verification', 'hash algorithms'],
-        reviewedBy: 'SUH Cybersecurity Architecture Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.2.0',
         readTime: '7 min read',
@@ -575,7 +581,7 @@ export const articles = [
         toolId: 'wordCounter',
         type: 'guide',
         keywords: ['word counter', 'text cleaner', 'case converter', 'diff checker', 'text formatting guide'],
-        reviewedBy: 'SUH Editorial & Content Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '6 min read',
@@ -620,7 +626,7 @@ export const articles = [
         toolId: 'audioTrimmer',
         type: 'guide',
         keywords: ['audio trimmer', 'audio converter', 'wav converter', 'trim sound online', 'web audio api'],
-        reviewedBy: 'SUH Audio Engineering Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '6 min read',
@@ -665,7 +671,7 @@ export const articles = [
         toolId: 'imageConverter',
         type: 'guide',
         keywords: ['jpg vs png', 'webp vs jpeg', 'svg vs png', 'image format comparison', 'best image format for web'],
-        reviewedBy: 'SUH Web Performance Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '7 min read',
@@ -710,7 +716,7 @@ export const articles = [
         toolId: 'jwtDecoder',
         type: 'guide',
         keywords: ['jwt decoder', 'json web token', 'jwt claims', 'jwt authentication', 'inspect jwt token'],
-        reviewedBy: 'SUH Cybersecurity Architecture Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '7 min read',
@@ -756,7 +762,7 @@ export const articles = [
         toolId: 'urlEncoder',
         type: 'guide',
         keywords: ['developer encoding reference', 'url encoding rfc 3986', 'base64 binary encoding', 'utf-8 unicode byte mapping', 'ascii character codes', 'percent encoding tutorial'],
-        reviewedBy: 'SUH Developer Architecture Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '8 min read',
@@ -804,7 +810,7 @@ export const articles = [
         toolId: 'unitConverter',
         type: 'guide',
         keywords: ['unit conversion formulas', 'metric to imperial conversion table', 'temperature celsius to fahrenheit formula', 'digital storage byte conversion', 'standard conversion factors'],
-        reviewedBy: 'SUH STEM Education & Standards Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '7 min read',
@@ -852,7 +858,7 @@ export const articles = [
         toolId: 'citationGenerator',
         type: 'guide',
         keywords: ['apa 7th edition citation guide', 'mla 9th format examples', 'chicago 17th style bibliography', 'academic referencing standards', 'how to cite journal articles'],
-        reviewedBy: 'SUH Academic Research & Editorial Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '8 min read',
@@ -901,7 +907,7 @@ export const articles = [
         toolId: 'regexTester',
         type: 'guide',
         keywords: ['regular expressions cheat sheet', 'regex lookahead lookbehind tutorial', 'regex quantifiers explained', 'email validation regex pattern', 'javascript regex guide'],
-        reviewedBy: 'SUH Developer Architecture Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '8 min read',
@@ -949,7 +955,7 @@ export const articles = [
         toolId: 'gpaScaleConverter',
         type: 'guide',
         keywords: ['gpa scale conversion guide', 'us 4.0 gpa to 10.0 scale', 'uk degree classification to gpa', 'european ects grade mapping', 'international student grade evaluation'],
-        reviewedBy: 'SUH Global Education & Evaluation Panel',
+        reviewedBy: 'Inventor Mohit',
         lastUpdated: 'August 2026',
         version: '1.0.0',
         readTime: '7 min read',
@@ -987,7 +993,58 @@ export const articles = [
                 { q: 'Does Student Utility Hub\'s calculator charge any fees for scale conversion?', a: 'No. The GPA Scale Converter is 100% free and processes all calculations instantly in your browser without requiring account creation.' }
             ]
         }
-    }
+    },
+    ...getUniversityFormulaGuides().map(uni => ({
+        id: uni.slug,
+        slug: uni.slug,
+        title: `${uni.shortName} CGPA to Percentage Formula & Conversion Table`,
+        summary: `Official ${uni.fullName} CGPA to percentage formula (${uni.formulaText}) with worked conversion table, scheme notes, common mistakes, and FAQs.`,
+        category: 'calculator',
+        toolId: 'cgpaCalculator',
+        type: 'guide',
+        keywords: uni.keywords,
+        reviewedBy: 'Inventor Mohit',
+        lastUpdated: 'December 2026',
+        version: '1.0.0',
+        readTime: '5 min read',
+        extraHTML: `
+            <h3 style="font-size:1.35rem; color:var(--text-primary); margin:0 0 0.75rem 0;">Official Formula Summary</h3>
+            <div style="background:var(--surface-elevated); border-left:4px solid var(--accent-color); padding:1rem 1.25rem; border-radius:var(--radius-md); margin-bottom:1.25rem;">
+                <p style="margin:0 0 0.35rem 0; font-size:1.15rem; font-weight:700; color:var(--text-primary); font-family:monospace;">${uni.formulaText}</p>
+                <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);"><strong>Applicable Scheme:</strong> ${uni.schemeNote}</p>
+            </div>
+            <h3 style="font-size:1.35rem; color:var(--text-primary); margin:1.5rem 0 0.5rem 0;">${uni.shortName} CGPA to Percentage Conversion Table</h3>
+            ${buildUniversityConversionTableHTML(uni)}
+            <p style="font-size:0.9rem; color:var(--text-secondary); background:rgba(245,158,11,0.08); border-left:3px solid #f59e0b; padding:0.85rem 1rem; border-radius:var(--radius-md);">
+                <strong>Important Verification Note:</strong> ${uni.importantNote}
+            </p>
+            <h3 style="font-size:1.35rem; color:var(--text-primary); margin:2rem 0 0.5rem 0;">Compare With Other Indian Universities &amp; Boards</h3>
+            ${buildAllUniversitiesComparisonTableHTML()}
+        `,
+        references: [
+            `${uni.fullName} — Official Examination / CBCS Ordinance Guidelines`,
+            'Verify against the conversion note printed on the reverse side of your official grade card'
+        ],
+        content: {
+            intro: uni.overview,
+            steps: [
+                `Find the final cumulative CGPA printed on your official ${uni.shortName} consolidated grade card (do not use a single semester SGPA).`,
+                `Confirm your batch/scheme matches: ${uni.schemeNote}.`,
+                `Apply the formula: ${uni.formulaText}.`,
+                'Alternatively, open the Student Utility Hub CGPA Calculator above, select your university from the dropdown, and enter your exact CGPA.',
+                'Retain two decimal places unless your job, exam, or admission portal specifies rounding.'
+            ],
+            examples: uni.sampleCgpas.slice(1, 4).map(c =>
+                `<strong>CGPA ${c.toFixed(2)}:</strong> Using <code>${uni.formulaText}</code>, the equivalent percentage is <strong>${uni.calc(c).toFixed(2)}%</strong>.`
+            ),
+            tips: [
+                'Keep a PDF copy of your official university conversion circular ready for PSU, GATE, and campus placement document verification.',
+                'Double-check whether your portal asks for final-year percentage or aggregate all-semester percentage.'
+            ],
+            warnings: uni.mistakes,
+            faqs: uni.faqs
+        }
+    }))
 ];
 
 export const getArticlesByCategory = (category) => {
